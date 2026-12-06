@@ -1,21 +1,86 @@
-{"name":"Sausage & Broccoli Pasta","batch":1,"order":3,"servings":3,"method":"Skillet","adapted":"https://www.homechef.com/meals/easy-sausage-and-broccoli-pasta",
-"description":"Italian sausage and lean turkey browned with broccoli, tossed with penne in a lemony Parmesan cream sauce and topped with a crispy onion panko crunch.",
-"ingredients":[
-{"line":"340 g (12 oz) bulk Italian pork sausage","food":"sausage","g":340},
-{"line":"340 g (12 oz) 93% lean ground turkey","food":"turkey","g":340},
-{"line":"20 g (4 tsp) jarred minced garlic, divided","food":"garlic","g":20},
-{"line":"0.5 g (1/4 tsp) red pepper flakes"},
-{"line":"280 g (10 oz) broccoli florets","food":"broccoli","g":280},
-{"line":"170 g (6 oz) dry penne","food":"penne","g":170},
-{"line":"240 g (1 cup) heavy cream","food":"cream","g":240},
-{"line":"25 g (1/4 cup) grated Parmesan","food":"parm","g":25},
-{"line":"15 g (1 Tbsp) lemon juice","food":"lemon","g":15},
-{"line":"30 g (1/2 cup) panko","food":"panko","g":30},
-{"line":"20 g (1/3 cup) crispy fried onions","food":"onions","g":20},
-{"line":"28 g (2 Tbsp) olive oil, divided","food":"oil","g":28}],
-"ahead":["Mix the sausage, turkey, 10 g (2 tsp) garlic and the pepper flakes. Press flat in a bag and freeze; thaw in the fridge overnight before cooking.",
-"Cook the penne 2 minutes short of the box time. Drain, toss with 5 g (1 tsp) oil and cool.",
-"Sauce: whisk the cream, Parmesan, the rest of the garlic and the lemon juice.",
-"Crunch: toast the panko in 14 g (1 Tbsp) oil until golden. Cool, then mix with the fried onions."],
-"dinner":["Heat 9 g (2 tsp) oil in a skillet over medium-high. Brown the meat 6 to 8 minutes, breaking it up, until no pink is left (74 °C / 165 °F). Add the broccoli and 30 g (2 Tbsp) water; cover 4 minutes.",
-"Add the penne and sauce; stir 3 minutes until hot. Top with the crunch."]}
+{
+ "name": "Sausage & Broccoli Pasta",
+ "batch": 1,
+ "order": 3,
+ "servings": 3,
+ "method": "Skillet",
+ "adapted": "https://www.homechef.com/meals/easy-sausage-and-broccoli-pasta",
+ "description": "Italian sausage browned with broccoli, tossed with penne in a lemony Parmesan cream sauce and topped with a crispy onion panko crunch.",
+ "ingredients": [
+  {
+   "line": "340 g (12 oz) bulk Italian pork sausage",
+   "food": "sausage",
+   "g": 340
+  },
+  {
+   "line": "20 g (4 tsp) jarred minced garlic, divided",
+   "food": "garlic",
+   "g": 20
+  },
+  {
+   "line": "0.5 g (1/4 tsp) red pepper flakes"
+  },
+  {
+   "line": "280 g (10 oz) broccoli florets",
+   "food": "broccoli",
+   "g": 280
+  },
+  {
+   "line": "170 g (6 oz) dry penne",
+   "food": "penne",
+   "g": 170
+  },
+  {
+   "line": "120 g (1/2 cup) heavy cream",
+   "food": "cream",
+   "g": 120
+  },
+  {
+   "line": "60 g (1/4 cup) chicken bone broth",
+   "food": "bonebroth",
+   "g": 60
+  },
+  {
+   "line": "25 g (1/4 cup) grated Parmesan",
+   "food": "parm",
+   "g": 25
+  },
+  {
+   "line": "15 g (1 Tbsp) lemon juice",
+   "food": "lemon",
+   "g": 15
+  },
+  {
+   "line": "30 g (1/2 cup) panko",
+   "food": "panko",
+   "g": 30
+  },
+  {
+   "line": "20 g (1/3 cup) crispy fried onions",
+   "food": "onions",
+   "g": 20
+  },
+  {
+   "line": "19 g (4 tsp) olive oil, divided",
+   "food": "oil",
+   "g": 19
+  }
+ ],
+ "ahead": [
+  "Mix the sausage, 10 g (2 tsp) garlic and the pepper flakes. Press flat in a bag and freeze; thaw in the fridge overnight before cooking.",
+  "Cook the penne 2 minutes short of the box time. Drain, toss with 5 g (1 tsp) oil and cool.",
+  "Sauce: whisk the cream, bone broth, Parmesan, the rest of the garlic and the lemon juice.",
+  "Crunch: toast the panko in 14 g (1 Tbsp) oil until golden. Cool, then mix with the fried onions."
+ ],
+ "dinner": [
+  "Heat a skillet over medium-high. Brown the sausage in its own fat 6 to 8 minutes, breaking it up, until no pink is left (71 °C / 160 °F). Add the broccoli and 30 g (2 Tbsp) water; cover 4 minutes.",
+  "Add the penne and sauce; stir 3 minutes until hot. Top with the crunch."
+ ],
+ "boost": {
+  "name": "Turkey boost pack",
+  "line": "80 g (2/3 cup) cooked 93% lean ground turkey, from 113 g (4 oz) raw",
+  "food": "turkey",
+  "g": 113,
+  "how": "Made on prep day and frozen in single packs. Microwave a pack from frozen 60 to 90 seconds, stirring once, and stir it into one plate."
+ }
+}

@@ -9,9 +9,14 @@ F=json.load(open(os.path.join(ROOT,"foods.json")))
 DV=dict(fat=78,sat=20,chol=300,na=2300,carb=275,fib=28,add=50,pro=50,vd=20,ca=1300,fe=18,k=4700)
 def rnd(v,s): return round(v/s)*s
 def fat(x): return rnd(x,0.5) if x<5 else round(x)
-def nutrition(r):
+FLOOR=30  # g protein per meal (Morgan's rule)
+def raw(r):
     items=[i for i in r["ingredients"] if i.get("food")]+r.get("extra",[])
-    t=[sum(F[i["food"]][j]*i["g"]/100 for i in items)/r["servings"] for j in range(len(K))]
+    return [sum(F[i["food"]][j]*i["g"]/100 for i in items)/r["servings"] for j in range(len(K))]
+def boostraw(b): return [F[b["food"]][j]*b["g"]/100 for j in range(len(K))]
+def nutrition(r,boost=False):
+    t=raw(r)
+    if boost: t=[a+b for a,b in zip(t,boostraw(r["boost"]))]
     d=dict(zip(K,t))
     return dict(kcal=int(rnd(d["kcal"],10)),fat=fat(d["fat"]),sat=fat(d["sat"]),trans=fat(d["trans"]),chol=int(rnd(d["chol"],5)),
       na=int(rnd(d["na"],10)),carb=round(d["carb"]),fib=round(d["fib"]),sug=round(d["sug"]),add=round(d["add"]),pro=round(d["pro"]),
@@ -38,7 +43,10 @@ def page(title,body,ld=None,desc=""):
             f'<title>{html.escape(title)}</title><meta name="description" content="{html.escape(desc)}">{ldj}<style>{CSS}</style></head><body><main>{body}</main></body></html>')
 recipes=[]
 for f in sorted(glob.glob(os.path.join(ROOT,"data","*.json"))):
-    r=json.load(open(f)); r["slug"]=os.path.basename(f)[:-5]; r["nut"]=nutrition(r); r["url"]=BASE+r["slug"]+"/"; recipes.append(r)
+    r=json.load(open(f)); r["slug"]=os.path.basename(f)[:-5]; r["nut"]=nutrition(r); r["url"]=BASE+r["slug"]+"/"
+    if r.get("boost"):
+        r["bnut"]=nutrition(r,True); ba=boostraw(r["boost"]); r["badds"]=dict(kcal=int(rnd(ba[0],10)),pro=round(ba[10]))
+    recipes.append(r)
 recipes.sort(key=lambda r:(r["batch"]==0,r["batch"],r["order"]))
 for r in recipes:
     n=r["nut"]; steps=r["ahead"]+r["dinner"]
@@ -54,10 +62,17 @@ for r in recipes:
     ing="".join(f'<li>{html.escape(i["line"])}</li>' for i in r["ingredients"])
     ahead=f'<h2>Make ahead</h2><ol>{"".join(f"<li>{html.escape(s)}</li>" for s in r["ahead"])}</ol>' if r["ahead"] else ""
     dn=f'<h2>{"At dinner" if r["ahead"] else "Steps"}</h2><ol start="{len(r["ahead"])+1}">{"".join(f"<li>{html.escape(s)}</li>" for s in r["dinner"])}</ol>'
+    bst=""
+    if r.get("boost"):
+        b=r["boost"]; low=n["pro"]<FLOOR
+        bst=(f'<h2>Optional protein boost</h2><p><b>{html.escape(b["name"])}:</b> {html.escape(b["line"])}. Adds {r["badds"]["pro"]} g protein and {r["badds"]["kcal"]} calories to the plate it goes on. {html.escape(b["how"])}</p>'
+             f'<p>Per serving: <b>{n["pro"]} g protein</b> and {n["kcal"]:,} calories as written; <b>{r["bnut"]["pro"]} g protein</b> and {r["bnut"]["kcal"]:,} calories with a boost pack.'
+             +(f' Under {FLOOR} g protein on its own, so add a boost pack to reach {FLOOR} g.' if low else '')+'</p>'
+             '<p class="mute">The boost is not part of the recipe, and the Nutrition Facts show the recipe without it.</p>')
     src=f'<p class="mute">Adapted from <a href="{html.escape(r["adapted"])}">the original recipe</a>.</p>' if r.get("adapted") else ""
     body=(f'<p class="crumb"><a href="../">All recipes</a></p><h1>{html.escape(r["name"])}</h1><p class="lede">{html.escape(r["description"])}</p>'
           f'<p class="meta"><b>{r["servings"]} servings</b> · {html.escape(r["method"])} · amounts by weight, with cups and spoons in brackets</p>'
-          f'<div class="cols"><div><h2>Ingredients</h2><ul>{ing}</ul>{ahead}{dn}{src}</div>{panel(n,r["servings"])}</div>')
+          f'<div class="cols"><div><h2>Ingredients</h2><ul>{ing}</ul>{ahead}{dn}{bst}{src}</div>{panel(n,r["servings"])}</div>')
     os.makedirs(os.path.join(ROOT,r["slug"]),exist_ok=True)
     open(os.path.join(ROOT,r["slug"],"index.html"),"w").write(page(r["name"],body,ld,r["description"]))
 groups={}
@@ -65,14 +80,16 @@ for r in recipes: groups.setdefault(r["batch"],[]).append(r)
 lis=""
 for b,rs in groups.items():
     lis+=f'<h2>{"Batch "+str(b) if b else "More recipes"}</h2><ul class="list">'+"".join(
-        f'<li><a href="{r["slug"]}/">{html.escape(r["name"])}</a><span>{r["nut"]["kcal"]:,} cal · {r["nut"]["pro"]} g protein per serving</span></li>' for r in rs)+"</ul>"
+        f'<li><a href="{r["slug"]}/">{html.escape(r["name"])}</a><span>{r["nut"]["kcal"]:,} cal · {r["nut"]["pro"]} g protein per serving{(" · "+str(r["bnut"]["pro"])+" g with a boost pack") if r.get("bnut") else ""}</span></li>' for r in rs)+"</ul>"
 open(os.path.join(ROOT,"index.html"),"w").write(page("Recipes",'<h1>Recipes</h1><p class="lede">Meal-prep dinners with ingredients by weight and estimated nutrition per serving.</p>'+lis,desc="Meal-prep recipes"))
 # menu.json: dates (America/New_York) -> recipe, for the mirror card
 menu=json.load(open(os.path.join(ROOT,"menu-dates.json")))
 bys={r["slug"]:r for r in recipes}
 out={"updated":datetime.date.today().isoformat(),"timezone":"America/New_York","days":{}}
 for day,slug in menu.items():
-    r=bys[slug]; out["days"][day]={"name":r["name"],"url":r["url"],"servings":r["servings"],"perServing":r["nut"]}
+    r=bys[slug]; e={"name":r["name"],"url":r["url"],"servings":r["servings"],"perServing":r["nut"],"proteinFloor":FLOOR,"belowFloor":r["nut"]["pro"]<FLOOR}
+    if r.get("boost"): e["boost"]={"name":r["boost"]["name"],"adds":r["badds"],"perServing":r["bnut"]}
+    out["days"][day]=e
 json.dump(out,open(os.path.join(ROOT,"menu.json"),"w"),indent=1)
 open(os.path.join(ROOT,".nojekyll"),"w").write("")
 print("built",len(recipes),"recipes")

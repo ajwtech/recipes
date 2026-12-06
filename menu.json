@@ -7,21 +7,47 @@
    "url": "https://ajwtech.github.io/recipes/chicken-carbonara-orzo/",
    "servings": 3,
    "perServing": {
-    "kcal": 870,
-    "fat": 35,
-    "sat": 12,
+    "kcal": 770,
+    "fat": 32,
+    "sat": 11,
     "trans": 0.0,
-    "chol": 225,
-    "na": 1850,
+    "chol": 165,
+    "na": 1810,
     "carb": 56,
     "fib": 4,
     "sug": 6,
     "add": 0,
-    "pro": 82,
-    "vd": 0.5,
+    "pro": 63,
+    "vd": 0.4,
     "ca": 150,
-    "fe": 4.6,
-    "k": 1230
+    "fe": 4.3,
+    "k": 940
+   },
+   "proteinFloor": 30,
+   "belowFloor": false,
+   "boost": {
+    "name": "Turkey boost pack",
+    "adds": {
+     "kcal": 170,
+     "pro": 21
+    },
+    "perServing": {
+     "kcal": 940,
+     "fat": 42,
+     "sat": 14,
+     "trans": 0.5,
+     "chol": 250,
+     "na": 1890,
+     "carb": 56,
+     "fib": 4,
+     "sug": 6,
+     "add": 0,
+     "pro": 84,
+     "vd": 0.8,
+     "ca": 170,
+     "fe": 5.4,
+     "k": 1210
+    }
    }
   },
   "2026-12-08": {
@@ -29,21 +55,47 @@
    "url": "https://ajwtech.github.io/recipes/balsamic-chicken-brussels-orzo/",
    "servings": 3,
    "perServing": {
-    "kcal": 800,
-    "fat": 31,
+    "kcal": 730,
+    "fat": 30,
     "sat": 13,
     "trans": 0.5,
-    "chol": 215,
-    "na": 870,
+    "chol": 175,
+    "na": 850,
     "carb": 60,
     "fib": 4,
     "sug": 12,
     "add": 0,
-    "pro": 69,
+    "pro": 56,
     "vd": 0.6,
     "ca": 160,
-    "fe": 4.2,
-    "k": 1220
+    "fe": 4.0,
+    "k": 1030
+   },
+   "proteinFloor": 30,
+   "belowFloor": false,
+   "boost": {
+    "name": "Turkey boost pack",
+    "adds": {
+     "kcal": 170,
+     "pro": 21
+    },
+    "perServing": {
+     "kcal": 900,
+     "fat": 39,
+     "sat": 16,
+     "trans": 0.5,
+     "chol": 260,
+     "na": 920,
+     "carb": 60,
+     "fib": 4,
+     "sug": 12,
+     "add": 0,
+     "pro": 77,
+     "vd": 0.9,
+     "ca": 180,
+     "fe": 5.1,
+     "k": 1300
+    }
    }
   },
   "2026-12-09": {
@@ -51,21 +103,47 @@
    "url": "https://ajwtech.github.io/recipes/sausage-broccoli-pasta/",
    "servings": 3,
    "perServing": {
-    "kcal": 1280,
-    "fat": 90,
-    "sat": 38,
-    "trans": 1.0,
-    "chol": 270,
-    "na": 1170,
-    "carb": 65,
+    "kcal": 950,
+    "fat": 63,
+    "sat": 26,
+    "trans": 0.5,
+    "chol": 140,
+    "na": 1110,
+    "carb": 64,
     "fib": 5,
-    "sug": 7,
+    "sug": 6,
     "add": 1,
-    "pro": 53,
-    "vd": 2.3,
-    "ca": 230,
-    "fe": 4.8,
-    "k": 1160
+    "pro": 32,
+    "vd": 1.5,
+    "ca": 180,
+    "fe": 3.7,
+    "k": 860
+   },
+   "proteinFloor": 30,
+   "belowFloor": false,
+   "boost": {
+    "name": "Turkey boost pack",
+    "adds": {
+     "kcal": 170,
+     "pro": 21
+    },
+    "perServing": {
+     "kcal": 1120,
+     "fat": 73,
+     "sat": 29,
+     "trans": 0.5,
+     "chol": 220,
+     "na": 1190,
+     "carb": 64,
+     "fib": 5,
+     "sug": 6,
+     "add": 1,
+     "pro": 53,
+     "vd": 1.8,
+     "ca": 210,
+     "fe": 4.8,
+     "k": 1130
+    }
    }
   },
   "2026-12-10": {
@@ -73,21 +151,47 @@
    "url": "https://ajwtech.github.io/recipes/sausage-artichoke-cavatappi/",
    "servings": 3,
    "perServing": {
-    "kcal": 1260,
-    "fat": 88,
-    "sat": 37,
+    "kcal": 980,
+    "fat": 67,
+    "sat": 29,
     "trans": 1.0,
-    "chol": 275,
-    "na": 1560,
-    "carb": 61,
+    "chol": 160,
+    "na": 1490,
+    "carb": 60,
     "fib": 5,
-    "sug": 6,
+    "sug": 5,
     "add": 0,
-    "pro": 55,
-    "vd": 2.2,
-    "ca": 270,
-    "fe": 4.5,
-    "k": 970
+    "pro": 34,
+    "vd": 1.6,
+    "ca": 230,
+    "fe": 3.4,
+    "k": 690
+   },
+   "proteinFloor": 30,
+   "belowFloor": false,
+   "boost": {
+    "name": "Turkey boost pack",
+    "adds": {
+     "kcal": 170,
+     "pro": 21
+    },
+    "perServing": {
+     "kcal": 1150,
+     "fat": 76,
+     "sat": 31,
+     "trans": 1.0,
+     "chol": 245,
+     "na": 1560,
+     "carb": 60,
+     "fib": 5,
+     "sug": 5,
+     "add": 0,
+     "pro": 55,
+     "vd": 1.9,
+     "ca": 260,
+     "fe": 4.5,
+     "k": 950
+    }
    }
   }
  }
