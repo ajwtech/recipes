@@ -12,7 +12,7 @@
    "g": 340
   },
   {
-   "line": "10 g (2 tsp) Great Value Minced Garlic in Water", "track": "10 g (2 tsp) Spice World Minced Garlic",
+   "line": "10 g (2 tsp) Great Value Minced Garlic in Water", "track": "10 g (2 tsp) minced garlic",
    "food": "garlic",
    "g": 10
   },
@@ -30,12 +30,12 @@
    "g": 225
   },
   {
-   "line": "120 g (1/2 cup) Wellsley Farms Heavy Whipping Cream", "track": "120 g (1/2 cup) Land O Lakes Heavy Whipping Cream",
+   "line": "120 g (1/2 cup) Wellsley Farms Heavy Whipping Cream", "track": "120 g (1/2 cup) heavy whipping cream",
    "food": "cream",
    "g": 120
   },
   {
-   "line": "60 g (1/4 cup) Kettle & Fire Chicken Bone Broth", "track": "60 g (1/4 cup) Pacific Foods Organic Chicken Bone Broth",
+   "line": "60 g (1/4 cup) Kettle & Fire Chicken Bone Broth", "track": "60 g (1/4 cup) chicken bone broth",
    "food": "bonebroth",
    "g": 60
   },
@@ -45,12 +45,12 @@
    "g": 42
   },
   {
-   "line": "1.5 g (1/2 tsp) Great Value Garlic Powder", "track": "1.5 g (1/2 tsp) McCormick Garlic Powder",
+   "line": "1.5 g (1/2 tsp) Great Value Garlic Powder", "track": "1.5 g (1/2 tsp) garlic powder",
    "food": "gpowder",
    "g": 1.5
   },
   {
-   "line": "0.5 g (1/4 tsp) ground black pepper", "track": "0.5 g (1/4 tsp) McCormick Ground Black Pepper"
+   "line": "0.5 g (1/4 tsp) ground black pepper", "track": "0.5 g (1/4 tsp) black pepper"
   },
   {
    "line": "50 g (1/2 cup) BelGioioso Grated Parmesan Cheese, divided",

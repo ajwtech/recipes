@@ -7,7 +7,7 @@
  "description": "Seared chicken breasts over creamy orzo with Brussels sprouts and Parmesan, finished with balsamic glaze and chives. The orzo is made ahead; the chicken is seared at dinner.",
  "ingredients": [
   {
-   "line": "510 g (18 oz) Wellsley Farms boneless skinless chicken breasts, halved through the middle if thicker than 2 cm (3/4 in)", "track": "510 g (18 oz) Tyson Fresh Boneless Skinless Chicken Breasts, halved through the middle if thicker than 2 cm (3/4 in)",
+   "line": "510 g (18 oz) Wellsley Farms boneless skinless chicken breasts, halved through the middle if thicker than 2 cm (3/4 in)", "track": "510 g (18 oz) raw boneless skinless chicken breast, halved through the middle if thicker than 2 cm (3/4 in)",
    "food": "chicken",
    "g": 510
   },
@@ -30,12 +30,12 @@
    "g": 170
   },
   {
-   "line": "360 g (1 1/2 cups) Kettle & Fire Chicken Bone Broth", "track": "360 g (1 1/2 cups) Pacific Foods Organic Chicken Bone Broth",
+   "line": "360 g (1 1/2 cups) Kettle & Fire Chicken Bone Broth", "track": "360 g (1 1/2 cups) chicken bone broth",
    "food": "bonebroth",
    "g": 360
   },
   {
-   "line": "60 g (1/4 cup) Wellsley Farms Heavy Whipping Cream", "track": "60 g (1/4 cup) Land O Lakes Heavy Whipping Cream",
+   "line": "60 g (1/4 cup) Wellsley Farms Heavy Whipping Cream", "track": "60 g (1/4 cup) heavy whipping cream",
    "food": "cream",
    "g": 60
   },
@@ -45,7 +45,7 @@
    "g": 170
   },
   {
-   "line": "10 g (2 tsp) Great Value Minced Garlic in Water", "track": "10 g (2 tsp) Spice World Minced Garlic",
+   "line": "10 g (2 tsp) Great Value Minced Garlic in Water", "track": "10 g (2 tsp) minced garlic",
    "food": "garlic",
    "g": 10
   },
