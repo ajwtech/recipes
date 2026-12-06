@@ -378,8 +378,8 @@
   "brand": "Great Value",
   "product": "Cream Cheese Brick, original, 8 oz",
   "store": "Walmart",
-  "upc": null,
-  "serving_label": "1 oz (28g) / 2 Tbsp",
+  "upc": "078742370477",
+  "serving_label": "1 oz (28 g / about 2 Tbsp)",
   "serving_g": 28,
   "per100": {
    "kcal": 321.429,
@@ -398,15 +398,15 @@
    "fe": 0.1,
    "k": 132
   },
-  "source_type": "third_party",
-  "source_url": "https://myfooddiary.com/foods/7648400/great-value-cream-cheese",
+  "source_type": "label photo",
+  "source_url": "",
   "off_used": false,
-  "verified": false,
+  "verified": true,
   "use": true,
-  "scan": true,
+  "scan": false,
   "submit_off": false,
   "checked": "2026-12-06",
-  "notes": "Walmart page confirms only 28 g / 90 kcal. Full panel third-party. Not on Open Food Facts. SCAN."
+  "notes": "Household photo of the package label, Dec 6 2026. Net wt 8 oz (226 g), 8 servings. Label zeros fall back to USDA under the rounding threshold."
  },
  "glaze": {
   "brand": "Bertolli",
