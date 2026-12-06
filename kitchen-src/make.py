@@ -75,7 +75,8 @@ function renderEmpty(){document.body.dataset.mode='shop';const c=$('#conn');c.cl
  $('#title').textContent=S.err?'Your sheet did not answer':'Opening your kitchen…';$('#sub').textContent=S.err||'';$('#headx').innerHTML='';$('#jumps').innerHTML='';
  $('#stage').innerHTML=S.err?`<section class="panel"><p>${esc(S.err)}</p><div class="ctl"><button class="pri" id="refresh">Try again</button><button id="connect">Sheet settings</button></div></section>`:'';$('#foot').innerHTML=''}
 function openSetup(){const d=$('#setup');$('#su-url').value=CFG?.url||'';$('#su-key').value=CFG?.key||'';$('#su-names').value=(CFG?.names||[]).join(', ');$('#su-msg').textContent='';$('#su-link').hidden=!CFG;$('#su-demo').hidden=MODE==='demo';d.showModal()}
-HOOK.render=render;HOOK.toast=toast;HOOK.onPartner=()=>flash('#conn');
+function sceneState(){const T=S.tabs||{},yes=v=>v===true||String(v).toUpperCase()==='TRUE';const cnt=(t,col)=>{const v=T[t]||[];const h=v[0]||[],ci=h.indexOf(col);const rows=v.slice(1).filter(r=>r[0]===D.week);return{n:rows.length,d:ci<0?0:rows.filter(r=>yes(r[ci])).length}};const st={prep:cnt('Prep day','Done'),orders:cnt('Orders','Checked out'),cooked:cnt('Dinners','Cooked'),groc:cnt('Groceries','Got it')};const k=JSON.stringify(st);if(k!==sceneState.k){sceneState.k=k;window.KL_STATE=st;dispatchEvent(new CustomEvent('kl:state',{detail:st}))}}
+HOOK.render=()=>{render();try{sceneState()}catch(e){}};HOOK.toast=toast;HOOK.onPartner=()=>flash('#conn');
 HOOK.onWeek=()=>{const b=$('#bands');if(b)b.innerHTML='';document.querySelectorAll('#rib .ev').forEach(e=>e.remove())};
 setInterval(()=>{if(S.timer)drawTimer()},1000);
 if(dict){$('#askmic').hidden=false;

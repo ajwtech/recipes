@@ -146,6 +146,20 @@ async function start() {
   matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => { INK = css('--ink'); fillM.color.copy(INK); faintM.color.copy(INK); grid.material.color.copy(INK); scene.fog.color.copy(css('--bg')); toCol.copy(css('--acc')); colT = 0; fromCol.copy(lineM.color); });
   setMode();
 
+  // The pieces answer the sheet: lit panes for prep done, parcels for orders, rings for dinners cooked.
+  const setLines = (grp, st, on) => grp.traverse(o => { if (o.isLineSegments || o.isLine) o.material = on ? st.userData.lm : st.userData.fm; });
+  const applyState = d => {
+    if (!d) return;
+    const P = ST.prep, pn = d.prep && d.prep.n ? Math.round(5 * d.prep.d / d.prep.n) : -1;
+    if (pn >= 0) P.children.forEach((c, i) => setLines(c, P, i < pn || (pn === 0 && i === 2)));
+    const O = ST.shop, on = d.orders && d.orders.n ? d.orders : null;
+    if (on) O.children.forEach((c, i) => { c.visible = i < Math.max(1, Math.min(3, on.n)); setLines(c, O, i < on.d || on.d === 0); });
+    const C = ST.done, cn = d.cooked ? d.cooked.d : 0;
+    C.children.forEach((c, i) => { if (i > 0) c.visible = i <= Math.max(1, cn); });
+    while (cn > C.children.length - 1 && C.children.length < 6) { const r = ring(.5 - (C.children.length - 1) * .07, 96, C.userData.lm); r.position.y = .4 + (C.children.length - 1) * .18; C.add(r); }
+  };
+  addEventListener('kl:state', e => applyState(e.detail)); applyState(window.KL_STATE);
+
   // A tick lifts the active piece's lines for a moment.
   let glow = 0; addEventListener('kl:tick', () => { glow = 1; });
 
