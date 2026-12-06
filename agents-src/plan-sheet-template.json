@@ -1,44 +1,154 @@
 {
+ "spec_version": "{SPEC}",
  "about": "Layout of a household's private meal-plan Google Sheet. Make one sheet per household with these four tabs, in this order, with these headers in row 1. Explained at https://ajwtech.github.io/recipes/agents/",
  "name": "Dinner Plan",
  "tabs": [
-  {"name": "Dinners", "one_row_per": "dinner",
+  {
+   "name": "Dinners",
+   "one_row_per": "dinner",
    "columns": [
-    {"header": "Week of", "type": "date", "note": "Monday of the dinner week. Same value on every row of that week, on every tab."},
-    {"header": "Batch", "type": "text", "note": "The plan's name, e.g. Batch 1: Creamy Italian Trattoria"},
-    {"header": "Date", "type": "date", "note": "The night this dinner is cooked"},
-    {"header": "Dinner", "type": "text", "note": "Dinner name, in the batch's order (Dinner 1 first)"},
-    {"header": "Recipe page", "type": "url", "note": "The recipe's page on the site"},
-    {"header": "Cook with", "type": "text", "note": "Appliance, e.g. Skillet"},
-    {"header": "Meat is in", "type": "text", "note": "Fridge for Dinner 1, Freezer for the rest"},
-    {"header": "Move meat to fridge", "type": "date or text", "note": "The night before the dinner; 'Already in the fridge' for Dinner 1"},
-    {"header": "Cooked", "type": "checkbox"},
-    {"header": "Cooked by", "type": "text", "note": "First name of whoever ticked Cooked"},
-    {"header": "Notes", "type": "text"}
-   ]},
-  {"name": "Prep day", "one_row_per": "prep step",
+    {
+     "header": "Week of",
+     "type": "date",
+     "note": "Monday of the dinner week. Same value on every row of that week, on every tab."
+    },
+    {
+     "header": "Batch",
+     "type": "text",
+     "note": "The plan's name, e.g. Batch 1: Creamy Italian Trattoria"
+    },
+    {
+     "header": "Date",
+     "type": "date",
+     "note": "The night this dinner is cooked"
+    },
+    {
+     "header": "Dinner",
+     "type": "text",
+     "note": "Dinner name, in the batch's order (Dinner 1 first)"
+    },
+    {
+     "header": "Recipe page",
+     "type": "url",
+     "note": "The recipe's page on the site"
+    },
+    {
+     "header": "Cook with",
+     "type": "text",
+     "note": "Appliance, e.g. Skillet"
+    },
+    {
+     "header": "Meat is in",
+     "type": "text",
+     "note": "Fridge for Dinner 1, Freezer for the rest"
+    },
+    {
+     "header": "Move meat to fridge",
+     "type": "date or text",
+     "note": "The night before the dinner; 'Already in the fridge' for Dinner 1"
+    },
+    {
+     "header": "Cooked",
+     "type": "checkbox"
+    },
+    {
+     "header": "Cooked by",
+     "type": "text",
+     "note": "First name of whoever ticked Cooked"
+    },
+    {
+     "header": "Notes",
+     "type": "text"
+    }
+   ]
+  },
+  {
+   "name": "Prep day",
+   "one_row_per": "prep step",
    "columns": [
-    {"header": "Week of", "type": "date"},
-    {"header": "Stage", "type": "text", "note": "Prep station from the batch page, e.g. Cooked food first"},
-    {"header": "Step", "type": "text"},
-    {"header": "Details", "type": "text"},
-    {"header": "Done", "type": "checkbox"},
-    {"header": "Done by", "type": "text"}
-   ]},
-  {"name": "Groceries", "one_row_per": "item to buy",
+    {
+     "header": "Week of",
+     "type": "date"
+    },
+    {
+     "header": "Stage",
+     "type": "text",
+     "note": "Prep station from the batch page, e.g. Cooked food first"
+    },
+    {
+     "header": "Step",
+     "type": "text"
+    },
+    {
+     "header": "Details",
+     "type": "text"
+    },
+    {
+     "header": "Done",
+     "type": "checkbox"
+    },
+    {
+     "header": "Done by",
+     "type": "text"
+    }
+   ]
+  },
+  {
+   "name": "Groceries",
+   "one_row_per": "item to buy",
    "columns": [
-    {"header": "Week of", "type": "date"},
-    {"header": "Section", "type": "text", "note": "Shopping-list section from the batch page"},
-    {"header": "Item", "type": "text"},
-    {"header": "Amount", "type": "text", "note": "Grams first, cups or spoons beside"},
-    {"header": "Used in", "type": "text"},
-    {"header": "Brand and product", "type": "text", "note": "What the household actually buys"},
-    {"header": "Store", "type": "text"},
-    {"header": "Got it", "type": "checkbox"},
-    {"header": "Got by", "type": "text"}
-   ]},
-  {"name": "How to use", "one_row_per": "line of plain text",
-   "columns": [{"header": "How to use this sheet", "type": "text", "note": "Short notes for people and agents. Link to https://ajwtech.github.io/recipes/agents/"}]}
+    {
+     "header": "Week of",
+     "type": "date"
+    },
+    {
+     "header": "Section",
+     "type": "text",
+     "note": "Shopping-list section from the batch page"
+    },
+    {
+     "header": "Item",
+     "type": "text"
+    },
+    {
+     "header": "Amount",
+     "type": "text",
+     "note": "Grams first, cups or spoons beside"
+    },
+    {
+     "header": "Used in",
+     "type": "text"
+    },
+    {
+     "header": "Brand and product",
+     "type": "text",
+     "note": "What the household actually buys"
+    },
+    {
+     "header": "Store",
+     "type": "text"
+    },
+    {
+     "header": "Got it",
+     "type": "checkbox"
+    },
+    {
+     "header": "Got by",
+     "type": "text"
+    }
+   ]
+  },
+  {
+   "name": "How to use",
+   "one_row_per": "line of plain text",
+   "columns": [
+    {
+     "header": "How to use this sheet",
+     "type": "text",
+     "note": "Short notes for people and agents. Link to https://ajwtech.github.io/recipes/agents/"
+    }
+   ]
+  }
  ],
  "formatting": [
   "Row 1 holds the headers and is frozen.",
@@ -54,5 +164,15 @@
   "Never untick someone else's box unless your person asks.",
   "Add to a Notes cell; never overwrite it.",
   "Keep the sheet private: share only with named people as Editor, never by link."
- ]
+ ],
+ "version_record": {
+  "tab": "How to use",
+  "cells": {
+   "B1": "Spec version",
+   "C1": "the spec version the plan was built on, e.g. 1.1.0",
+   "B2": "Local changes",
+   "C2": "changes the household made to the layout, or None"
+  },
+  "missing": "A sheet with no version cells counts as 1.0.0."
+ }
 }

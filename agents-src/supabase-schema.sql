@@ -1,4 +1,4 @@
--- Household meal plan: Supabase schema.
+-- Household meal plan: Supabase schema {SCHEMA} (spec {SPEC}).
 -- Mirrors the plan sheet's tabs (Dinners, Prep day, Groceries) as tables,
 -- with households and members so each household sees only its own rows.
 -- Explained at https://ajwtech.github.io/recipes/agents/#supabase
@@ -209,3 +209,19 @@ create or replace view public.dinners_view with (security_invoker = on) as
   from public.dinners d
   left join public.household_members m
     on m.household_id = d.household_id and m.user_id = d.cooked_by;
+
+-- Version record -------------------------------------------------------
+-- Which spec and schema this database was built on. Members can read it;
+-- only the project's administrator changes it, after an upgrade.
+
+create table public.plan_meta (
+  key   text primary key,
+  value text not null
+);
+alter table public.plan_meta enable row level security;
+create policy "signed-in users read versions" on public.plan_meta
+  for select using (auth.uid() is not null);
+insert into public.plan_meta(key, value) values
+  ('spec_version',   '{SPEC}'),
+  ('schema_version', '{SCHEMA}'),
+  ('local_changes',  'None');

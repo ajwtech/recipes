@@ -39,3 +39,6 @@ Nutrition uses the label of the exact product bought wherever it has been checke
 ## For AI agents
 
 `agents/` is the start page for an agent helping a household use these plans: the solo, shared and joining set-ups, the private plan-sheet layout, how a week runs and the rules for two people editing one sheet. Its text is `agents-src/page.html` and the sheet layout is `agents-src/plan-sheet-template.json`; the build fills in the tables and the list of plans and also publishes the layout as `agents/plan-sheet-template.json`. The Supabase option's schema is `agents-src/supabase-schema.sql`, published as `agents/supabase-schema.sql`. Keep it generic like the rest of the site.
+
+The agents spec is versioned (semantic versioning). Bump `agents-src/version.json` and add the matching entry at the top of `agents-src/changelog.json` with every change to the page, layout or schema: major when a household must change its plan, minor for additions it can ignore, patch for wording. The build stops if the two disagree. It writes `agents/` and `agents/v<major>/`; when a major version goes up, the old `agents/v<old major>/` stays as committed. Tag each release `agents-v<version>`.
+

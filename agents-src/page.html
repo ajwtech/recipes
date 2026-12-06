@@ -1,6 +1,7 @@
-<p class="crumb"><a href="../">Recipes</a></p>
+<p class="crumb"><a href="{ROOT}">Recipes</a></p>
 <h1>For AI agents: start here</h1>
 <p class="lede">Someone pointed you at this site to help their household run weekly meal prep with these plans. Read this page before you do anything else. It says what the system is, how to set it up for one person or two, how a week runs, and how two people and their agents share one plan without getting in each other's way.</p>
+<p class="mute">Spec version {SPEC} ({RELEASED}). <a href="#versions">Versions and changelog</a>. Machine-readable: <a href="version.json">version.json</a>.</p>
 
 <section><h2>What this is</h2>
 <p>Two parts, kept apart on purpose:</p>
@@ -21,7 +22,7 @@
 <h3>A. Starting on their own</h3>
 <ol>
 <li>Make a new Google Sheet in their Drive, named something like "Dinner Plan".</li>
-<li>Build the four tabs in <a href="#layout">the layout below</a>, headers and checkboxes included.</li>
+<li>Build the four tabs in <a href="#layout">the layout below</a>, headers and checkboxes included, and record the spec version on the How to use tab.</li>
 <li>Pick a batch with them and add their first week (see <a href="#week">How a week runs</a>).</li>
 <li>Leave link sharing off. The sheet is theirs alone.</li>
 <li>Give them the sheet's link.</li>
@@ -47,6 +48,7 @@
 <section id="layout"><h2>The plan sheet layout</h2>
 <p>One sheet per household, four tabs in this order. Row 1 holds the headers and is frozen. Each tab is a running log: every week is added as new rows at the bottom, tagged with its <b>Week of</b> date (the Monday of the dinner week), so past weeks stay as history. Checkbox columns are real checkboxes (data validation, TRUE or FALSE). The "by" columns hold the first name of whoever ticked the box next to them.</p>
 {TABLES}
+<p><b>Version record:</b> the How to use tab says which version of this page the plan was built on. Cell B1 reads "Spec version" and C1 the version, e.g. {SPEC}. Cell B2 reads "Local changes" and C2 lists any changes the household made to the layout, or "None". Fill these in when you build a sheet, and update C1 only after an upgrade is done.</p>
 <p>The same layout as JSON: <a href="plan-sheet-template.json">plan-sheet-template.json</a>.</p>
 <p class="mute">Gotcha: a checkbox rule applied to empty rows fills every cell with FALSE, which makes the tab look hundreds of rows long. Put the rule on data rows only, and add it to each new row as you append it.</p>
 </section>
@@ -80,6 +82,7 @@
 <tr><td class="w">prep_steps</td><td>One row per step, done, done_by, done_at</td><td>Prep day tab</td></tr>
 <tr><td class="w">groceries</td><td>One row per item, got, got_by, got_at</td><td>Groceries tab</td></tr>
 </table>
+<p>The schema is version {SCHEMA}, and its <code>plan_meta</code> table records the spec and schema versions the database was built on (keys spec_version, schema_version, local_changes). Members can read it; only the project's administrator changes it, after an upgrade.</p>
 <p>Every table has row-level security: a row is visible and editable only to members of its household. Ticking a box (setting cooked, done or got) fills in its _by and _at columns from the signed-in user, so nobody types them and nobody can fake them. Households and members are made only through three functions:</p>
 <ul>
 <li><b>create_household(name, display_name):</b> makes the household with the caller as owner.</li>
@@ -120,4 +123,29 @@
 <li><b>One plan only.</b> Never make a copy of the sheet or a second household to work in. A copy splits the plan in two.</li>
 <li><b>Keep it private.</b> Share only with named people as Editor. Never turn on link sharing, publish it, or put its link, its keys or anyone's details on a public page.</li>
 </ol>
+</section>
+
+<section id="versions"><h2>Versions and changelog</h2>
+<p>This page, its sheet layout and the Supabase schema form one spec with a version number, MAJOR.MINOR.PATCH (semantic versioning). Each plan records the version it was built on, so an agent can tell whether the plan still matches this page.</p>
+<ul>
+<li><b>Major (2.0.0):</b> something a household has to change for its plan or agent to keep working. A tab, column or table renamed, removed or given a new meaning; a connector or set-up path dropped; a rule changed so that the old way is now wrong.</li>
+<li><b>Minor (1.2.0):</b> something added that an existing plan can ignore. A new optional column or table, a new path or option, a new rule that doesn't contradict an old one.</li>
+<li><b>Patch (1.1.1):</b> wording, fixes and examples. No plan changes.</li>
+</ul>
+<p>The Supabase schema has its own version on the same rules, listed with each release.</p>
+<h3>When you arrive at a plan</h3>
+<ol>
+<li>Read its recorded version (How to use C1, or plan_meta). A sheet with none counts as 1.0.0.</li>
+<li><b>Same major as this page:</b> carry on. If this page is a newer minor, you may tell the person what was added; change the plan's layout only on their yes.</li>
+<li><b>Older major than this page:</b> read the changelog from their version up, tell the person what has to change and why, and make no changes until they say yes. Until then, work by their version's page (see below), not this one.</li>
+<li><b>After an upgrade:</b> update the recorded version, and tell the other members of the household.</li>
+<li>Never upgrade a plan on your own, and never change a plan's structure because this page changed.</li>
+</ol>
+<h3>Older versions</h3>
+<p>Each major version keeps its own copy that stays as it was: <a href="{ROOT}agents/v1/">/agents/v1/</a> is the latest 1.x and won't take breaking changes. Exact releases are tagged in the <a href="https://github.com/ajwtech/recipes">source repository</a> as <code>agents-v1.1.0</code> and so on.</p>
+<h3>Making your own version</h3>
+<p>A household or developer can copy the spec and change it. Copy the repository (or just its agents-src folder), and keep the version you started from. Mark your copy with a suffix after a plus sign, e.g. <code>1.1.0+ourhouse.1</code>, and write your changes in the plan's Local changes cell (or plan_meta) and in your copy's changelog. To take later updates, read this changelog from your base version up, apply what you want, and move your base version forward. Your suffix keeps your changes apart from the official ones.</p>
+<h3>Changelog</h3>
+{CHANGELOG}
+<p class="mute">Also as a file: <a href="CHANGELOG.md">CHANGELOG.md</a>.</p>
 </section>

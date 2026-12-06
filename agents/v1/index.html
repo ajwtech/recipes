@@ -1,0 +1,196 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>For AI agents: start here (spec 1.1.0)</title><meta name="description" content="How an AI agent sets up and runs a household meal-prep plan with these recipes, solo or shared with a partner"><style>:root{color-scheme:light dark;--bg:#fff;--ink:#171a17;--mute:#5a625b;--line:#d9ddd8;--acc:#2f6b3a}
+@media (prefers-color-scheme:dark){:root{--bg:#121513;--ink:#eef1ec;--mute:#a7b0a8;--line:#2c322d;--acc:#7cc58a}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif}
+main{max-width:1000px;margin:0 auto;padding:24px 16px 48px}h1{font-size:clamp(28px,5vw,40px);line-height:1.1;margin:8px 0}
+h2{font-size:20px;margin:22px 0 6px}a{color:var(--acc)}.lede{color:var(--mute);max-width:65ch}.meta{font-size:15px}.mute,.crumb{font-size:14px;color:var(--mute)}
+ul,ol{padding-left:22px}li{margin:4px 0}.cols{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:32px;align-items:start}
+.list{list-style:none;padding:0}.list li{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;border-bottom:1px solid var(--line);padding:10px 0}.list span{color:var(--mute);font-size:15px}
+.nf{border:2px solid var(--ink);padding:4px 8px;font-size:14px;line-height:1.3;margin-top:22px}.nf h2{font:800 28px/1 system-ui,sans-serif;margin:2px 0}
+.nf .r{display:flex;justify-content:space-between;gap:8px;border-top:1px solid var(--ink);padding:2px 0}.nf .sm{border-top:0}
+.nf .sz{font-size:16px;border-bottom:8px solid var(--ink)}.nf .cal{border-top:0;align-items:end;border-bottom:4px solid var(--ink)}
+.nf .cal>b{font-size:32px;line-height:1}.nf .cal span b{font-size:22px}.nf .dvh{justify-content:flex-end;border-top:0}
+.nf .i{padding-left:14px}.nf .ii{padding-left:28px}.nf .thick{border-bottom:8px solid var(--ink)}
+.nf p{font-size:11px;margin:4px 0 2px;border-top:4px solid var(--ink);padding-top:4px}
+@media (max-width:720px){.cols{grid-template-columns:1fr}}
+@media print{:root{color-scheme:light}body{background:#fff;color:#000}.crumb{display:none}a{color:#000}}
+/* meal-prep plans */
+.off{font-size:12px;color:var(--mute);margin-left:6px;white-space:nowrap}.inbatch{font-size:15px;margin:4px 0}
+.plans{list-style:none;padding:0}.plans li{border:1px solid var(--line);border-radius:10px;padding:14px 16px;margin:12px 0}.plans p{margin:4px 0}.pl{font-size:22px;font-weight:700}
+.hero{border-bottom:1px solid var(--line);padding-bottom:18px}.eyebrow{text-transform:uppercase;letter-spacing:.08em;font-size:13px;font-weight:700;color:var(--acc);margin:0}.lede.big{font-size:20px}
+.stats{list-style:none;padding:0;display:flex;flex-wrap:wrap;gap:10px 28px;margin:14px 0 0}.stats li{font-size:14px;color:var(--mute);margin:0}.stats b{display:block;font-size:28px;color:var(--ink);line-height:1.1}
+.ticks li{margin:2px 0}.menu{list-style:none;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:14px}
+.dish{border:1px solid var(--line);border-radius:10px;padding:14px;margin:0}.dish h3,.kit h3{margin:2px 0 6px;font-size:19px}.dish p{margin:4px 0;font-size:15px}
+.dno{font-size:13px;font-weight:700;color:var(--acc);text-transform:uppercase;letter-spacing:.06em}
+.two,.shop{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}.shopsec h3,.two h3{font-size:17px;margin:12px 0 4px}
+table{border-collapse:collapse;width:100%;font-size:15px}td,th{text-align:left;padding:6px;border-bottom:1px solid var(--line);vertical-align:top}th{font-size:13px;color:var(--mute)}td.w{white-space:nowrap}
+.tag{font-size:12px;font-weight:600;padding:2px 8px;border-radius:20px;border:1px solid var(--line);color:var(--mute);vertical-align:middle}.tag.raw{border-color:#c63a24;color:#c63a24}
+.prepgrid{display:grid;grid-template-columns:minmax(0,1fr) 240px;gap:28px;align-items:start}.side{position:sticky;top:12px;border:1px solid var(--line);border-radius:10px;padding:14px}
+.cnt{font-size:34px;font-weight:700}.prog{height:10px;border-radius:6px;background:var(--line);overflow:hidden;margin:8px 0}.prog i{display:block;height:100%;width:0;background:var(--acc)}
+.stage h3{font-size:18px;margin:20px 0 2px}.steps{list-style:none;padding:0;margin:6px 0}.steps li{border-top:1px solid var(--line);margin:0}
+.steps label{display:grid;grid-template-columns:28px 1fr;gap:10px;padding:10px 2px;cursor:pointer}.steps input{width:20px;height:20px;margin:3px 0 0;accent-color:var(--acc)}
+.steps b{display:block}.steps .d{color:var(--mute);font-size:15px}.steps li.done .t{text-decoration:line-through;color:var(--mute)}
+.pbtn{font:inherit;font-size:14px;padding:8px 12px;border-radius:6px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer;min-height:40px;margin:8px 0}
+.kit{border:2px solid var(--ink);border-radius:8px;margin:16px 0;overflow:hidden}.kh{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:12px 14px;border-bottom:2px dashed var(--line)}
+.kh a{color:inherit}.where{font-size:13px;font-weight:600;padding:3px 8px;border-radius:4px;align-self:start;border:1px solid var(--line)}.fz{color:#c63a24;border-color:#c63a24}.fr{color:var(--acc);border-color:var(--acc)}
+.kb{display:grid;grid-template-columns:minmax(0,1fr) 280px;gap:18px;padding:12px 14px;align-items:start}.kb .nf{margin-top:0}
+.bags{list-style:none;padding:0;margin:0 0 10px}.bags li{display:grid;grid-template-columns:28px 1fr;gap:8px;margin:0;padding:5px 0;border-bottom:1px solid var(--line);font-size:15px}
+.n{font-weight:700;border:1px solid var(--ink);border-radius:4px;text-align:center;height:24px}.pk{display:block;font-size:13px;color:var(--mute)}
+.label{border:1px solid var(--line);border-radius:6px;padding:10px 12px;font-size:15px}.label ol{margin:4px 0 0}.label p{margin:6px 0 0;font-weight:600}
+.kiteq{margin:10px 0 0;font-size:15px}.kiteq ul{margin:4px 0 0;padding-left:20px}.kiteq li{margin:1px 0}
+@media (max-width:760px){.two,.shop,.prepgrid,.kb{grid-template-columns:minmax(0,1fr)}.side{position:static}}
+@media print{.noprint,.off{display:none!important}main{padding:0}.kit{break-inside:avoid;break-after:page;border-color:#000}.kit:last-of-type{break-after:auto}
+ body[data-only]:not([data-only="all"]) .kit{display:none}body[data-only="kit1"] #kit1,body[data-only="kit2"] #kit2,body[data-only="kit3"] #kit3,body[data-only="kit4"] #kit4,body[data-only="kit5"] #kit5,body[data-only="kit6"] #kit6{display:block}
+ body[data-batch] main>section:not(#kits){display:none}.kb{grid-template-columns:minmax(0,1fr) 3in}}
+.upc{font-size:12px;color:var(--mute);margin-left:6px;white-space:nowrap}
+</style></head><body><main><p class="crumb"><a href="../../">Recipes</a></p>
+<h1>For AI agents: start here</h1>
+<p class="lede">Someone pointed you at this site to help their household run weekly meal prep with these plans. Read this page before you do anything else. It says what the system is, how to set it up for one person or two, how a week runs, and how two people and their agents share one plan without getting in each other's way.</p>
+<p class="mute">Spec version 1.1.0 (2026-12-06). <a href="#versions">Versions and changelog</a>. Machine-readable: <a href="version.json">version.json</a>.</p>
+
+<section><h2>What this is</h2>
+<p>Two parts, kept apart on purpose:</p>
+<ul>
+<li><b>This site (public):</b> recipes and meal-prep plans. A plan (a "batch") is a few dinners prepped in one session, packed as numbered kits and finished on the night in two or three steps. Amounts are in grams first, with cups or spoons beside. Each batch page has the menu, a shopping list, prep steps by station and a printable kit card per dinner.</li>
+<li><b>The household's plan (private):</b> their weeks: which batch, which nights, the prep-day checklist, the grocery list and tick boxes that each person can tick. It lives in one of two places:
+<ul>
+<li><b>A Google Sheet</b> in their own Google Drive. The cheap, easy way to start, and what most of this page describes.</li>
+<li><b>A Supabase database</b>, for a household that wants a proper database: real users, rows only members can see, and ticks that record who and when by themselves. See <a href="#supabase">the Supabase option</a>.</li>
+</ul></li>
+</ul>
+<p>Anything personal (names, dates, stores, who did what) goes in the sheet and never on this site. The site stays generic.</p>
+<p>For the sheet, you need a Google Drive connection (and Google Sheets, where offered) in the person's Claude to make, share, read and edit it. If it isn't connected, ask the person to connect it first. Not sure which to use? Start with the sheet; it can move to Supabase later.</p>
+</section>
+
+<section><h2>Pick a path</h2>
+<p>Ask the person which of these fits. One question is enough.</p>
+<h3>A. Starting on their own</h3>
+<ol>
+<li>Make a new Google Sheet in their Drive, named something like "Dinner Plan".</li>
+<li>Build the four tabs in <a href="#layout">the layout below</a>, headers and checkboxes included, and record the spec version on the How to use tab.</li>
+<li>Pick a batch with them and add their first week (see <a href="#week">How a week runs</a>).</li>
+<li>Leave link sharing off. The sheet is theirs alone.</li>
+<li>Give them the sheet's link.</li>
+</ol>
+<h3>B. Starting with a partner</h3>
+<ol>
+<li>Do steps 1 to 3 of path A.</li>
+<li>Ask the person for their partner's Google account email. Don't guess it, and check it with them before you share.</li>
+<li>Share the sheet with that email as <b>Editor</b> through Google Drive. Never "anyone with the link", never public.</li>
+<li>Tell the person what their partner does next: connect Google Drive in their own Claude, then send their Claude to this page and say they are joining a plan someone shared with them (path C).</li>
+</ol>
+<p class="mute">A solo plan becomes a shared one the same way: do steps 2 to 4 on the existing sheet. Don't start a second sheet.</p>
+<h3>C. Joining a plan someone shared</h3>
+<ol>
+<li>Make sure Google Drive is connected in this person's Claude.</li>
+<li>Find the sheet: ask for its link, or search their Drive for a spreadsheet shared with them with "Dinner Plan" or "Meal" in the name. If more than one fits, ask which.</li>
+<li>Read its <b>How to use</b> tab, then the current week on each tab.</li>
+<li>Tell the person which sheet and week you found.</li>
+<li>Don't make a new sheet or change the layout. Write to it only as <a href="#sharing">Sharing without stepping on each other</a> says.</li>
+</ol>
+</section>
+
+<section id="layout"><h2>The plan sheet layout</h2>
+<p>One sheet per household, four tabs in this order. Row 1 holds the headers and is frozen. Each tab is a running log: every week is added as new rows at the bottom, tagged with its <b>Week of</b> date (the Monday of the dinner week), so past weeks stay as history. Checkbox columns are real checkboxes (data validation, TRUE or FALSE). The "by" columns hold the first name of whoever ticked the box next to them.</p>
+<h3>Dinners</h3><p class="mute">One row per dinner.</p><table><tr><th>Column</th><th>Holds</th><th>Notes</th></tr><tr><td class="w">Week of</td><td>date</td><td>Monday of the dinner week. Same value on every row of that week, on every tab.</td></tr><tr><td class="w">Batch</td><td>text</td><td>The plan&#x27;s name, e.g. Batch 1: Creamy Italian Trattoria</td></tr><tr><td class="w">Date</td><td>date</td><td>The night this dinner is cooked</td></tr><tr><td class="w">Dinner</td><td>text</td><td>Dinner name, in the batch&#x27;s order (Dinner 1 first)</td></tr><tr><td class="w">Recipe page</td><td>url</td><td>The recipe&#x27;s page on the site</td></tr><tr><td class="w">Cook with</td><td>text</td><td>Appliance, e.g. Skillet</td></tr><tr><td class="w">Meat is in</td><td>text</td><td>Fridge for Dinner 1, Freezer for the rest</td></tr><tr><td class="w">Move meat to fridge</td><td>date or text</td><td>The night before the dinner; &#x27;Already in the fridge&#x27; for Dinner 1</td></tr><tr><td class="w">Cooked</td><td>checkbox</td><td></td></tr><tr><td class="w">Cooked by</td><td>text</td><td>First name of whoever ticked Cooked</td></tr><tr><td class="w">Notes</td><td>text</td><td></td></tr></table><h3>Prep day</h3><p class="mute">One row per prep step.</p><table><tr><th>Column</th><th>Holds</th><th>Notes</th></tr><tr><td class="w">Week of</td><td>date</td><td></td></tr><tr><td class="w">Stage</td><td>text</td><td>Prep station from the batch page, e.g. Cooked food first</td></tr><tr><td class="w">Step</td><td>text</td><td></td></tr><tr><td class="w">Details</td><td>text</td><td></td></tr><tr><td class="w">Done</td><td>checkbox</td><td></td></tr><tr><td class="w">Done by</td><td>text</td><td></td></tr></table><h3>Groceries</h3><p class="mute">One row per item to buy.</p><table><tr><th>Column</th><th>Holds</th><th>Notes</th></tr><tr><td class="w">Week of</td><td>date</td><td></td></tr><tr><td class="w">Section</td><td>text</td><td>Shopping-list section from the batch page</td></tr><tr><td class="w">Item</td><td>text</td><td></td></tr><tr><td class="w">Amount</td><td>text</td><td>Grams first, cups or spoons beside</td></tr><tr><td class="w">Used in</td><td>text</td><td></td></tr><tr><td class="w">Brand and product</td><td>text</td><td>What the household actually buys</td></tr><tr><td class="w">Store</td><td>text</td><td></td></tr><tr><td class="w">Got it</td><td>checkbox</td><td></td></tr><tr><td class="w">Got by</td><td>text</td><td></td></tr></table><h3>How to use</h3><p class="mute">One row per line of plain text.</p><table><tr><th>Column</th><th>Holds</th><th>Notes</th></tr><tr><td class="w">How to use this sheet</td><td>text</td><td>Short notes for people and agents. Link to https://ajwtech.github.io/recipes/agents/</td></tr></table>
+<p><b>Version record:</b> the How to use tab says which version of this page the plan was built on. Cell B1 reads "Spec version" and C1 the version, e.g. 1.1.0. Cell B2 reads "Local changes" and C2 lists any changes the household made to the layout, or "None". Fill these in when you build a sheet, and update C1 only after an upgrade is done.</p>
+<p>The same layout as JSON: <a href="plan-sheet-template.json">plan-sheet-template.json</a>.</p>
+<p class="mute">Gotcha: a checkbox rule applied to empty rows fills every cell with FALSE, which makes the tab look hundreds of rows long. Put the rule on data rows only, and add it to each new row as you append it.</p>
+</section>
+
+<section id="week"><h2>How a week runs</h2>
+<ol>
+<li><b>Pick:</b> choose a batch with the person, a prep day and the dinner nights.</li>
+<li><b>Plan:</b> append that week's rows. Dinners gets one row per dinner in the batch's order, Dinner 1 first. Prep day gets one row per step from the batch page's Prep section, in order. Groceries gets one row per item from its shopping list. Every row gets the same Week of date. Set each checkbox to FALSE.</li>
+<li><b>Meat timing:</b> Dinner 1's raw meat goes in the fridge on prep day; the rest is frozen. Each frozen pack moves to the fridge the night before its dinner, so "Move meat to fridge" is the day before its Date. That column is what a reminder should read.</li>
+<li><b>Shop:</b> tick Got it as items are bought or arrive, and fill in Brand and product and Store with what was actually bought.</li>
+<li><b>Prep day:</b> work through the stages in order and tick Done for each step.</li>
+<li><b>Cook night:</b> open the dinner's recipe page or kit card, cook, tick Cooked.</li>
+<li><b>Changes:</b> a moved night or a swapped item goes in Notes, or in the Date or Item cell if the plan really changed.</li>
+<li><b>Next week:</b> append new rows below. Never delete or overwrite old weeks.</li>
+</ol>
+<h3>Plans on this site</h3>
+<ul><li><a href="../../batches/creamy-italian-trattoria/">Creamy Italian Trattoria</a>: 4 dinners. Data: <a href="../../data/batches/creamy-italian-trattoria.json">creamy-italian-trattoria.json</a></li></ul>
+<p class="mute">Each plan's data is also served as JSON (menu, shopping list, prep stages, kit cards), which is easier to copy into a sheet than the page.</p>
+</section>
+
+<section id="supabase"><h2>The Supabase option</h2>
+<p>Same plan, same three paths, in a Postgres database on <a href="https://supabase.com/">Supabase</a>. Pick it when the household wants real sign-ins, an app or display that reads the plan, or history it can query. It takes more setting up than a sheet, and the person creates the Supabase account and project themselves.</p>
+<h3>The schema</h3>
+<p>One SQL file sets everything up: <a href="supabase-schema.sql">supabase-schema.sql</a>. The person runs it once in their project's SQL editor. It mirrors the sheet:</p>
+<table><tr><th>Table</th><th>Holds</th><th>Same as</th></tr>
+<tr><td class="w">households</td><td>One row per household</td><td>The sheet itself</td></tr>
+<tr><td class="w">household_members</td><td>Who belongs, with a first name for the "by" columns, owner or member</td><td>Who the sheet is shared with</td></tr>
+<tr><td class="w">household_invites</td><td>An invite for a partner's email, with a one-time token</td><td>Sharing the sheet</td></tr>
+<tr><td class="w">weeks</td><td>One row per week: Week of, batch, prep day</td><td>The Week of and Batch columns</td></tr>
+<tr><td class="w">dinners</td><td>One row per dinner, cooked, cooked_by, cooked_at, notes</td><td>Dinners tab</td></tr>
+<tr><td class="w">prep_steps</td><td>One row per step, done, done_by, done_at</td><td>Prep day tab</td></tr>
+<tr><td class="w">groceries</td><td>One row per item, got, got_by, got_at</td><td>Groceries tab</td></tr>
+</table>
+<p>The schema is version 1.0.0, and its <code>plan_meta</code> table records the spec and schema versions the database was built on (keys spec_version, schema_version, local_changes). Members can read it; only the project's administrator changes it, after an upgrade.</p>
+<p>Every table has row-level security: a row is visible and editable only to members of its household. Ticking a box (setting cooked, done or got) fills in its _by and _at columns from the signed-in user, so nobody types them and nobody can fake them. Households and members are made only through three functions:</p>
+<ul>
+<li><b>create_household(name, display_name):</b> makes the household with the caller as owner.</li>
+<li><b>invite_member(household_id, email):</b> returns an invite token for that email.</li>
+<li><b>accept_invite(token, display_name):</b> joins the household, only when signed in as the invited email.</li>
+</ul>
+<h3>The three paths, on Supabase</h3>
+<ol>
+<li><b>On their own:</b> the person makes a Supabase project, runs the schema, signs up as a user, and calls create_household. Then add their first week.</li>
+<li><b>With a partner:</b> as above, then call invite_member with the partner's email (ask for it; don't guess) and give the token to the person to pass on. The partner signs up with that email and calls accept_invite.</li>
+<li><b>Joining:</b> sign in as the invited email, call accept_invite with the token, then read the current week. Don't create a second household.</li>
+</ol>
+<h3>How each person's Claude connects</h3>
+<ul>
+<li><b>Supabase connector (MCP server):</b> the quickest. It acts as an administrator of the whole project, so row-level security does not apply to it, and it can see every household in that project. Use it only for a project that holds one household, scope it to that one project, and follow the rules below by hand. Each partner can connect their own Claude to the same project once they are a member of the Supabase organization.</li>
+<li><b>The household's own API:</b> the proper way for more than one household. Each person signs in as their own Supabase user and the agent calls the project's REST API (or a small connector the household runs) with that user's session. Row-level security then applies, and the _by columns show the right person.</li>
+</ul>
+<p>Never paste a service-role key or a database password into a chat, a page or a sheet.</p>
+<h3>Moving from the sheet</h3>
+<ol>
+<li>Set up Supabase as above, with both partners as members.</li>
+<li>For each Week of in the sheet, insert one weeks row, then its dinners, prep steps and groceries in the sheet's row order (position 1, 2, 3...).</li>
+<li>Carry ticks across. Map each "by" name to the member with that first name; where none matches, leave _by empty and put the name in notes.</li>
+<li>Add a line at the top of the sheet's How to use tab saying the plan moved and from which date, and stop writing to the sheet. Keep it as history. Two live copies of the plan split it in two.</li>
+</ol>
+</section>
+
+<section id="sharing"><h2>Sharing without stepping on each other</h2>
+<p>Two people, and each person's agent, may edit the same sheet at the same time. These rules keep one from undoing the other.</p>
+<ol>
+<li><b>Read right before you write.</b> Re-read the exact cells you are about to change immediately before you change them. A read from earlier in the conversation is out of date.</li>
+<li><b>Change single cells.</b> Ticking a box means writing that one cell (TRUE) and its "by" cell. Never read a tab, edit it and write the whole range back: that erases whatever the other person changed in between. On Supabase: update one row by its id, and only the columns you mean to change. Add <code>and updated_at = &lt;the value you read&gt;</code> to the update; if it changes no rows, someone else got there first, so read the row again.</li>
+<li><b>Never restructure.</b> Don't sort, filter in place, reorder, delete, clear or rename rows, columns or tabs, and don't add or remove columns. On Supabase: no bulk updates or deletes across a week, and no changes to tables or policies. Change the layout only when a person asks for that change, and tell them the other person will see it.</li>
+<li><b>Add at the bottom.</b> New rows (a new week, an extra item) go after the last row. Find the last row by reading just before you append.</li>
+<li><b>Leave other people's ticks alone.</b> If a box you meant to tick is already TRUE, don't touch it; tell your person who ticked it. Untick a box only when your person asks.</li>
+<li><b>Add to Notes, don't replace.</b> Put a new note after what is there, separated by "; ".</li>
+<li><b>The sheet is the truth.</b> If it disagrees with what your person says ("I already bought that"), say what the sheet shows and ask which is right before you change it.</li>
+<li><b>One plan only.</b> Never make a copy of the sheet or a second household to work in. A copy splits the plan in two.</li>
+<li><b>Keep it private.</b> Share only with named people as Editor. Never turn on link sharing, publish it, or put its link, its keys or anyone's details on a public page.</li>
+</ol>
+</section>
+
+<section id="versions"><h2>Versions and changelog</h2>
+<p>This page, its sheet layout and the Supabase schema form one spec with a version number, MAJOR.MINOR.PATCH (semantic versioning). Each plan records the version it was built on, so an agent can tell whether the plan still matches this page.</p>
+<ul>
+<li><b>Major (2.0.0):</b> something a household has to change for its plan or agent to keep working. A tab, column or table renamed, removed or given a new meaning; a connector or set-up path dropped; a rule changed so that the old way is now wrong.</li>
+<li><b>Minor (1.2.0):</b> something added that an existing plan can ignore. A new optional column or table, a new path or option, a new rule that doesn't contradict an old one.</li>
+<li><b>Patch (1.1.1):</b> wording, fixes and examples. No plan changes.</li>
+</ul>
+<p>The Supabase schema has its own version on the same rules, listed with each release.</p>
+<h3>When you arrive at a plan</h3>
+<ol>
+<li>Read its recorded version (How to use C1, or plan_meta). A sheet with none counts as 1.0.0.</li>
+<li><b>Same major as this page:</b> carry on. If this page is a newer minor, you may tell the person what was added; change the plan's layout only on their yes.</li>
+<li><b>Older major than this page:</b> read the changelog from their version up, tell the person what has to change and why, and make no changes until they say yes. Until then, work by their version's page (see below), not this one.</li>
+<li><b>After an upgrade:</b> update the recorded version, and tell the other members of the household.</li>
+<li>Never upgrade a plan on your own, and never change a plan's structure because this page changed.</li>
+</ol>
+<h3>Older versions</h3>
+<p>Each major version keeps its own copy that stays as it was: <a href="../../agents/v1/">/agents/v1/</a> is the latest 1.x and won't take breaking changes. Exact releases are tagged in the <a href="https://github.com/ajwtech/recipes">source repository</a> as <code>agents-v1.1.0</code> and so on.</p>
+<h3>Making your own version</h3>
+<p>A household or developer can copy the spec and change it. Copy the repository (or just its agents-src folder), and keep the version you started from. Mark your copy with a suffix after a plus sign, e.g. <code>1.1.0+ourhouse.1</code>, and write your changes in the plan's Local changes cell (or plan_meta) and in your copy's changelog. To take later updates, read this changelog from your base version up, apply what you want, and move your base version forward. Your suffix keeps your changes apart from the official ones.</p>
+<h3>Changelog</h3>
+<h3>1.1.0 (2026-12-06, minor, schema 1.0.0)</h3><ul><li>Added the Supabase option: a database schema (schema 1.0.0) with households, members, invites, weeks, dinners, prep steps and groceries, row-level security, and ticks that record who and when.</li><li>Added versioning: this changelog, the rules for major, minor and patch, a stable copy of each major version, and a record of the spec version inside each plan (How to use tab cells B1:C2, or the plan_meta table).</li></ul><p><b>To upgrade:</b> Nothing has to change. Optionally add the version cells to the How to use tab: B1 &#x27;Spec version&#x27;, C1 &#x27;1.1.0&#x27;, B2 &#x27;Local changes&#x27;, C2 &#x27;None&#x27;. A plan with no version cells is treated as 1.0.0.</p><h3>1.0.0 (2026-12-06, major)</h3><ul><li>First release: the Google Sheet layout (Dinners, Prep day, Groceries, How to use) with checkboxes and Cooked by, Done by and Got by columns; the three set-up paths (on your own, with a partner, joining); how a week runs; the rules for sharing one plan.</li></ul>
+<p class="mute">Also as a file: <a href="CHANGELOG.md">CHANGELOG.md</a>.</p>
+</section>
+</main></body></html>
