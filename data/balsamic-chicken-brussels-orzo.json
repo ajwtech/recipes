@@ -4,10 +4,11 @@
  "servings": 3,
  "method": "Skillet",
  "adapted": "https://www.homechef.com/meals/balsamic-chicken-standard",
- "description": "Seared chicken breasts over creamy orzo with Brussels sprouts and Parmesan, finished with balsamic glaze and chives. The orzo is made ahead; the chicken is seared at dinner.",
+ "description": "Seared chicken breasts over creamy orzo with Brussels sprouts and Parmesan, finished with balsamic glaze and chives. The sprouts are made ahead; the chicken and orzo cook in one skillet at dinner.",
  "ingredients": [
   {
-   "line": "510 g (18 oz) Wellsley Farms boneless skinless chicken breasts, halved through the middle if thicker than 2 cm (3/4 in)", "track": "510 g (18 oz) raw boneless skinless chicken breast, halved through the middle if thicker than 2 cm (3/4 in)",
+   "line": "510 g (18 oz) Wellsley Farms boneless skinless chicken breasts, halved through the middle if thicker than 2 cm (3/4 in)",
+   "track": "510 g (18 oz) raw boneless skinless chicken breast, halved through the middle if thicker than 2 cm (3/4 in)",
    "food": "chicken",
    "g": 510
   },
@@ -30,12 +31,14 @@
    "g": 170
   },
   {
-   "line": "360 g (1 1/2 cups) Kettle & Fire Chicken Bone Broth", "track": "360 g (1 1/2 cups) chicken bone broth",
+   "line": "360 g (1 1/2 cups) Kettle & Fire Chicken Bone Broth",
+   "track": "360 g (1 1/2 cups) chicken bone broth",
    "food": "bonebroth",
    "g": 360
   },
   {
-   "line": "60 g (1/4 cup) Wellsley Farms Heavy Whipping Cream", "track": "60 g (1/4 cup) heavy whipping cream",
+   "line": "60 g (1/4 cup) Wellsley Farms Heavy Whipping Cream",
+   "track": "60 g (1/4 cup) heavy whipping cream",
    "food": "cream",
    "g": 60
   },
@@ -45,12 +48,14 @@
    "g": 170
   },
   {
-   "line": "10 g (2 tsp) Great Value Minced Garlic in Water", "track": "10 g (2 tsp) minced garlic",
+   "line": "10 g (2 tsp) Great Value Minced Garlic in Water",
+   "track": "10 g (2 tsp) minced garlic",
    "food": "garlic",
    "g": 10
   },
   {
-   "line": "28 g (2 Tbsp) Great Value Sweet Cream Salted Butter, divided", "track": "28 g (2 Tbsp) Land O Lakes Salted Butter, divided",
+   "line": "28 g (2 Tbsp) Great Value Sweet Cream Salted Butter, divided",
+   "track": "28 g (2 Tbsp) Land O Lakes Salted Butter, divided",
    "food": "butter",
    "g": 28
   },
@@ -72,21 +77,20 @@
  ],
  "ahead": [
   "Season the chicken with the poultry seasoning, salt and 14 g (1 Tbsp) oil. Seal in a bag in one layer and freeze; thaw in the fridge overnight before cooking.",
-  "Simmer the orzo in the broth and cream over low heat, stirring, 8 to 10 minutes until just tender.",
-  "Sauté the Brussels sprouts with the garlic in 14 g (1 Tbsp) butter until tender. Stir into the orzo with the Parmesan and the rest of the butter. Cool and refrigerate."
+  "Sauté the Brussels sprouts with the garlic in 14 g (1 Tbsp) butter until tender. Cool, and refrigerate with the Parmesan and the rest of the butter.",
+  "Mix the broth and cream in a container and refrigerate. Weigh the orzo into a bag."
  ],
  "equipment": [
   "Large skillet, 30 cm (12 in)",
   "Tongs",
   "A plate for the cooked chicken",
   "Spatula or wooden spoon",
-  "Measuring spoons or kitchen scale, for the water",
   "Instant-read thermometer",
   "Microwave and a microwave-safe bowl (only for a boost pack)"
  ],
  "dinner": [
   "Heat 5 g (1 tsp) oil in a skillet over medium-high. Lay in the chicken with tongs and sear 5 to 7 minutes per side until cooked through (74 °C / 165 °F). Move to a plate.",
-  "Same pan: add the orzo and 30 g (2 Tbsp) water; stir 4 to 5 minutes until hot. Plate with the glaze and chives."
+  "Same pan: add the orzo and the broth mixture and bring to a simmer. Turn to medium-low and cook 10 to 12 minutes, stirring often, until the orzo is tender (a splash of water if it gets dry). Stir in the sprouts mixture until hot. Plate with the chicken, glaze and chives."
  ],
  "boost": {
   "name": "Turkey boost pack",

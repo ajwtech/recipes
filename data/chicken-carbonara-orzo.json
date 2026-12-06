@@ -4,15 +4,17 @@
  "servings": 3,
  "method": "Skillet",
  "adapted": "https://www.homechef.com/meals/chicken-carbonara-orzo",
- "description": "Seared lemon-pepper chicken with creamy orzo, peas, Parmesan and a bacon cracker crunch. Made as a meal-prep kit: the orzo and crunch are made ahead, the chicken is seared at dinner.",
+ "description": "Seared lemon-pepper chicken with creamy orzo, peas, Parmesan and a bacon cracker crunch. Made as a meal-prep kit: the crunch and the orzo liquid are made ahead, and the chicken and orzo cook in one skillet at dinner.",
  "ingredients": [
   {
-   "line": "462 g (16.3 oz) Wellsley Farms boneless skinless chicken breast, diced 2 cm (3/4 in)", "track": "462 g (16.3 oz) raw boneless skinless chicken breast, diced 2 cm (3/4 in)",
+   "line": "462 g (16.3 oz) Wellsley Farms boneless skinless chicken breast, diced 2 cm (3/4 in)",
+   "track": "462 g (16.3 oz) raw boneless skinless chicken breast, diced 2 cm (3/4 in)",
    "food": "chicken",
    "g": 462
   },
   {
-   "line": "3 g (1 tsp) Great Value Lemon & Pepper Seasoning", "track": "3 g (1 tsp) lemon pepper seasoning",
+   "line": "3 g (1 tsp) Great Value Lemon & Pepper Seasoning",
+   "track": "3 g (1 tsp) lemon pepper seasoning",
    "food": "lemonpep",
    "g": 3
   },
@@ -22,7 +24,8 @@
    "g": 3
   },
   {
-   "line": "1 g (1/4 tsp) ground black pepper", "track": "1 g (1/4 tsp) black pepper"
+   "line": "1 g (1/4 tsp) ground black pepper",
+   "track": "1 g (1/4 tsp) black pepper"
   },
   {
    "line": "23 g (5 tsp) olive oil, divided",
@@ -35,22 +38,26 @@
    "g": 170
   },
   {
-   "line": "360 g (1 1/2 cups) Kettle & Fire Chicken Bone Broth", "track": "360 g (1 1/2 cups) chicken bone broth",
+   "line": "360 g (1 1/2 cups) Kettle & Fire Chicken Bone Broth",
+   "track": "360 g (1 1/2 cups) chicken bone broth",
    "food": "bonebroth",
    "g": 360
   },
   {
-   "line": "60 g (1/4 cup) Wellsley Farms Heavy Whipping Cream", "track": "60 g (1/4 cup) heavy whipping cream",
+   "line": "60 g (1/4 cup) Wellsley Farms Heavy Whipping Cream",
+   "track": "60 g (1/4 cup) heavy whipping cream",
    "food": "cream",
    "g": 60
   },
   {
-   "line": "10 g (2 tsp) Great Value Minced Garlic in Water", "track": "10 g (2 tsp) minced garlic",
+   "line": "10 g (2 tsp) Great Value Minced Garlic in Water",
+   "track": "10 g (2 tsp) minced garlic",
    "food": "garlic",
    "g": 10
   },
   {
-   "line": "140 g (1 cup) Birds Eye Steamfresh Sweet Peas, frozen", "track": "140 g (1 cup) frozen green peas",
+   "line": "140 g (1 cup) Birds Eye Steamfresh Sweet Peas, frozen",
+   "track": "140 g (1 cup) frozen green peas",
    "food": "peas",
    "g": 140
   },
@@ -72,19 +79,18 @@
  ],
  "ahead": [
   "Toss the chicken with the lemon pepper, salt, pepper and 14 g (1 Tbsp) oil. Seal flat in a bag and refrigerate; cook within 2 days.",
-  "Simmer the orzo in the broth, cream and garlic over low heat, stirring, 8 to 10 minutes until just tender. Cool and refrigerate.",
+  "Mix the broth, cream and garlic in a container and refrigerate. Weigh the orzo into a bag.",
   "Toast the bacon bits with the crushed crackers in a dry skillet, 2 to 3 minutes. Cool and bag."
  ],
  "equipment": [
   "Large skillet, 30 cm (12 in)",
   "Spatula or wooden spoon",
-  "Measuring cup or kitchen scale, for the water",
   "Instant-read thermometer",
   "Microwave and a microwave-safe bowl (only for a boost pack)"
  ],
  "dinner": [
   "Heat 9 g (2 tsp) oil in a skillet over medium-high. Tip in the chicken and sear 5 to 7 minutes, stirring once golden, until cooked through (74 °C / 165 °F).",
-  "Add the orzo, peas and 120 g (1/2 cup) water; stir 4 to 5 minutes until hot. Top with the Parmesan and the bacon crunch."
+  "Add the orzo and the broth mixture and bring to a simmer. Turn to medium-low and cook 10 to 12 minutes, stirring often, until the orzo is tender, adding the peas for the last 3 minutes (a splash of water if it gets dry). Top with the Parmesan and the bacon crunch."
  ],
  "boost": {
   "name": "Turkey boost pack",

@@ -216,7 +216,7 @@ def batch_page(b):
       f'<section class="noprint"><h2>Shopping list</h2><p class="mute">Totals for the whole plan. Weights first, cups and spoons in brackets.</p><div class="shop">{shop}</div></section>'
       f'<section class="noprint"><h2>Prep</h2><div class="prepgrid"><div>{stages}</div><aside class="side"><div class="cnt" id="cnt"></div><div class="prog"><i id="bar"></i></div>'
       f'<p class="mute" id="nextup"></p><button class="pbtn" id="reset" type="button">Clear all ticks</button><p class="mute">Ticks are saved in this browser only.</p></aside></div></section>'
-      f'<section id="kits"><h2 class="noprint">Kit cards</h2><p class="mute noprint">One card per dinner, each prints on its own page. Tape the label on the kit bag. Bags are numbered in the order they go in the pan.</p>'
+      f'<section id="kits"><h2 class="noprint">Kit cards</h2><p class="mute noprint">One card per dinner, each prints on its own page. Write the number on every bag and container in marker. Bags are numbered in the order they go in the pan.</p>'
       f'<button type="button" class="pbtn noprint" data-print="all">Print all kit cards</button>{kits}</section>'
       f'{boost}<section class="noprint"><h2>Storage</h2><ul>{"".join(f"<li>{E(x)}</li>" for x in b["storage"])}</ul></section>')
     ld={"@context":"https://schema.org","@type":"ItemList","name":b["name"],"description":b["tagline"],"url":b["url"],
