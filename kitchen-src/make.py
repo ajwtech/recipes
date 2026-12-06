@@ -12,6 +12,13 @@ p = p.replace('Unbounded', "'Instrument Serif'").replace('Manrope', 'Inter')
 p = rep(p, '--gold:light-dark(#b7791f,#f4b942);--tom:light-dark(#d9381c,#ff5a36);--bas:light-dark(#1f8a4c,#5ccf8a);--ice:light-dark(#1f78b8,#7cc8ff);--teal:light-dark(#0d7680,#4fc3cf)',
           '--gold:light-dark(#8a6a2f,#d8b878);--tom:light-dark(#9a4a36,#d99a84);--bas:light-dark(#4d6b55,#a9c4ae);--ice:light-dark(#4a6680,#a8c0d6);--teal:light-dark(#3f6b6e,#9cc3c4)')
 p = rep(p, '--bg:light-dark(#ffffff,#120f0d)', '--bg:light-dark(#fbfaf7,#0e0d0c)')
+DEPTH = '''
+.depth{position:fixed;inset:0;width:100vw;height:100vh;z-index:-1;pointer-events:none;opacity:0;transition:opacity 1.6s ease}
+.has3d .depth{opacity:1}
+.has3d .aura{opacity:.55}
+.has3d .panel,.has3d .ask{background:color-mix(in srgb,var(--pan) 80%,transparent);-webkit-backdrop-filter:blur(14px) saturate(1.1);backdrop-filter:blur(14px) saturate(1.1)}
+@media (prefers-reduced-motion:reduce){.depth{display:none}}
+'''
 REFINED = '''
 /* refined: restrained colour, serif display, quiet motion */
 h1,h2,h3,.disp{font-weight:400;letter-spacing:-.01em;line-height:1.08}
@@ -27,7 +34,7 @@ button.pri{color:light-dark(#fbfaf7,#0e0d0c)}
 .it.ro{cursor:default;opacity:.8}
 .lede{color:var(--mut);max-width:62ch;margin:0 0 18px}
 '''
-p = rep(p, '</style>', rd('demo.css') + REFINED + '</style>')
+p = rep(p, '</style>', rd('demo.css') + REFINED + DEPTH + '</style>')
 p = p.replace('🎙', 'Speak')
 p = rep(p, "Ask: “what did Theo change”, “what's left to buy”, “cook Wednesday”", "Ask: “what's left to unpack”, “prep day”, “cook Wednesday”")
 p = rep(p, '<p class="foot" id="foot"></p>', '<p class="foot" id="foot"></p>\n<div class="tour" id="tour" role="region" aria-label="Guided tour" hidden></div>')
@@ -111,7 +118,9 @@ for bf in sorted(glob.glob(os.path.join(R, 'data/batches/*.json'))):
 pack = {'recipes': RECIPES, 'demo': json.load(open(os.path.join(K, 'demo.json')))}
 data = json.dumps(pack, separators=(',', ':'), ensure_ascii=False).replace('<', '\\u003c')
 s0 = p.index('<script id="data"'); s1 = p.index('</script>', p.index('<script>', s0)) + len('</script>')
-script = f'<script id="data" type="application/json">{data}</script>\n<script>\n{core}\n{f}\n{t}\n{BOOT}\n</script>\n<script>{live}</script>'
+core = core.replace('HOOK.onTick({tab,row,label,who:S.who});', "HOOK.onTick({tab,row,label,who:S.who});dispatchEvent(new CustomEvent('kl:tick'));")
+scene = rd('scene.js')
+script = f'<script id="data" type="application/json">{data}</script>\n<script>\n{core}\n{f}\n{t}\n{BOOT}\n</script>\n<script>{live}</script>\n<script type="module">{scene}</script>'
 out = p[:s0] + script + p[s1:]
 for bad in ('Adam', 'Morgan', 'Wheeler', 'mamerritt', 'claude.use', 'mcp.'):
     assert bad not in out, bad

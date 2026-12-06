@@ -151,6 +151,12 @@ button.pri{color:light-dark(#fbfaf7,#0e0d0c)}
 .order dd span{display:block;font-size:14px;color:var(--mut)}
 .it.ro{cursor:default;opacity:.8}
 .lede{color:var(--mut);max-width:62ch;margin:0 0 18px}
+
+.depth{position:fixed;inset:0;width:100vw;height:100vh;z-index:-1;pointer-events:none;opacity:0;transition:opacity 1.6s ease}
+.has3d .depth{opacity:1}
+.has3d .aura{opacity:.55}
+.has3d .panel,.has3d .ask{background:color-mix(in srgb,var(--pan) 80%,transparent);-webkit-backdrop-filter:blur(14px) saturate(1.1);backdrop-filter:blur(14px) saturate(1.1)}
+@media (prefers-reduced-motion:reduce){.depth{display:none}}
 </style>
 </head>
 <body data-mode="shop">
@@ -296,7 +302,7 @@ async function setCells(tab,row,keyCols,edits,label){
  try{if(MODE==='demo'){await nap(80);const tr=STORE[tab][row.r-1];if(!tr||keyCols.some(k=>String(tr[k]??'')!==String(row.c[k]??''))){HOOK.toast('That row moved. Refreshing first.');await load();return false}for(const [c,v] of edits){while(tr.length<=c)tr.push('');tr[c]=v}saveStore()}
   else await api({action:'write',tab,row:row.r,check:keyCols.map(k=>[k,String(row.c[k]??'')]),edits});
   for(const [col,val] of edits)row.c[col]=val;
-  const h=ls.get('hist',[]);h.unshift({t:Date.now(),who:S.who,label});ls.set('hist',h.slice(0,60));HOOK.onTick({tab,row,label,who:S.who});
+  const h=ls.get('hist',[]);h.unshift({t:Date.now(),who:S.who,label});ls.set('hist',h.slice(0,60));HOOK.onTick({tab,row,label,who:S.who});dispatchEvent(new CustomEvent('kl:tick'));
   return true}
  catch(e){if(e&&e.code==='moved'){HOOK.toast('That row moved in the sheet. Refreshing first.');await load()}else HOOK.toast('Not saved: '+errText(e));return false}
  finally{S.pending.delete(id);HOOK.render()}}
@@ -551,6 +557,156 @@ async function chk(){try{const r=await fetch(src+'?t='+Date.now(),{cache:'no-sto
  if(j.stamp!==cur){sessionStorage.setItem('kl_updated','1');q.set('v',j.stamp);location.replace(location.pathname+'?'+q.toString()+location.hash)}}catch(e){}}
 if(fresh!=null){sessionStorage.removeItem('kl_updated');addEventListener('load',()=>{add();pill.style.boxShadow='0 0 0 4px rgba(120,240,255,.35),0 0 40px rgba(120,240,255,.8)';setTimeout(()=>pill.style.boxShadow='',2400)})}
 chk();setInterval(chk,15000);setInterval(draw,20000)})();
+</script>
+<script type="module">/* Kitchen Live depth layer: a quiet three.js scene behind the page.
+   One glass composition per phase of the week; the camera drifts between them.
+   Off for reduced motion, no WebGL, ?flat=1, or if three.js fails to load. The page works the same without it. */
+const off = matchMedia('(prefers-reduced-motion: reduce)').matches || /[?&]flat=1/.test(location.search);
+if (!off) start().catch(() => document.documentElement.classList.remove('has3d'));
+
+async function start() {
+  const probe = document.createElement('canvas');
+  if (!(probe.getContext('webgl2') || probe.getContext('webgl'))) return;
+  const THREE = await import('https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js');
+
+  const canvas = document.createElement('canvas');
+  canvas.className = 'depth';
+  canvas.setAttribute('aria-hidden', 'true');
+  document.body.prepend(canvas);
+  const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true, powerPreference: 'low-power' });
+  renderer.setClearColor(0x000000, 0);
+  const scene = new THREE.Scene();
+  const cam = new THREE.PerspectiveCamera(38, 1, 0.1, 200);
+
+  // Colours come from the page, so light and dark themes both hold.
+  const sw = document.createElement('i');
+  sw.style.cssText = 'position:absolute;width:0;height:0;overflow:hidden';
+  document.body.append(sw);
+  const css = v => { sw.style.color = `var(${v})`; return new THREE.Color(getComputedStyle(sw).color); };
+  let INK = css('--ink'), ACC = css('--acc');
+  scene.fog = new THREE.Fog(css('--bg'), 9, 34);
+
+  // Shared materials, so a phase change is one colour tween.
+  const fillM = new THREE.MeshBasicMaterial({ color: INK, transparent: true, opacity: 0.035, depthWrite: false, side: THREE.DoubleSide });
+  const lineM = new THREE.LineBasicMaterial({ color: ACC, transparent: true, opacity: 0.5 });
+  const faintM = new THREE.LineBasicMaterial({ color: INK, transparent: true, opacity: 0.16 });
+
+  const slab = (w, h, d, line = lineM) => {
+    const g = new THREE.Group(), geo = new THREE.BoxGeometry(w, h, d);
+    g.add(new THREE.Mesh(geo, fillM), new THREE.LineSegments(new THREE.EdgesGeometry(geo), line));
+    return g;
+  };
+  const ring = (r, seg = 96, line = lineM) => {
+    const pts = []; for (let i = 0; i <= seg; i++) { const a = i / seg * Math.PI * 2; pts.push(new THREE.Vector3(Math.cos(a) * r, 0, Math.sin(a) * r)); }
+    return new THREE.Line(new THREE.BufferGeometry().setFromPoints(pts), line);
+  };
+
+  // Stations, left to right in the order a week runs.
+  const BUILD = {
+    shop() { // orders: three parcels, slightly askew
+      const g = new THREE.Group();
+      [[-1.1, 0, 0, 1.5, .9, 1.1, .08], [.5, -.15, .4, 1.2, .7, 1, -.12], [-.2, .72, .1, 1, .55, .8, .2]]
+        .forEach(([x, y, z, w, h, d, r]) => { const s = slab(w, h, d); s.position.set(x, y, z); s.rotation.y = r; g.add(s); });
+      return g;
+    },
+    prep() { // the bags: slim panes in a row
+      const g = new THREE.Group();
+      for (let i = 0; i < 5; i++) { const s = slab(.78, 1.5, .04, i === 2 ? lineM : faintM); s.position.set((i - 2) * .62, 0, -Math.abs(i - 2) * .25); s.rotation.y = (i - 2) * -.12; g.add(s); }
+      return g;
+    },
+    glance() { // a single quiet frame
+      const g = new THREE.Group(); g.add(slab(2.2, 1.4, .03)); const r = ring(.42); r.rotation.x = Math.PI / 2; r.position.z = .05; g.add(r); return g;
+    },
+    pull() { // a cold block, a frame of frost
+      const g = new THREE.Group(); g.add(slab(1.1, 1.1, 1.1)); const o = slab(1.5, 1.5, 1.5, faintM); o.rotation.set(.3, .5, 0); g.add(o); return g;
+    },
+    cook() { // a pan: rings at rest, one turning
+      const g = new THREE.Group();
+      [1.25, 1.0, .62].forEach((r, i) => { const l = ring(r, 128, i === 1 ? lineM : faintM); l.position.y = i * .05; g.add(l); });
+      const d = new THREE.Mesh(new THREE.CircleGeometry(1, 96), fillM); d.rotation.x = -Math.PI / 2; g.add(d);
+      g.rotation.x = .5; g.userData.spin = g.children[1];
+      return g;
+    },
+    changes() { // two versions, offset
+      const g = new THREE.Group(); const a = slab(1.6, 1.1, .03, faintM), b = slab(1.6, 1.1, .03); a.position.set(-.3, .2, -.35); b.position.set(.3, -.15, .25); g.add(a, b); return g;
+    },
+    done() { // closed: a level plane
+      const g = new THREE.Group(); const s = slab(2.4, .05, 1.6); g.add(s); const r = ring(.5); r.position.y = .4; g.add(r); return g;
+    }
+  };
+  const ORDER = ['shop', 'prep', 'glance', 'pull', 'cook', 'changes', 'done'];
+  const ST = {};
+  ORDER.forEach((k, i) => { const g = BUILD[k](); g.position.set(i * 9, Math.sin(i * 1.3) * .6, -Math.cos(i * .9) * 1.5); g.userData.base = g.position.clone(); scene.add(g); ST[k] = g; });
+
+  // A floor of fine lines, and slow motes, for depth.
+  const grid = new THREE.GridHelper(120, 60, INK, INK);
+  grid.material.transparent = true; grid.material.opacity = .06; grid.material.depthWrite = false;
+  grid.position.set(27, -2.4, 0); scene.add(grid);
+  const N = 160, mp = new Float32Array(N * 3);
+  for (let i = 0; i < N; i++) { mp[i * 3] = Math.random() * 70 - 8; mp[i * 3 + 1] = Math.random() * 7 - 2.5; mp[i * 3 + 2] = Math.random() * -14 + 3; }
+  const mg = new THREE.BufferGeometry(); mg.setAttribute('position', new THREE.BufferAttribute(mp, 3));
+  const motes = new THREE.Points(mg, new THREE.PointsMaterial({ color: ACC, size: .045, transparent: true, opacity: .45, depthWrite: false }));
+  scene.add(motes);
+
+  // Framing: the active piece sits upper right on wide screens, above the content on tall ones.
+  let wide = true;
+  const resize = () => {
+    const w = innerWidth, h = innerHeight; wide = w / h > 1.05;
+    renderer.setPixelRatio(Math.min(devicePixelRatio || 1, 1.5)); renderer.setSize(w, h, false);
+    cam.aspect = w / h; cam.fov = wide ? 38 : 50; cam.updateProjectionMatrix();
+  };
+  addEventListener('resize', resize); resize();
+
+  const pos = new THREE.Vector3(), look = new THREE.Vector3(), wantP = new THREE.Vector3(), wantL = new THREE.Vector3();
+  let mode = '';
+  const aim = snap => {
+    const g = ST[mode] || ST.shop, b = g.userData.base;
+    const off = wide ? new THREE.Vector3(-2.6, -1.0, 0) : new THREE.Vector3(0, -1.5, 0);
+    wantL.copy(b).add(off);
+    wantP.set(b.x + off.x * .55, b.y + (wide ? .6 : .2), b.z + (wide ? 7 : 8.5));
+    if (snap) { pos.copy(wantP); look.copy(wantL); }
+  };
+  const fromCol = ACC.clone(), toCol = ACC.clone(); let colT = 1;
+  const setMode = () => {
+    const m = document.body.dataset.mode || 'shop'; if (m === mode) return;
+    const first = !mode; mode = m; aim(first);
+    fromCol.copy(lineM.color); toCol.copy(css('--acc')); colT = first ? 1 : 0;
+    if (first) { lineM.color.copy(toCol); motes.material.color.copy(toCol); }
+  };
+  new MutationObserver(setMode).observe(document.body, { attributes: true, attributeFilter: ['data-mode'] });
+  matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => { INK = css('--ink'); fillM.color.copy(INK); faintM.color.copy(INK); grid.material.color.copy(INK); scene.fog.color.copy(css('--bg')); toCol.copy(css('--acc')); colT = 0; fromCol.copy(lineM.color); });
+  setMode();
+
+  // A tick lifts the active piece's lines for a moment.
+  let glow = 0; addEventListener('kl:tick', () => { glow = 1; });
+
+  // Parallax, small.
+  const par = { x: 0, y: 0, tx: 0, ty: 0 };
+  addEventListener('pointermove', e => { par.tx = (e.clientX / innerWidth - .5); par.ty = (e.clientY / innerHeight - .5); }, { passive: true });
+
+  document.documentElement.classList.add('has3d');
+  let last = performance.now(), run = true;
+  document.addEventListener('visibilitychange', () => { run = !document.hidden; if (run) { last = performance.now(); requestAnimationFrame(frame); } });
+  addEventListener('resize', () => aim(false));
+
+  function frame(t) {
+    if (!run) return;
+    const dt = Math.min(.05, (t - last) / 1000); last = t;
+    const k = 1 - Math.exp(-dt * 1.4); // slow, settled
+    pos.lerp(wantP, k); look.lerp(wantL, k);
+    par.x += (par.tx - par.x) * (1 - Math.exp(-dt * 2)); par.y += (par.ty - par.y) * (1 - Math.exp(-dt * 2));
+    cam.position.set(pos.x + par.x * .7, pos.y - par.y * .4, pos.z);
+    cam.lookAt(look);
+    if (colT < 1) { colT = Math.min(1, colT + dt / 1.6); lineM.color.copy(fromCol).lerp(toCol, colT); motes.material.color.copy(lineM.color); }
+    glow = Math.max(0, glow - dt * .8); lineM.opacity = .5 + glow * .4;
+    const s = t / 1000;
+    for (const k2 of ORDER) { const g = ST[k2], b = g.userData.base; g.position.y = b.y + Math.sin(s * .35 + b.x) * .08; g.rotation.y = Math.sin(s * .12 + b.x) * .18; if (g.userData.spin) g.userData.spin.rotation.y = s * .25; }
+    motes.rotation.y = Math.sin(s * .03) * .04; motes.position.y = Math.sin(s * .2) * .1;
+    renderer.render(scene, cam);
+    requestAnimationFrame(frame);
+  }
+  requestAnimationFrame(frame);
+}
 </script>
 </body>
 </html>
