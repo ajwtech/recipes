@@ -1,4 +1,5 @@
 const hl=s=>esc(s).replace(/(\d+(?:\.\d+)?(?:\s\d\/\d)?\s?(?:g|kg|°C|minutes?))\b/g,'<span class="g">$1</span>');
+const fmtD=s=>{if(!s)return '';const o=[];let ul=[];for(let ln of String(s).split('\n')){ln=ln.trim();if(!ln)continue;if(ln.startsWith('- ')){ul.push('<li>'+hl(ln.slice(2))+'</li>');continue}if(ul.length){o.push('<ul class="dl">'+ul.join('')+'</ul>');ul=[]}o.push('<p class="dp">'+hl(ln)+'</p>')}if(ul.length)o.push('<ul class="dl">'+ul.join('')+'</ul>');return o.join('')};
 /* ---------- render ---------- */
 function setView(v,keepTime){S.view=v;if(!keepTime&&v&&v.t!=null)S.tset=v.t;morph()}
 function morph(){if(document.startViewTransition&&!matchMedia('(prefers-reduced-motion:reduce)').matches)document.startViewTransition(render);else render()}
@@ -41,7 +42,7 @@ prep(){const t=tbl('Prep day'),di=t.ix('Done');const steps=t.rows.filter(r=>r.g(
  const up=steps.map((r,i)=>({r,i})).slice(Math.max(0,S.prepIdx-2),S.prepIdx+6).map(({r,i})=>`<li class="${isT(r.c[di])?'dn':''}"><span class="k">${i+1}</span><a href="#" data-pi="${i}" style="color:inherit;${i===S.prepIdx?'font-weight:800':''}">${esc(r.g('Step'))}</a></li>`).join('');
  return{title:done===steps.length?`Prep is done. ${D.dinners.length} kits are packed.`:`Prep day: step ${S.prepIdx+1} of ${steps.length}`,sub:`${done} done${done&&steps.some(r=>r.g('Done by'))?' · '+[...new Set(steps.map(r=>r.g('Done by')).filter(Boolean))].join(' and '):''} · drag the bar or use arrow keys to move through the day`,
  html:`${mi?`<div class="note">${mi} grocery items aren't checked in yet. <a href="#" data-go="shop">See them</a></div>`:''}<div class="track">${track}</div>
- <div class="big"><section class="panel step">${notes[s.g('Stage')]?`<div class="note ${raw?'raw':''}">${esc(notes[s.g('Stage')])}</div>`:''}<div class="sm mut">${esc(s.g('Stage'))}</div><h2>${esc(s.g('Step'))}</h2><div class="det">${hl(s.g('Details'))||'<span class="mut">No details for this one.</span>'}</div>
+ <div class="big"><section class="panel step">${notes[s.g('Stage')]?`<div class="note ${raw?'raw':''}">${esc(notes[s.g('Stage')])}</div>`:''}<div class="sm mut">${esc(s.g('Stage'))}</div><h2>${esc(s.g('Step'))}</h2><div class="det">${fmtD(s.g('Details'))||'<span class="mut">No details for this one.</span>'}</div>
  <div class="ctl"><button data-pv="-1" aria-label="Previous step">←</button><button class="pri" data-pdone="1" ${S.pending.has('Prep day'+s.r)?'disabled':''}>${on?'Done ✓ (undo)':'Mark done'}</button><button data-pv="1" aria-label="Next step">→</button>${on&&s.g('Done by')?`<span class="by">by ${esc(s.g('Done by'))}</span>`:''}</div>
  <input class="scrub" type="range" id="pscrub" min="0" max="${steps.length-1}" value="${S.prepIdx}" aria-label="Scrub through prep steps"></section>
  <aside class="panel"><div class="sec" style="margin-top:0">Around this step</div><ul class="list">${up}</ul></aside></div>`,

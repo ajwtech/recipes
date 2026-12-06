@@ -30,6 +30,7 @@
   "verified": false,
   "use": true,
   "scan": true,
+  "no_scan": false,
   "submit_off": false,
   "checked": "2026-12-06",
   "notes": "No label online for the ground sausage meat we bought. Values are Premio sweet Italian LINKS (UPC 028364213003), printed per pan-fried (cooked) weight; converted to raw weight with Premio's own 0.77 raw-to-cooked yield (454 g raw -> 350 g cooked). SCAN."
@@ -64,6 +65,7 @@
   "verified": true,
   "use": true,
   "scan": false,
+  "no_scan": false,
   "submit_off": false,
   "checked": "2026-12-06",
   "notes": "UPC confirmed on the BJ's page (22 g protein per serving). Open Food Facts per 100 g x 1.12 gives round label numbers."
@@ -98,6 +100,7 @@
   "verified": true,
   "use": true,
   "scan": false,
+  "no_scan": false,
   "submit_off": false,
   "checked": "2026-12-06",
   "notes": "UPC and serving confirmed on BJ's page. 15 mL taken as 15 g. Label zeros on a 15 g serving are rounding, so carbs, sugars and protein fall back to USDA."
@@ -132,6 +135,7 @@
   "verified": true,
   "use": true,
   "scan": false,
+  "no_scan": false,
   "submit_off": false,
   "checked": "2026-12-06",
   "notes": "UPC confirmed on BJ's page; Kroger's BelGioioso grated label agrees per 5 g. Small-serving zeros fall back to USDA."
@@ -165,10 +169,11 @@
   "off_used": true,
   "verified": false,
   "use": true,
-  "scan": true,
+  "scan": false,
+  "no_scan": true,
   "submit_off": false,
   "checked": "2026-12-06",
-  "notes": "No official label published; user-submitted Open Food Facts entry (incomplete). 180 mg sodium per 112 g suggests added solution. SCAN."
+  "notes": "No label: the package had none. Generic raw boneless skinless breast values (user-submitted Open Food Facts entry for this product). Kept as best available. No official label published; user-submitted Open Food Facts entry (incomplete). 180 mg sodium per 112 g suggests added solution."
  },
  "bonebroth": {
   "brand": "Kettle & Fire",
@@ -200,6 +205,7 @@
   "verified": true,
   "use": true,
   "scan": false,
+  "no_scan": false,
   "submit_off": false,
   "checked": "2026-12-06",
   "notes": "Current label; Open Food Facts has an older one (20 g protein), not used."
@@ -234,6 +240,7 @@
   "verified": true,
   "use": true,
   "scan": false,
+  "no_scan": false,
   "submit_off": false,
   "checked": "2026-12-06",
   "notes": "Barilla spec sheet on Syndigo. Open Food Facts agrees except fiber (about 1 g) and has broken calcium/iron, not used."
@@ -268,6 +275,7 @@
   "verified": true,
   "use": true,
   "scan": false,
+  "no_scan": false,
   "submit_off": false,
   "checked": "2026-12-06",
   "notes": "Open Food Facts 0747479100069 matches brand page; missing fields from brand page."
@@ -302,6 +310,7 @@
   "verified": true,
   "use": true,
   "scan": false,
+  "no_scan": false,
   "submit_off": false,
   "checked": "2026-12-06",
   "notes": "Albertsons matches. Open Food Facts has the older recipe, not used."
@@ -336,6 +345,7 @@
   "verified": true,
   "use": true,
   "scan": false,
+  "no_scan": false,
   "submit_off": false,
   "checked": "2026-12-06",
   "notes": "Drained weight. HEB matches. Simplified label; unlisted fields taken as 0. Open Food Facts has an older label, not used."
@@ -370,6 +380,7 @@
   "verified": true,
   "use": true,
   "scan": false,
+  "no_scan": false,
   "submit_off": false,
   "checked": "2026-12-06",
   "notes": "Birds Eye SmartLabel; Open Food Facts identical."
@@ -438,6 +449,7 @@
   "verified": true,
   "use": true,
   "scan": false,
+  "no_scan": false,
   "submit_off": false,
   "checked": "2026-12-06",
   "notes": "Retail pages match. Label gives volume only; 15 mL taken as 20 g (about 1.3 g/mL)."
@@ -472,43 +484,45 @@
   "verified": true,
   "use": true,
   "scan": false,
+  "no_scan": false,
   "submit_off": false,
   "checked": "2026-12-06",
   "notes": "Read 2026-12-06. ShopRite gives 2 Tbsp as 7 g; Target, HEB, Safeway and Food Lion give the same calories, fat, sodium and carbs (about 24 servings per can). Cholesterol 0 is from Target's 'Cholesterol Free' claim. No retailer showed fiber, sugars or minerals; ingredients list dextrose, so added sugar is probably under 1 g. Walmart's own page had no panel. Open Food Facts not used: the entry for this UPC has 33 mg sodium per 7 g, which doesn't match the US label. Entry 0041500880808 has the per-serving values typed in as per-100 g."
  },
  "panko": {
-  "brand": "Great Value",
-  "product": "Plain Panko Bread Crumbs, 8 oz",
-  "store": "Walmart",
+  "brand": "On hand (brand unknown)",
+  "product": "Plain panko bread crumbs (values from Kikkoman Panko Japanese Style Bread Crumbs, 8 oz)",
+  "store": null,
   "upc": null,
-  "serving_label": "1/2 cup (1 oz)",
-  "serving_g": 28,
+  "serving_label": "1/2 cup (30 g)",
+  "serving_g": 30,
   "per100": {
-   "kcal": 357.143,
-   "fat": 1.7,
+   "kcal": 366.667,
+   "fat": 1.633,
    "sat": 0.3,
    "trans": 0.0,
    "chol": 0.0,
-   "na": 178.571,
-   "carb": 71.429,
-   "fib": 3.571,
-   "sug": 3.571,
-   "add": 3.3,
-   "pro": 10.714,
-   "vd": 0,
+   "na": 116.667,
+   "carb": 80.0,
+   "fib": 3.333,
+   "sug": 6.667,
+   "add": 3.333,
+   "pro": 13.333,
+   "vd": 0.0,
    "ca": 30,
-   "fe": 4.5,
-   "k": 107.143
+   "fe": 1.333,
+   "k": 100
   },
-  "source_type": "third_party",
-  "source_url": "https://www.calorieking.com/us/en/foods/f/calories-in-bread-products-mixes-plain-panko-bread-crumbs/cxJsb7JKRGGEXvY_cjyVFg",
+  "source_type": "retailer",
+  "source_url": "https://www.shoprite.com/sm/delivery/rsid/207/product/kikkoman-panko-japanese-style-bread-crumbs-8-oz-id-00041390050046",
   "off_used": false,
   "verified": false,
   "use": true,
-  "scan": true,
+  "scan": false,
+  "no_scan": true,
   "submit_off": false,
   "checked": "2026-12-06",
-  "notes": "Read 2026-12-06. Grams converted from 1 oz = 28 g (FatSecret prints 1/2 cup (28 g)). Iron shown as '<1 mg'. FatSecret agrees: 100 kcal, 0 g fat, 21 g carbs, 3 g protein. Walmart's page (walmart.com/ip/21656980) shows 1/2 cup, about 8 servings and 'Low sodium', but no numbers. Don't use Open Food Facts or MyFoodData for UPC 078742009520: that's the Italian style (110 kcal, 3.5 g fat, 350 mg sodium per 28 g). I couldn't confirm the plain UPC."
+  "notes": "On-hand, brand unknown (kept in a plain container). Uses the Kikkoman panko label, the same product the Lose It import names."
  },
  "ritz": {
   "brand": "Nabisco Ritz",
@@ -540,6 +554,7 @@
   "verified": true,
   "use": true,
   "scan": false,
+  "no_scan": false,
   "submit_off": false,
   "checked": "2026-12-06",
   "notes": "Read 2026-12-06. Kroger gives the main values (sat fat 1.5, added sugars 1 g, protein 1 g, 24 servings). Vitamin D, calcium, iron, potassium and trans fat are from HEB (heb.com/product-detail/ritz-original-crackers-13-7-oz/1699512). HEB also says sat fat 1.5 but protein <1 g. Walmart's page (walmart.com/ip/34632324) had no panel. Open Food Facts (0044000031114) agrees on calories, fat, sodium, carbs and sugar but works out to 1.0 g sat fat, so it wasn't used."
@@ -574,6 +589,7 @@
   "verified": true,
   "use": true,
   "scan": false,
+  "no_scan": false,
   "submit_off": false,
   "checked": "2026-12-06",
   "notes": "Read 2026-12-06. Values are from Hormel's own page; Target confirms 1 Tbsp (7 g) and about 12 servings. Open Food Facts for UPC 037600069519 matches (25 kcal, 1.5 g fat, 1 g sat fat, 10 mg cholesterol, 210 mg sodium, 3 g protein per 7 g) and was used as a cross-check. The 3 oz size at Walmart is a plastic jar (walmart.com/ip/10290917); the pouch is 6 oz (ip/35520808). Both list 25 kcal and 3 g protein per serving, and Hormel's page lists a pouch version with no separate panel, so assume the same label."
@@ -608,6 +624,7 @@
   "verified": true,
   "use": true,
   "scan": false,
+  "no_scan": false,
   "submit_off": false,
   "checked": "2026-12-06",
   "notes": "Read 2026-12-06. Open Food Facts names this entry 'Coarse Ground Black Pepper', but its ingredients are lemon pepper (salt, black pepper, citric acid, onion, sugar, garlic, celery seed, lemon oil, Yellow 5 lake). It gives 1/4 tsp (0.9 g) and 0.45 g salt per serving, so I calculated sodium as 0.45 / 2.5 = 180 mg. Eat This Much (eatthismuch.com/calories/lemon-pepper-seasoning-2300009) independently shows 1/4 tsp (0.9 g), 0 kcal, 180 mg sodium. The UPC and 'about 133 servings, 1/4 tsp' (which matches 4.25 oz / 0.9 g) come from an eBay listing of the 4.25 oz jar. Walmart's pages (ip/408264184) have no panel. A separate Open Food Facts entry for the 737 g bulk size (0078742366111) shows 9.945 g sodium per 100 g (about 90 mg per 0.9 g). That's a different size and possibly a different formula, so check the jar if a recipe uses a lot."
@@ -642,6 +659,7 @@
   "verified": false,
   "use": true,
   "scan": true,
+  "no_scan": false,
   "submit_off": false,
   "checked": "2026-12-06",
   "notes": "Read 2026-12-06. Eat This Much agrees (1/4 tsp (0.7 g), 4 kcal, 1 g carbs, 0.1 g protein). A printed label would probably round to 0 kcal. USDA Branded Foods data for GV granulated garlic (UPC 078742315331, via nutritionvalue.org) shows 1/4 tsp (0.8 g): 0 kcal, 1 g carbs, 0 g protein. The ingredient is 100% garlic, so sodium is negligible (USDA generic garlic powder works out to about 0.4 mg per 0.7 g). Walmart's page (ip/676979470) has no panel. The Open Food Facts entry for this UPC (163 kcal per 100 g, basis unclear) wasn't used."
@@ -676,6 +694,7 @@
   "verified": true,
   "use": true,
   "scan": false,
+  "no_scan": false,
   "submit_off": false,
   "checked": "2026-12-06",
   "notes": "Read 2026-12-06. Open Food Facts (salted, from USDA data, 2 lb pack) gives 1 Tbsp (14 g), 714 kcal, 78.57 g fat, 50 g sat fat, 0 trans and 643 mg sodium per 100 g; per 14 g that's 100 kcal, 11 g fat, 7 g sat fat, 90 mg sodium. Its cholesterol (30 mg per 100 g) looks like the per-serving value typed in the wrong field. Cholesterol 30 mg per serving and the 0 values for vitamin D, calcium, iron and potassium are from MyFoodDiary (myfooddiary.com/foods/5069329), which matches everything else. The 1 lb stick box's UPC wasn't found; the 2 lb pack's UPC is given. Walmart's page (ip/132893363) has no panel. Unsalted (MyFoodDiary 5069328): same per 1 Tbsp (14 g) except sodium 0 mg. A Canadian GV butter entry (70 kcal per 10 g) is a different product and was ignored."
@@ -710,6 +729,7 @@
   "verified": true,
   "use": true,
   "scan": false,
+  "no_scan": false,
   "submit_off": false,
   "checked": "2026-12-06",
   "notes": "Read 2026-12-06. This is the Great Value brand (the house brand is unknown). Values are Open Food Facts' per-serving figures; ingredients are dehydrated garlic, water and citric acid. Walmart's page (walmart.com/ip/316007094, 8 oz) agrees: 5 kcal per 1 tsp, 0 g fat, 0 mg cholesterol, no sodium, no sugars. The jar size for this UPC isn't stated."

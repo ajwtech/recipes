@@ -120,7 +120,7 @@ def scan_stage(b):
     for s in b["recipes"]:
         for i in next(r for r in recipes if r["slug"]==s)["ingredients"]:
             f=i.get("food")
-            if f and f in VF and not VF[f].get("upc") and f not in used: used.append(f)
+            if f and f in VF and not VF[f].get("upc") and not VF[f].get("no_scan") and f not in used: used.append(f)
     if not used: return None
     steps=[]
     for f in used:
@@ -185,6 +185,17 @@ document.addEventListener("change",e=>{if(!e.target.matches(".steps input"))retu
 document.getElementById("reset").onclick=()=>{d={};try{localStorage.removeItem(KEY)}catch(_){}upd()};
 document.querySelectorAll("[data-print]").forEach(b=>b.onclick=()=>{document.body.dataset.only=b.dataset.print;window.print()});
 window.addEventListener("afterprint",()=>{delete document.body.dataset.only});upd()})()</script>"""
+def rich(t):
+    # Detail text: one line per paragraph, lines starting "- " become a list.
+    out=[];ul=[]
+    for ln in t.split("\n"):
+        ln=ln.strip()
+        if not ln: continue
+        if ln.startswith("- "): ul.append(f"<li>{E(ln[2:])}</li>"); continue
+        if ul: out.append("<ul class=dl>"+"".join(ul)+"</ul>"); ul=[]
+        out.append(f"<span class=dp>{E(ln)}</span>")
+    if ul: out.append("<ul class=dl>"+"".join(ul)+"</ul>")
+    return "".join(out)
 def batch_page(b):
     rs=[BYR[x] for x in b["recipes"]]; n=len(rs)
     avgp=round(sum(r["nut"]["pro"] for r in rs)/n); avgk=int(rnd(sum(r["nut"]["kcal"] for r in rs)/n,10))
@@ -200,7 +211,7 @@ def batch_page(b):
         lis=""
         for t,dsc in st["steps"]:
             k+=1; sid=f"s{si}-{E(t.lower().replace(' ','-'))[:30]}"
-            lis+=f'<li><label><input type="checkbox" id="{sid}" data-t="{E(t)}"><span class="t"><b>{E(t)}</b>{f"<span class=d>{E(dsc)}</span>" if dsc else ""}</span></label></li>'
+            lis+=f'<li><label><input type="checkbox" id="{sid}" data-t="{E(t)}"><span class="t"><b>{E(t)}</b>{f"<span class=d>{rich(dsc)}</span>" if dsc else ""}</span></label></li>'
         tags=(' <span class="tag raw">raw meat</span>' if st.get("raw") else "")+(' <span class="tag">optional</span>' if st.get("optional") else "")
         note=f'<p class="mute">{E(st["note"])}</p>' if st.get("note") else ""
         stages+=f'<div class="stage"><h3>{si+1}. {E(st["name"])}{tags}</h3>{note}<ol class="steps">{lis}</ol></div>'

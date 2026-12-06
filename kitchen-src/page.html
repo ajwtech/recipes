@@ -82,6 +82,7 @@ a{color:var(--acc)}
 @media(max-width:760px){.big{grid-template-columns:minmax(0,1fr)}.track span{display:none}}
 .step h2{font-size:clamp(26px,3.6vw,40px);margin:8px 0 14px}
 .step .det{font-size:clamp(17px,1.6vw,20px);max-width:60ch}
+.step .det .dp{margin:0 0 .45em}.step .det .dl{margin:0 0 .7em;padding-left:1.2em}.step .det .dl li{margin:.15em 0}
 .note{padding:10px 14px;border-radius:12px;background:color-mix(in srgb,var(--acc) 14%,transparent);font-size:15px;margin-bottom:10px}
 .note.raw{background:color-mix(in srgb,var(--tom) 16%,transparent)}
 .ctl{display:flex;gap:8px;flex-wrap:wrap;margin-top:20px;align-items:center}
@@ -183,6 +184,7 @@ let mcp=null,dict=null,tts=null,micFor=null,voiceOn=false;
 const isT=v=>v===true||String(v).toUpperCase()==='TRUE';
 const fmtT=t=>{const d=new Date(t);let h=d.getHours(),m=d.getMinutes();const ap=h<12?'AM':'PM';h=h%12||12;return `${DOW[d.getDay()]} ${h}${m?':'+String(m).padStart(2,'0'):''} ${ap}`};
 const hl=s=>esc(s).replace(/(\d+(?:\.\d+)?(?:\s\d\/\d)?\s?(?:g|kg|°C|minutes?))\b/g,'<span class="g">$1</span>');
+const fmtD=s=>{if(!s)return '';const o=[];let ul=[];for(let ln of String(s).split('\n')){ln=ln.trim();if(!ln)continue;if(ln.startsWith('- ')){ul.push('<li>'+hl(ln.slice(2))+'</li>');continue}if(ul.length){o.push('<ul class="dl">'+ul.join('')+'</ul>');ul=[]}o.push('<p class="dp">'+hl(ln)+'</p>')}if(ul.length)o.push('<ul class="dl">'+ul.join('')+'</ul>');return o.join('')};
 const now=()=>S.tset!=null?T0+S.tset*STEP:Date.now();
 const dinnerDate=d=>{const [y,m,dd]=d.date.split('-').map(Number);return new Date(y,m-1,dd)};
 const dayIdx=t=>{const d=new Date(t);return D.dinners.findIndex(x=>{const a=dinnerDate(x);return a.getFullYear()==d.getFullYear()&&a.getMonth()==d.getMonth()&&a.getDate()==d.getDate()})};
@@ -270,7 +272,7 @@ prep(){const t=tbl('Prep day'),di=t.ix('Done');const steps=t.rows.filter(r=>r.g(
  const up=steps.map((r,i)=>({r,i})).slice(Math.max(0,S.prepIdx-2),S.prepIdx+6).map(({r,i})=>`<li class="${isT(r.c[di])?'dn':''}"><span class="k">${i+1}</span><a href="#" data-pi="${i}" style="color:inherit;${i===S.prepIdx?'font-weight:800':''}">${esc(r.g('Step'))}</a></li>`).join('');
  return{title:done===steps.length?`Prep is done. ${D.dinners.length} kits are packed.`:`Prep day: step ${S.prepIdx+1} of ${steps.length}`,sub:`${done} done${done&&steps.some(r=>r.g('Done by'))?' · '+[...new Set(steps.map(r=>r.g('Done by')).filter(Boolean))].join(' and '):''} · drag the bar or use arrow keys to move through the day`,
  html:`${mi?`<div class="note">${mi} grocery items aren't checked in yet. <a href="#" data-go="shop">See them</a></div>`:''}<div class="track">${track}</div>
- <div class="big"><section class="panel step">${notes[s.g('Stage')]?`<div class="note ${raw?'raw':''}">${esc(notes[s.g('Stage')])}</div>`:''}<div class="sm mut">${esc(s.g('Stage'))}</div><h2>${esc(s.g('Step'))}</h2><div class="det">${hl(s.g('Details'))||'<span class="mut">No details for this one.</span>'}</div>
+ <div class="big"><section class="panel step">${notes[s.g('Stage')]?`<div class="note ${raw?'raw':''}">${esc(notes[s.g('Stage')])}</div>`:''}<div class="sm mut">${esc(s.g('Stage'))}</div><h2>${esc(s.g('Step'))}</h2><div class="det">${fmtD(s.g('Details'))||'<span class="mut">No details for this one.</span>'}</div>
  <div class="ctl"><button data-pv="-1" aria-label="Previous step">←</button><button class="pri" data-pdone="1" ${S.pending.has('Prep day'+s.r)?'disabled':''}>${on?'Done ✓ (undo)':'Mark done'}</button><button data-pv="1" aria-label="Next step">→</button>${on&&s.g('Done by')?`<span class="by">by ${esc(s.g('Done by'))}</span>`:''}</div>
  <input class="scrub" type="range" id="pscrub" min="0" max="${steps.length-1}" value="${S.prepIdx}" aria-label="Scrub through prep steps"></section>
  <aside class="panel"><div class="sec" style="margin-top:0">Around this step</div><ul class="list">${up}</ul></aside></div>`,

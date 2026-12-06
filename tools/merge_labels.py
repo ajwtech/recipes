@@ -46,7 +46,7 @@ for f in sorted(glob.glob(os.path.join(ROOT,"labels-raw","*.json"))):
         out[k]=dict(brand=e["brand"],product=e["product"],store=e.get("store"),upc=e.get("upc"),
             serving_label=e.get("serving_label"),serving_g=e["serving_g"],per100=per100(e),
             source_type=e.get("source_type"),source_url=e.get("source_url"),off_used=e.get("off_used",False),
-            verified=ver,use=True,scan=not ver,submit_off=False,checked="2026-12-06",notes=e.get("notes",""))
+            verified=ver,use=True,scan=not ver and not e.get("no_scan"),no_scan=bool(e.get("no_scan")),submit_off=False,checked="2026-12-06",notes=e.get("notes",""))
 for k,v in old.items():
     if k not in out: out[k]=v
 json.dump(out,open(OUT,"w"),indent=1)
