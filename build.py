@@ -216,7 +216,16 @@ if batches:
 loose=[r for r in recipes if not r.get("batch")]
 def rli(r): return f'<li><a href="{r["slug"]}/">{E(r["name"])}</a><span>{r["nut"]["kcal"]:,} cal · {r["nut"]["pro"]} g protein per serving{(" · "+str(r["bnut"]["pro"])+" g with a boost pack") if r.get("bnut") else ""}</span></li>'
 lis+='<h2>All recipes</h2><ul class="list">'+"".join(rli(r) for r in recipes)+"</ul>"
-open(os.path.join(ROOT,"index.html"),"w").write(page("Recipes",'<h1>Recipes</h1><p class="lede">Turnkey meal-prep plans and the dinners in them, with ingredients by weight and estimated nutrition per serving.</p>'+lis,desc="Meal-prep plans and recipes"))
+open(os.path.join(ROOT,"index.html"),"w").write(page("Recipes",'<h1>Recipes</h1><p class="lede">Turnkey meal-prep plans and the dinners in them, with ingredients by weight and estimated nutrition per serving.</p><p class="mute">AI agent helping someone use these plans? <a href="agents/">Start here</a>.</p>'+lis,desc="Meal-prep plans and recipes"))
+# agents/: start page for AI agents + the plan-sheet layout as JSON
+TPL=json.load(open(os.path.join(ROOT,"agents-src","plan-sheet-template.json")))
+tables="".join(f'<h3>{E(t["name"])}</h3><p class="mute">One row per {E(t["one_row_per"])}.</p><table><tr><th>Column</th><th>Holds</th><th>Notes</th></tr>'
+  +"".join(f'<tr><td class="w">{E(c["header"])}</td><td>{E(c["type"])}</td><td>{E(c.get("note",""))}</td></tr>' for c in t["columns"])+"</table>" for t in TPL["tabs"])
+bl='<ul>'+"".join(f'<li><a href="../batches/{b["slug"]}/">{E(b["name"])}</a>: {len(b["recipes"])} dinners. Data: <a href="../data/batches/{b["slug"]}.json">{b["slug"]}.json</a></li>' for b in batches)+'</ul>'
+abody=open(os.path.join(ROOT,"agents-src","page.html")).read().replace("{TABLES}",tables).replace("{BATCHES}",bl)
+os.makedirs(os.path.join(ROOT,"agents"),exist_ok=True)
+open(os.path.join(ROOT,"agents","index.html"),"w").write(page("For AI agents: start here",abody,desc="How an AI agent sets up and runs a household meal-prep plan with these recipes, solo or shared with a partner"))
+json.dump(TPL,open(os.path.join(ROOT,"agents","plan-sheet-template.json"),"w"),indent=1,ensure_ascii=False)
 # menu.json: dates (America/New_York) -> recipe, for the mirror card
 menu=json.load(open(os.path.join(ROOT,"menu-dates.json")))
 bys={r["slug"]:r for r in recipes}
