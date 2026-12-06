@@ -1,5 +1,5 @@
 const hl=s=>esc(s).replace(/(\d+(?:\.\d+)?(?:\s\d\/\d)?\s?(?:g|kg|°C|minutes?))\b/g,'<span class="g">$1</span>');
-const fmtD=s=>{if(!s)return '';const o=[];let ul=[];for(let ln of String(s).split('\n')){ln=ln.trim();if(!ln)continue;if(ln.startsWith('- ')){ul.push('<li>'+hl(ln.slice(2))+'</li>');continue}if(ul.length){o.push('<ul class="dl">'+ul.join('')+'</ul>');ul=[]}o.push('<p class="dp">'+hl(ln)+'</p>')}if(ul.length)o.push('<ul class="dl">'+ul.join('')+'</ul>');return o.join('')};
+const fmtD=s=>{if(!s)return '';const o=[];let ul=[];for(let ln of String(s).split('\n')){ln=ln.trim();if(!ln)continue;if(ln.startsWith('- ')){ul.push('<li>'+hl(ln.slice(2))+'</li>');continue}if(ul.length){o.push('<ul class="dl">'+ul.join('')+'</ul>');ul=[]}o.push(/:$/.test(ln)?'<p class="dh">'+hl(ln)+'</p>':'<p class="dp">'+hl(ln)+'</p>')}if(ul.length)o.push('<ul class="dl">'+ul.join('')+'</ul>');return o.join('')};
 /* ---------- render ---------- */
 function setView(v,keepTime){S.view=v;if(!keepTime&&v&&v.t!=null)S.tset=v.t;morph()}
 function morph(){if(document.startViewTransition&&!matchMedia('(prefers-reduced-motion:reduce)').matches)document.startViewTransition(render);else render()}

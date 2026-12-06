@@ -22,7 +22,7 @@ const nap=ms=>new Promise(r=>setTimeout(r,ms));
 const fmtT=t=>{const d=new Date(t);let h=d.getHours(),m=d.getMinutes();const ap=h<12?'AM':'PM';h=h%12||12;return `${DOW[d.getDay()]} ${h}${m?':'+String(m).padStart(2,'0'):''} ${ap}`};
 const HOOK={render(){},toast(){},onPartner(){},onWeek(){},onTick(){}};
 let D={week:'',batch:'',dinners:[],snap:{}},MON=0,T0=0,MAXS=576;
-const S={tabs:{},live:false,err:'',at:null,who:NAMES.includes(ls.get('who',''))?ls.get('who'):NAMES[0],tset:null,view:null,prepIdx:null,cookStep:0,filter:'all',timer:null,pending:new Set,say:'',focus:null};
+const S={tabs:{},live:false,err:'',at:null,who:NAMES.includes(ls.get('who',''))?ls.get('who'):NAMES[0],tset:null,view:null,prepIdx:(()=>{try{const v=sessionStorage.getItem('kl_pi');sessionStorage.removeItem('kl_pi');return v==null?null:+v}catch(e){return null}})(),cookStep:0,filter:'all',timer:null,pending:new Set,say:'',focus:null};
 let dict=null,tts=null,micFor=null,voiceOn=false;
 function setWeek(mon){const y=mon.getFullYear(),mo=mon.getMonth(),d=mon.getDate();MON=new Date(y,mo,d).getTime();T0=new Date(y,mo,d-2).getTime();MAXS=Math.round((new Date(y,mo,d+4).getTime()-T0)/STEP);HOOK.onWeek()}
 const now=()=>S.tset!=null?T0+S.tset*STEP:Date.now();

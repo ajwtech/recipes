@@ -193,7 +193,7 @@ def rich(t):
         if not ln: continue
         if ln.startswith("- "): ul.append(f"<li>{E(ln[2:])}</li>"); continue
         if ul: out.append("<ul class=dl>"+"".join(ul)+"</ul>"); ul=[]
-        out.append(f"<span class=dp>{E(ln)}</span>")
+        out.append(f"<span class={'dh' if ln.endswith(':') else 'dp'}>{E(ln)}</span>")
     if ul: out.append("<ul class=dl>"+"".join(ul)+"</ul>")
     return "".join(out)
 def batch_page(b):
@@ -252,6 +252,31 @@ def batch_page(b):
     out=page(b["name"]+" meal-prep plan",body,ld,b["tagline"],"prep","../../").replace("<body ",f'<body data-batch="{E(b["slug"])}" ',1).replace("</main>","</main>"+JS)
     os.makedirs(os.path.join(ROOT,"batches",b["slug"]),exist_ok=True)
     open(os.path.join(ROOT,"batches",b["slug"],"index.html"),"w").write(out)
+# Readability check on the steps as they render on the page (the kitchen page renders the same text the same way).
+# A prep step's paragraph (any line that is not a "- " list item) may hold one sentence and at most 30 words;
+# more than that has to be a list, one action per line. Kit-card and recipe steps are list items already,
+# so each may hold up to 3 sentences and 50 words. Stage notes: 2 sentences. The build fails on any miss.
+SENT=re.compile(r'(?<=[.!?])\s+(?=[A-Z0-9"(])')
+def _n(x): return len(SENT.split(x.strip())), len(x.split())
+def lint_steps(b):
+    errs=[]
+    for s in b["stages"]:
+        if s.get("note") and _n(s["note"])[0]>2: errs.append(f'stage "{s["name"]}" note: more than 2 sentences')
+        for t,d in s["steps"]:
+            for p in re.findall(r'<span class=d[ph]>(.*?)</span>',rich(d)):
+                p=html.unescape(p); k,w=_n(p)
+                if k>1 or w>30: errs.append(f'"{t}": a paragraph with {k} sentences / {w} words renders as a wall; make it a "- " list: {p[:70]}')
+    for slug,k in b["kits"].items():
+        for st in k["steps"]:
+            n,w=_n(st)
+            if n>3 or w>50: errs.append(f'kit {slug}: card step too long ({n} sentences / {w} words): {st[:60]}')
+    for slug in b["recipes"]:
+        for st in BYR[slug]["ahead"]+BYR[slug]["dinner"]:
+            n,w=_n(st)
+            if n>3 or w>50: errs.append(f'recipe {slug}: step too long ({n} sentences / {w} words): {st[:60]}')
+    return errs
+_le=[e for b in batches for e in lint_steps(b)]
+if _le: raise SystemExit("Step readability check failed:\n- "+"\n- ".join(_le))
 for b in batches: batch_page(b)
 
 # Bag tags: letter paper, black on white, dashed cut lines. RAW tags 4 to a page, kit tags 2 to a page.
