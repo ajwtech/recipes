@@ -7,12 +7,12 @@
  "description": "Seared lemon-pepper chicken with creamy orzo, peas, Parmesan and a bacon cracker crunch. Made as a meal-prep kit: the orzo and crunch are made ahead, the chicken is seared at dinner.",
  "ingredients": [
   {
-   "line": "425 g (15 oz) Wellsley Farms boneless skinless chicken breast, diced 2 cm (3/4 in)",
+   "line": "425 g (15 oz) Wellsley Farms boneless skinless chicken breast, diced 2 cm (3/4 in)", "track": "425 g (15 oz) Tyson Fresh Boneless Skinless Chicken Breast, diced 2 cm (3/4 in)",
    "food": "chicken",
    "g": 425
   },
   {
-   "line": "3 g (1 tsp) Great Value Lemon & Pepper Seasoning",
+   "line": "3 g (1 tsp) Great Value Lemon & Pepper Seasoning", "track": "3 g (1 tsp) McCormick Lemon & Pepper Seasoning",
    "food": "lemonpep",
    "g": 3
   },
@@ -22,7 +22,7 @@
    "g": 3
   },
   {
-   "line": "1 g (1/4 tsp) ground black pepper"
+   "line": "1 g (1/4 tsp) ground black pepper", "track": "1 g (1/4 tsp) McCormick Ground Black Pepper"
   },
   {
    "line": "23 g (5 tsp) olive oil, divided",
@@ -35,17 +35,17 @@
    "g": 170
   },
   {
-   "line": "360 g (1 1/2 cups) Kettle & Fire Chicken Bone Broth",
+   "line": "360 g (1 1/2 cups) Kettle & Fire Chicken Bone Broth", "track": "360 g (1 1/2 cups) Pacific Foods Organic Chicken Bone Broth",
    "food": "bonebroth",
    "g": 360
   },
   {
-   "line": "60 g (1/4 cup) Wellsley Farms Heavy Whipping Cream",
+   "line": "60 g (1/4 cup) Wellsley Farms Heavy Whipping Cream", "track": "60 g (1/4 cup) Land O Lakes Heavy Whipping Cream",
    "food": "cream",
    "g": 60
   },
   {
-   "line": "10 g (2 tsp) Great Value Minced Garlic in Water",
+   "line": "10 g (2 tsp) Great Value Minced Garlic in Water", "track": "10 g (2 tsp) Spice World Minced Garlic",
    "food": "garlic",
    "g": 10
   },

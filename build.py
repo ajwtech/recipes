@@ -16,7 +16,7 @@ Meal-prep batches live in data/batches/<slug>.json and render to batches/<slug>/
 recipes in cooking order (Dinner 1, 2, ...), shopping list, equipment, prep steps by
 station with tick boxes, and a printable kit card per recipe. A recipe names its batch by
 slug ("batch": "<slug>")."""
-import json, glob, os, html, datetime, shutil
+import json, glob, os, re, html, datetime, shutil
 ROOT=os.path.dirname(os.path.abspath(__file__))
 BASE="https://ajwtech.github.io/recipes/"
 K=["kcal","fat","sat","trans","chol","na","carb","fib","sug","add","pro","vd","ca","fe","k"]
@@ -42,6 +42,15 @@ def prodnote(food):
         if e.get("found") is True: return f' <span class="upc">{t}</span>{offlink(food)}'
         t+=" · barcode doesn't match on Open Food Facts, check it on the package" if e.get("found") is False else " · not confirmed on Open Food Facts"
     return f' <span class="upc">{html.escape(t)}</span>'
+def bought(food):
+    v=VF.get(food) if food else None
+    return f'<span class="pk">{html.escape(v["brand"]+" "+v["product"])}</span>' if isinstance(v,dict) and v.get("brand") else ""
+def trk(i):
+    """The common product a food log matches, when it differs from what we buy."""
+    t=i.get("track")
+    if not t: return ""
+    m=re.match(r"^[\d.]+ g \([^)]*\) ",t); t=t[m.end():] if m else t
+    return f' <span class="upc">· logs as {html.escape(t.split(",")[0])}</span>'
 def offlink(food):
     u=off_url(food)
     return f' <a class="off" href="{u}" title="Product page on Open Food Facts">Open Food Facts</a>' if u else ""
@@ -109,14 +118,14 @@ for r in recipes:
     n=r["nut"]; steps=r["ahead"]+r["dinner"]
     ld={"@context":"https://schema.org","@type":"Recipe","name":r["name"],"description":r["description"],"url":r["url"],
         "recipeYield":f'{r["servings"]} servings',"recipeCategory":"Dinner","recipeCuisine":"American",
-        "recipeIngredient":[i["line"] for i in r["ingredients"]],
+        "recipeIngredient":[i.get("track",i["line"]) for i in r["ingredients"]],   # "track" = a widely listed product, so food-log importers match it
         "recipeInstructions":[{"@type":"HowToStep","text":s} for s in steps],
         "nutrition":{"@type":"NutritionInformation","servingSize":f'1/{r["servings"]} recipe',"calories":f'{n["kcal"]} calories',
           "fatContent":f'{n["fat"]} g',"saturatedFatContent":f'{n["sat"]} g',"transFatContent":f'{n["trans"]} g',
           "cholesterolContent":f'{n["chol"]} mg',"sodiumContent":f'{n["na"]} mg',"carbohydrateContent":f'{n["carb"]} g',
           "fiberContent":f'{n["fib"]} g',"sugarContent":f'{n["sug"]} g',"proteinContent":f'{n["pro"]} g'}}
     if r.get("adapted"): ld["isBasedOn"]=r["adapted"]
-    ing="".join(f'<li>{html.escape(i["line"])}{prodnote(i.get("food"))}</li>' for i in r["ingredients"])
+    ing="".join(f'<li>{html.escape(i["line"])}{prodnote(i.get("food"))}{trk(i)}</li>' for i in r["ingredients"])
     ahead=f'<h2>Make ahead</h2><ol>{"".join(f"<li>{html.escape(s)}</li>" for s in r["ahead"])}</ol>' if r["ahead"] else ""
     eqh=f'<h2>What you\'ll need</h2><ul class="eq">{"".join(f"<li>{html.escape(x)}</li>" for x in r.get("equipment",[]))}</ul>' if r.get("equipment") else ""
     dn=eqh+f'<h2>{"At dinner" if r["ahead"] else "Steps"}</h2><ol start="{len(r["ahead"])+1}">{"".join(f"<li>{html.escape(s)}</li>" for s in r["dinner"])}</ol>'
@@ -167,7 +176,7 @@ def batch_page(b):
         f'<p class="mute">{r["nut"]["kcal"]:,} cal · {r["nut"]["pro"]} g protein per serving · meat {"in the fridge" if b["kits"][r["slug"]]["meat"]=="fridge" else "frozen, thawed overnight"}</p></li>' for i,r in enumerate(rs,1))
     shop=""
     for sec in b["shopping"]:
-        rows="".join(f'<tr><td>{E(it[0])}{offlink(it[3] if len(it)>3 else "")}</td><td class="w">{E(it[1])}</td><td>{E(it[2])}</td></tr>' for it in sec["items"])
+        rows="".join(f'<tr><td>{E(it[0])}{bought(it[3] if len(it)>3 else "")}{offlink(it[3] if len(it)>3 else "")}</td><td class="w">{E(it[1])}</td><td>{E(it[2])}</td></tr>' for it in sec["items"])
         shop+=f'<div class="shopsec"><h3>{E(sec["section"])}{" <span class=tag>optional</span>" if sec.get("optional") else ""}</h3><table><tr><th>Item</th><th>Amount</th><th>For</th></tr>{rows}</table></div>'
     stages=""; k=0
     for si,st in enumerate(b["stages"]):
