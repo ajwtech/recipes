@@ -78,7 +78,7 @@
  "stages": [
   {"name": "Set up", "note": "Clear the counter and get everything out before you start.", "steps": [
    ["Lay out the supplies", "The kit bags, meat bags, small bags and containers from the packaging list, plus tape, a marker, the scale and a sheet pan."],
-   ["Label the kit bags", "Copy each kit card's label onto tape and stick it on that dinner's large bag."]
+   ["Label the kit bags", "Write one tape label per large bag: 1 · Mon · Chicken Carbonara Orzo; 2 · Tue · Balsamic Chicken & Brussels Orzo; 3 · Wed · Sausage Broccoli Pasta; 4 · Thu · Sausage Artichoke Cavatappi. Each dinner's small bags and containers go inside its large bag; raw meat bags get the same number and are stored separately."]
   ]},
   {"name": "Pasta and vegetables", "note": "No raw meat at this station.", "steps": [
    ["Boil a big pot of salted water", ""],
