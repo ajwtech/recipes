@@ -2,7 +2,7 @@ const hl=s=>esc(s).replace(/(\d+(?:\.\d+)?(?:\s\d\/\d)?\s?(?:g|kg|°C|minutes?))
 const fmtD=s=>{if(!s)return '';const o=[];let ul=[];for(let ln of String(s).split('\n')){ln=ln.trim();if(!ln)continue;if(ln.startsWith('- ')){ul.push('<li>'+hl(ln.slice(2))+'</li>');continue}if(ul.length){o.push('<ul class="dl">'+ul.join('')+'</ul>');ul=[]}o.push(/:$/.test(ln)?'<p class="dh">'+hl(ln)+'</p>':'<p class="dp">'+hl(ln)+'</p>')}if(ul.length)o.push('<ul class="dl">'+ul.join('')+'</ul>');return o.join('')};
 /* ---------- render ---------- */
 function setView(v,keepTime){S.view=v;if(!keepTime&&v&&v.t!=null)S.tset=v.t;morph()}
-function morph(){if(document.startViewTransition&&!matchMedia('(prefers-reduced-motion:reduce)').matches)document.startViewTransition(render);else render()}
+function morph(){if(!document.documentElement.classList.contains('world')&&document.startViewTransition&&!matchMedia('(prefers-reduced-motion:reduce)').matches)document.startViewTransition(render);else render()}
 function render(){const m=cur();document.body.dataset.mode=m.mode;
  const c=$('#conn');c.classList.toggle('on',S.live);c.querySelector('span').textContent=MODE==='demo'?'Demo household':S.live?`Live sheet · ${fmtT(S.at)}`:(S.err?S.err:'Connecting…');
  $('#whoseg').innerHTML=NAMES.map((w,k)=>`<button data-who="${k}" aria-pressed="${S.who===w}">${esc(w)}</button>`).join('');
@@ -11,7 +11,8 @@ function render(){const m=cur();document.body.dataset.mode=m.mode;
  const keep=document.activeElement&&document.activeElement.id==='pscrub'?document.activeElement:null;$('#stage').innerHTML=v.html;
  if(keep){const nu=$('#pscrub');if(nu){keep.max=nu.max;keep.value=nu.value;nu.replaceWith(keep)}}
  $('#foot').innerHTML=MODE==='demo'?`A made-up household on a sample week. <button id="connect" style="min-height:32px;padding:2px 10px">Connect your own sheet</button> <button id="reset" style="min-height:32px;padding:2px 10px">Reset the demo</button>`:`Ticks save to your sheet as ${esc(S.who)}. <button id="refresh" style="min-height:32px;padding:2px 10px">Refresh</button> <button id="connect" style="min-height:32px;padding:2px 10px">Sheet settings</button>`;
- if(v.after)v.after()}
+ if(v.after)v.after();
+ const sk=m.mode==='prep'?S.prepIdx:m.mode==='cook'?S.cookStep:null;if(render.sk&&render.sk[0]===m.mode&&sk!=null&&render.sk[1]!==sk)dispatchEvent(new CustomEvent('kl:step',{detail:sk-render.sk[1]}));render.sk=[m.mode,sk]}
 function renderRibbon(){const t=now(),pos=Math.max(0,Math.min(MAXS,(t-T0)/STEP));
  if(!$('#bands').childElementCount){let b='',last=null,start=0;for(let s=0;s<=MAXS;s++){const md=s<MAXS?autoMode(T0+s*STEP).mode:null;if(md!==last){if(last)b+=`<i style="width:${(s-start)/MAXS*100}%;background:color-mix(in srgb,var(--${({shop:'gold',prep:'bas',cook:'tom',glance:'gold',pull:'ice',done:'bas'})[last]}) ${last==='glance'?22:last==='done'?30:70}%,transparent)" title="${last}"></i>`;last=md;start=s}}
   $('#bands').innerHTML=b;$('#days').innerHTML=Array.from({length:Math.round(MAXS*STEP/DAY)},(_,k)=>{const x=new Date(T0+k*DAY);return `<span>${DOW[x.getDay()]} ${x.getDate()}${k===1?' · prep':''}</span>`}).join('');
@@ -56,7 +57,7 @@ cook(m){const i=m.day??0,d=D.dinners[i];const steps=[...(d.steps.length?d.steps:
  html:`${!meatOk?`<div class="note raw">Bag 1 should have moved to the fridge last night, and nothing here says it did. Check that it's thawed before you start.</div>`:''}<div class="kit">${d.parts.map((p,j)=>`<div class="bub ${refs.has(j+1)?'hot':''}"><b>${j+1}</b><span>${esc(p[0])}<small>${esc(p[1])}${j===0?', kept outside the kit':''}</small></span></div>`).join('')}</div>
  <section class="panel"><div class="cookstep" id="cstep">${body}</div>
  <div class="ctl"><button data-cv="-1">← Back</button><button class="pri" data-cv="1" ${k===steps.length-1?'disabled':''}>Next →</button>
- ${tts?`<button id="read">🔊 Read it</button>`:''}${dict?`<button id="cmic" class="${micFor==='cook'?'mic live':''}" style="${micFor==='cook'?'width:auto;border-radius:14px;padding:8px 16px':''}">${micFor==='cook'?'Listening…':'🎙 Hands-free'}</button>`:''}
+ ${tts?`<button id="read">🔊 Read it</button>`:''}${dict?`<button id="cmic" aria-pressed="${VOICE.on}">${VOICE.on?'Hands-free is on':'🎙 Hands-free'}</button>`:''}
  ${mins?`<button id="tmr" data-m="${mins}">Start ${mins}:00 timer</button>`:''}
  ${k===steps.length-1?`<button class="pri" id="cooked" ${S.pending.has('Dinners'+dr?.r)?'disabled':''}>${ck?'Cooked ✓ (undo)':'Mark cooked'}</button>`:''}</div>
  <div class="timer" id="tbox"></div>
@@ -113,7 +114,8 @@ document.addEventListener('click',async e=>{const b=e.target.closest('button,a[d
   case 'cooked':{const i=cur().day??0;const r=dinRow(i);if(r)await tick('Dinners',r,'Cooked','Cooked by','Cooked '+D.dinners[i].name);break}
   case 'moved':{const i=cur().day,r=dinRow(i+1),t=tbl('Dinners'),ni=t.ix('Notes');if(!r||ni<0)break;const old=String(r.c[ni]||'');const d=new Date();await setCells('Dinners',r,[t.ix('Date'),t.ix('Dinner')],[[ni,(old?old+' · ':'')+`Meat moved to fridge (${S.who}, ${fmtT(d.getTime())})`]],'Moved meat for '+D.dinners[i+1].name);break}
   case 'seen':ls.set('seen',diff().map(c=>c.id));render();break;
-  case 'askmic':case 'cmic':{if(!dict)break;if(micFor){dict.stop().catch(()=>{});micFor=null;render();break}micFor=b.id==='cmic'?'cook':'ask';dict.start().catch(err=>{micFor=null;toast(err&&err.code==='not_granted'?'Microphone is off for this page':'Could not start listening');render()});render();break}}});
+  case 'cmic':VOICE.set(!VOICE.on);break;
+  case 'askmic':{if(VOICE.on){VOICE.wake();break}if(!dict)break;if(micFor){dict.stop().catch(()=>{});micFor=null;render();break}micFor='ask';dict.start().catch(err=>{micFor=null;toast(err&&err.code==='not_granted'?'Microphone is off for this page':'Could not start listening');render()});render();break}}});
 $('#askf').addEventListener('submit',e=>{e.preventDefault();const v=$('#ask').value;$('#ask').value='';ask(v)});
 $('#scrub').addEventListener('input',e=>{S.tset=+e.target.value;S.view=null;S.say='';const m=autoMode(now()).mode;if(m!==document.body.dataset.mode)morph();else render()});
 document.addEventListener('keydown',e=>{if(e.target.tagName==='INPUT'&&e.target.id!=='pscrub')return;const m=cur().mode;const d=e.key==='ArrowRight'?1:e.key==='ArrowLeft'?-1:0;if(!d)return;

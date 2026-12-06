@@ -34,8 +34,35 @@ button.pri{color:light-dark(#fbfaf7,#0e0d0c)}
 .it.ro{cursor:default;opacity:.8}
 .lede{color:var(--mut);max-width:62ch;margin:0 0 18px}
 '''
-p = rep(p, '</style>', rd('demo.css') + REFINED + DEPTH + '</style>')
+WORLD = '''
+/* world: the page inside a 3D kitchen (world.js) */
+.wgl{position:fixed;inset:0;width:100vw;height:100vh;z-index:0;display:block}
+.css3{position:fixed!important;inset:0;z-index:1;pointer-events:none}
+html.world,html.world body{overflow:hidden;height:100%}
+.world .aura{display:none}
+.world .wrap{position:fixed;top:0;left:0;right:0;z-index:3;max-width:none;padding:10px max(3vw,16px) 8px;background:color-mix(in srgb,var(--bg) 80%,transparent);-webkit-backdrop-filter:blur(18px) saturate(1.1);backdrop-filter:blur(18px) saturate(1.1);border-bottom:1px solid color-mix(in srgb,var(--edge) 70%,transparent)}
+.world .wrap>*{max-width:1240px;margin-left:auto;margin-right:auto}
+.world .ask{margin:8px auto 6px;padding:4px}.world .ask input{min-height:38px}.world .ask button{min-height:38px}
+.world .rib{margin-top:20px}.world .jumps{margin:4px auto 0}
+.world .say{margin:0 auto 6px}
+.screen{pointer-events:auto;overflow:auto;overscroll-behavior:contain;padding:24px 28px 30px;border-radius:24px;background:color-mix(in srgb,var(--bg) 93%,transparent);border:1px solid var(--edge);box-shadow:0 40px 100px -20px rgba(0,0,0,.35)}
+.screen .head{margin-bottom:16px}.screen .head h1{font-size:clamp(30px,3.2vw,48px)}
+.screen .foot{margin-top:22px}
+.sign{pointer-events:auto;display:flex;flex-direction:column;align-items:flex-start;gap:10px;padding:40px 48px;border-radius:28px;background:color-mix(in srgb,var(--bg) 82%,transparent);border:1px solid var(--edge);text-align:left;min-height:0;color:var(--ink);transition:opacity .7s ease,border-color .4s}
+.sign .sk{font-family:'Instrument Serif',serif;font-size:96px;line-height:1;letter-spacing:-.01em}
+.sign .sn{font-size:32px}.sign .sl{font-size:28px;color:var(--mut)}
+.sign:hover{border-color:var(--acc)}.sign.here{opacity:0;pointer-events:none}
+.inroom .screen{opacity:.96}
+.wbtns{display:inline-flex;gap:6px}.wbtns button,.top>#vset,.top>.hf{min-height:38px;padding:6px 14px}
+.wbtns button[aria-pressed=true]{border-color:var(--acc);color:var(--acc)}
+.hf{display:inline-flex;align-items:center;gap:8px}.hf i{width:9px;height:9px;border-radius:50%;background:var(--mut)}
+.hf[data-state=wait] i{background:var(--bas)}.hf[data-state=awake]{border-color:var(--tom)}.hf[data-state=awake] i{background:var(--tom);animation:pulse 1.2s infinite}
+.hf[data-state=speaking] i{background:var(--acc);animation:pulse 1.2s infinite}
+#vdlg select{max-width:100%}
+'''
+p = rep(p, '</style>', rd('demo.css') + REFINED + DEPTH + WORLD + '</style>')
 p = p.replace('🎙', 'Speak')
+p = rep(p, '</head>', '<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>\n</head>')
 p = rep(p, "Ask: “what did Theo change”, “what's left to buy”, “cook Wednesday”", "Ask: “what's left to unpack”, “prep day”, “cook Wednesday”")
 p = rep(p, '<p class="foot" id="foot"></p>', '<p class="foot" id="foot"></p>\n<div class="tour" id="tour" role="region" aria-label="Guided tour" hidden></div>')
 
@@ -64,7 +91,7 @@ SHOP = r'''shop(){const O=orders(),L=O.list;const open=L.filter(o=>!o.done),item
 f = f[:i0] + SHOP + f[i1:]
 f = rep(f, "grocery items aren't checked in yet. <a href=\"#\" data-go=\"shop\">See them</a>", "grocery items aren't unpacked yet. <a href=\"#\" data-go=\"shop\">See them</a>")
 f = rep(f, "${['Groceries','Prep day','Dinners'].map(", "${['Orders','Groceries','Prep day','Dinners'].filter(tb=>S.tabs[tb]).map(")
-f = rep(f, '🔊 Read it', 'Read aloud'); f = rep(f, '🎙 Hands-free', 'Hands-free')
+f = rep(f, '🔊 Read it', 'Read aloud'); f = rep(f, "'🎙 Hands-free'", "'Hands-free'")
 f = rep(f, "if(b.dataset.go){e.preventDefault();apply({mode:b.dataset.go,miss:true});return}", "if(b.dataset.go){e.preventDefault();S.miss=true;apply({mode:b.dataset.go});return}\n if(b.dataset.order){const row=tbl('Orders').rows.find(x=>x.r==b.dataset.order);if(row)await tick('Orders',row,'Checked out','Checked out by','Checked out '+row.g('Store'));return}")
 f = rep(f, "case 'moved':{const i=cur().day,r=dinRow(i+1),t=tbl('Dinners'),ni=t.ix('Notes');if(!r||ni<0)break;const old=String(r.c[ni]||'');const d=new Date();await setCells('Dinners',r,[t.ix('Date'),t.ix('Dinner')],[[ni,(old?old+' · ':'')+`Meat moved to fridge (${S.who}, ${fmtT(d.getTime())})`]],'Moved meat for '+D.dinners[i+1].name);break}",
           "case 'moved':await markMoved(cur().day+1);break;\n  case 'reset':demoReset();break;case 'tourbtn':TOUR.on?tourStop():tourStart();break;case 'tnext':tourGo(TOUR.i+1);break;case 'tprev':tourGo(TOUR.i-1);break;\n  case 'partner':PART.on=!PART.on;drawTour();toast(PART.on?OTHER()+'’s ticks will arrive live':'Partner ticks paused');break;\n  case 'su-save':{const m=saveCfg($('#su-url').value,$('#su-key').value,$('#su-names').value);$('#su-msg').textContent=m;break}\n  case 'su-demo':useDemo();break;case 'su-link':{const l=cfgLink();if(!l){$('#su-msg').textContent='Connect first, then copy the link.';break}try{await navigator.clipboard.writeText(l);$('#su-msg').textContent='Link copied. Open it on the other phone once; it remembers.'}catch(err){$('#su-msg').textContent=l}break}")
@@ -81,10 +108,14 @@ HOOK.onWeek=()=>{const b=$('#bands');if(b)b.innerHTML='';document.querySelectorA
 setInterval(()=>{if(S.timer)drawTimer()},1000);
 if(dict){$('#askmic').hidden=false;
  dict.onPartial(({text})=>{if(micFor==='ask')$('#ask').value=text});
- dict.onFinal(({text})=>{if(micFor==='ask'){$('#ask').value='';micFor=null;dict.stop();ask(text)}else if(micFor==='cook')cookCmd(text)});
+ dict.onFinal(({text})=>{if(micFor==='ask'){$('#ask').value='';micFor=null;dict.stop();VOICE.run(text,true)}});
  dict.onState(({state})=>{$('#askmic').classList.toggle('live',state==='listening'&&micFor==='ask');if(state==='idle'&&micFor){micFor=null;render()}})}
+window.KL={go(k){const ti=Math.max(0,dayIdx(now()));S.say='';
+ if(k==='glance'){S.view={mode:'glance',day:Math.min(ti,D.dinners.length-1)};render();return}
+ if(k==='cook')return apply({mode:'cook',day:Math.min(ti,D.dinners.length-1)});if(k==='pull')return apply({mode:'pull',day:Math.min(ti,Math.max(0,D.dinners.length-2))});apply({mode:k})},ask:t=>VOICE.run(t)};
+VOICE.ui();
 if(MODE==='demo')document.body.classList.add('demo');
-renderEmpty();bootData().then(()=>{if(MODE==='demo')tourBoot()});
+renderEmpty();bootData().then(()=>{if(MODE==='demo')tourBoot();VOICE.resume()});
 setInterval(()=>{if(S.tset==null&&!S.view&&D.dinners.length)render()},60000);
 '''
 # tour: drop its own partner code (core has it), rewrite captions for orders
@@ -128,11 +159,11 @@ core = core.replace("S.pending.add(id);HOOK.render();", "S.pending.add(id);POLL.
 core = core.replace("async function load(manual){", """const POLL={busy:false,seq:0,last:''};
 async function poll(){if(MODE!=='sheet'||POLL.busy||S.pending.size)return;POLL.busy=true;const seq=POLL.seq;
  try{const j=await api();if(seq!==POLL.seq||S.pending.size)return;const k=JSON.stringify(j.tabs||{});
-  S.live=true;S.err='';S.at=Date.now();if(k===POLL.last)return;POLL.last=k;S.tabs=j.tabs||{};buildFromSheet();HOOK.render()}
+  S.live=true;S.err='';S.at=Date.now();S.tts=!!j.tts;if(k===POLL.last)return;POLL.last=k;S.tabs=j.tabs||{};buildFromSheet();HOOK.render()}
  catch(e){}finally{POLL.busy=false}}
 async function load(manual){""", 1)
-scene = rd('scene.js')
-script = f'<script id="data" type="application/json">{data}</script>\n<script>\n{core}\n{f}\n{t}\n{BOOT}\n</script>\n<script>{live}</script>\n<script type="module">{scene}</script>'
+scene = rd('world.js'); voice = rd('voice.js')
+script = f'<script id="data" type="application/json">{data}</script>\n<script>\n{core}\n{f}\n{t}\n{voice}\n{BOOT}\n</script>\n<script>{live}</script>\n<script type="module">{scene}</script>'
 out = p[:s0] + script + p[s1:]
 for bad in ('Adam', 'Morgan', 'Wheeler', 'mamerritt', 'claude.use', 'mcp.'):
     assert bad not in out, bad

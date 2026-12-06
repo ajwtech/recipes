@@ -158,7 +158,33 @@ button.pri{color:light-dark(#fbfaf7,#0e0d0c)}
 .has3d .aura{opacity:.55}
 .has3d .panel,.has3d .ask{background:color-mix(in srgb,var(--pan) 80%,transparent);-webkit-backdrop-filter:blur(14px) saturate(1.1);backdrop-filter:blur(14px) saturate(1.1)}
 @media (prefers-reduced-motion:reduce){.depth{display:none}}
+
+/* world: the page inside a 3D kitchen (world.js) */
+.wgl{position:fixed;inset:0;width:100vw;height:100vh;z-index:0;display:block}
+.css3{position:fixed!important;inset:0;z-index:1;pointer-events:none}
+html.world,html.world body{overflow:hidden;height:100%}
+.world .aura{display:none}
+.world .wrap{position:fixed;top:0;left:0;right:0;z-index:3;max-width:none;padding:10px max(3vw,16px) 8px;background:color-mix(in srgb,var(--bg) 80%,transparent);-webkit-backdrop-filter:blur(18px) saturate(1.1);backdrop-filter:blur(18px) saturate(1.1);border-bottom:1px solid color-mix(in srgb,var(--edge) 70%,transparent)}
+.world .wrap>*{max-width:1240px;margin-left:auto;margin-right:auto}
+.world .ask{margin:8px auto 6px;padding:4px}.world .ask input{min-height:38px}.world .ask button{min-height:38px}
+.world .rib{margin-top:20px}.world .jumps{margin:4px auto 0}
+.world .say{margin:0 auto 6px}
+.screen{pointer-events:auto;overflow:auto;overscroll-behavior:contain;padding:24px 28px 30px;border-radius:24px;background:color-mix(in srgb,var(--bg) 93%,transparent);border:1px solid var(--edge);box-shadow:0 40px 100px -20px rgba(0,0,0,.35)}
+.screen .head{margin-bottom:16px}.screen .head h1{font-size:clamp(30px,3.2vw,48px)}
+.screen .foot{margin-top:22px}
+.sign{pointer-events:auto;display:flex;flex-direction:column;align-items:flex-start;gap:10px;padding:40px 48px;border-radius:28px;background:color-mix(in srgb,var(--bg) 82%,transparent);border:1px solid var(--edge);text-align:left;min-height:0;color:var(--ink);transition:opacity .7s ease,border-color .4s}
+.sign .sk{font-family:'Instrument Serif',serif;font-size:96px;line-height:1;letter-spacing:-.01em}
+.sign .sn{font-size:32px}.sign .sl{font-size:28px;color:var(--mut)}
+.sign:hover{border-color:var(--acc)}.sign.here{opacity:0;pointer-events:none}
+.inroom .screen{opacity:.96}
+.wbtns{display:inline-flex;gap:6px}.wbtns button,.top>#vset,.top>.hf{min-height:38px;padding:6px 14px}
+.wbtns button[aria-pressed=true]{border-color:var(--acc);color:var(--acc)}
+.hf{display:inline-flex;align-items:center;gap:8px}.hf i{width:9px;height:9px;border-radius:50%;background:var(--mut)}
+.hf[data-state=wait] i{background:var(--bas)}.hf[data-state=awake]{border-color:var(--tom)}.hf[data-state=awake] i{background:var(--tom);animation:pulse 1.2s infinite}
+.hf[data-state=speaking] i{background:var(--acc);animation:pulse 1.2s infinite}
+#vdlg select{max-width:100%}
 </style>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
 </head>
 <body data-mode="shop">
 <div class="aura"></div>
@@ -292,11 +318,11 @@ function buildFromSheet(){const din=S.tabs.Dinners||[];const h=din[0]||[];const 
 const POLL={busy:false,seq:0,last:''};
 async function poll(){if(MODE!=='sheet'||POLL.busy||S.pending.size)return;POLL.busy=true;const seq=POLL.seq;
  try{const j=await api();if(seq!==POLL.seq||S.pending.size)return;const k=JSON.stringify(j.tabs||{});
-  S.live=true;S.err='';S.at=Date.now();if(k===POLL.last)return;POLL.last=k;S.tabs=j.tabs||{};buildFromSheet();HOOK.render()}
+  S.live=true;S.err='';S.at=Date.now();S.tts=!!j.tts;if(k===POLL.last)return;POLL.last=k;S.tabs=j.tabs||{};buildFromSheet();HOOK.render()}
  catch(e){}finally{POLL.busy=false}}
 async function load(manual){
  try{if(MODE==='demo'){S.tabs=JSON.parse(JSON.stringify(STORE))}
-  else{const j=await api();S.tabs=j.tabs||{};buildFromSheet()}
+  else{const j=await api();S.tabs=j.tabs||{};S.tts=!!j.tts;buildFromSheet()}
   S.live=true;S.err='';S.at=Date.now()}
  catch(e){S.live=false;S.err=errText(e)}
  if(manual)HOOK.toast(S.live?'Sheet refreshed':S.err);HOOK.render()}
@@ -377,7 +403,7 @@ const hl=s=>esc(s).replace(/(\d+(?:\.\d+)?(?:\s\d\/\d)?\s?(?:g|kg|°C|minutes?))
 const fmtD=s=>{if(!s)return '';const o=[];let ul=[];for(let ln of String(s).split('\n')){ln=ln.trim();if(!ln)continue;if(ln.startsWith('- ')){ul.push('<li>'+hl(ln.slice(2))+'</li>');continue}if(ul.length){o.push('<ul class="dl">'+ul.join('')+'</ul>');ul=[]}o.push(/:$/.test(ln)?'<p class="dh">'+hl(ln)+'</p>':'<p class="dp">'+hl(ln)+'</p>')}if(ul.length)o.push('<ul class="dl">'+ul.join('')+'</ul>');return o.join('')};
 /* ---------- render ---------- */
 function setView(v,keepTime){S.view=v;if(!keepTime&&v&&v.t!=null)S.tset=v.t;morph()}
-function morph(){if(document.startViewTransition&&!matchMedia('(prefers-reduced-motion:reduce)').matches)document.startViewTransition(render);else render()}
+function morph(){if(!document.documentElement.classList.contains('world')&&document.startViewTransition&&!matchMedia('(prefers-reduced-motion:reduce)').matches)document.startViewTransition(render);else render()}
 function render(){if(!D.dinners.length)return renderEmpty();const m=cur();document.body.dataset.mode=m.mode;
  const c=$('#conn');c.classList.toggle('on',S.live);c.querySelector('span').textContent=MODE==='demo'?'Demo household':S.live?`Your sheet · ${fmtT(S.at)}`:(S.err?'Sheet not reachable':'Connecting…');
  $('#whoseg').innerHTML=NAMES.map((w,k)=>`<button data-who="${k}" aria-pressed="${S.who===w}">${esc(w)}</button>`).join('');
@@ -386,7 +412,8 @@ function render(){if(!D.dinners.length)return renderEmpty();const m=cur();docume
  const keep=document.activeElement&&document.activeElement.id==='pscrub'?document.activeElement:null;$('#stage').innerHTML=v.html;
  if(keep){const nu=$('#pscrub');if(nu){keep.max=nu.max;keep.value=nu.value;nu.replaceWith(keep)}}
  $('#foot').innerHTML=MODE==='demo'?`A made-up household on a sample week. <button id="connect" style="min-height:32px;padding:2px 10px">Connect your own sheet</button> <button id="reset" style="min-height:32px;padding:2px 10px">Reset the demo</button>`:`Ticks save to your sheet as ${esc(S.who)}. <button id="refresh" style="min-height:32px;padding:2px 10px">Refresh</button> <button id="connect" style="min-height:32px;padding:2px 10px">Sheet settings</button>`;
- if(v.after)v.after()}
+ if(v.after)v.after();
+ const sk=m.mode==='prep'?S.prepIdx:m.mode==='cook'?S.cookStep:null;if(render.sk&&render.sk[0]===m.mode&&sk!=null&&render.sk[1]!==sk)dispatchEvent(new CustomEvent('kl:step',{detail:sk-render.sk[1]}));render.sk=[m.mode,sk]}
 function renderRibbon(){const t=now(),pos=Math.max(0,Math.min(MAXS,(t-T0)/STEP));
  if(!$('#bands').childElementCount){let b='',last=null,start=0;for(let s=0;s<=MAXS;s++){const md=s<MAXS?autoMode(T0+s*STEP).mode:null;if(md!==last){if(last)b+=`<i style="width:${(s-start)/MAXS*100}%;background:color-mix(in srgb,var(--${({shop:'gold',prep:'bas',cook:'tom',glance:'gold',pull:'ice',done:'bas'})[last]}) ${last==='glance'?22:last==='done'?30:70}%,transparent)" title="${last}"></i>`;last=md;start=s}}
   $('#bands').innerHTML=b;$('#days').innerHTML=Array.from({length:Math.round(MAXS*STEP/DAY)},(_,k)=>{const x=new Date(T0+k*DAY);return `<span>${DOW[x.getDay()]} ${x.getDate()}${k===1?' · prep':''}</span>`}).join('');
@@ -434,7 +461,7 @@ cook(m){const i=m.day??0,d=D.dinners[i];const steps=[...(d.steps.length?d.steps:
  html:`${!meatOk?`<div class="note raw">Bag 1 should have moved to the fridge last night, and nothing here says it did. Check that it's thawed before you start.</div>`:''}<div class="kit">${d.parts.map((p,j)=>`<div class="bub ${refs.has(j+1)?'hot':''}"><b>${j+1}</b><span>${esc(p[0])}<small>${esc(p[1])}${j===0?', kept outside the kit':''}</small></span></div>`).join('')}</div>
  <section class="panel"><div class="cookstep" id="cstep">${body}</div>
  <div class="ctl"><button data-cv="-1">← Back</button><button class="pri" data-cv="1" ${k===steps.length-1?'disabled':''}>Next →</button>
- ${tts?`<button id="read">Read aloud</button>`:''}${dict?`<button id="cmic" class="${micFor==='cook'?'mic live':''}" style="${micFor==='cook'?'width:auto;border-radius:14px;padding:8px 16px':''}">${micFor==='cook'?'Listening…':'Hands-free'}</button>`:''}
+ ${tts?`<button id="read">Read aloud</button>`:''}${dict?`<button id="cmic" aria-pressed="${VOICE.on}">${VOICE.on?'Hands-free is on':'Hands-free'}</button>`:''}
  ${mins?`<button id="tmr" data-m="${mins}">Start ${mins}:00 timer</button>`:''}
  ${k===steps.length-1?`<button class="pri" id="cooked" ${S.pending.has('Dinners'+dr?.r)?'disabled':''}>${ck?'Cooked ✓ (undo)':'Mark cooked'}</button>`:''}</div>
  <div class="timer" id="tbox"></div>
@@ -496,7 +523,8 @@ document.addEventListener('click',async e=>{const b=e.target.closest('button,a[d
   case 'su-save':{const m=saveCfg($('#su-url').value,$('#su-key').value,$('#su-names').value);$('#su-msg').textContent=m;break}
   case 'su-demo':useDemo();break;case 'su-link':{const l=cfgLink();if(!l){$('#su-msg').textContent='Connect first, then copy the link.';break}try{await navigator.clipboard.writeText(l);$('#su-msg').textContent='Link copied. Open it on the other phone once; it remembers.'}catch(err){$('#su-msg').textContent=l}break}
   case 'seen':ls.set('seen',diff().map(c=>c.id));render();break;
-  case 'askmic':case 'cmic':{if(!dict)break;if(micFor){dict.stop().catch(()=>{});micFor=null;render();break}micFor=b.id==='cmic'?'cook':'ask';dict.start().catch(err=>{micFor=null;toast(err&&err.code==='not_granted'?'Microphone is off for this page':'Could not start listening');render()});render();break}}});
+  case 'cmic':VOICE.set(!VOICE.on);break;
+  case 'askmic':{if(VOICE.on){VOICE.wake();break}if(!dict)break;if(micFor){dict.stop().catch(()=>{});micFor=null;render();break}micFor='ask';dict.start().catch(err=>{micFor=null;toast(err&&err.code==='not_granted'?'Microphone is off for this page':'Could not start listening');render()});render();break}}});
 $('#askf').addEventListener('submit',e=>{e.preventDefault();const v=$('#ask').value;$('#ask').value='';ask(v)});
 $('#scrub').addEventListener('input',e=>{S.tset=+e.target.value;S.view=null;S.say='';const m=autoMode(now()).mode;if(m!==document.body.dataset.mode)morph();else render()});
 document.addEventListener('keydown',e=>{if(e.target.tagName==='INPUT'&&e.target.id!=='pscrub')return;const m=cur().mode;const d=e.key==='ArrowRight'?1:e.key==='ArrowLeft'?-1:0;if(!d)return;
@@ -532,6 +560,122 @@ function tourStop(){TOUR.on=false;window.TOUR_ON=false;clearTimeout(TOUR.tm);dra
 function tourBoot(){drawTour();if(MODE==='demo'&&!ls.get('toured',0))setTimeout(()=>{if(!TOUR.on)tourStart()},1800)}
 document.addEventListener('pointerdown',e=>{if(TOUR.on&&!e.target.closest('#tour')&&e.isTrusted)tourStop()},true);
 
+/* ---------- hands-free voice: wake phrase, commands, spoken replies ----------
+   Uses the browser's own speech recognition and speech. Off until someone turns it on; the choice is kept in this browser.
+   Say "Hey Kitchen" (or "OK Kitchen"), then a command, or both in one breath: "Hey Kitchen, next step".
+   Replies are spoken in the voice of the person they answer. Voices are pluggable:
+     - browser: speechSynthesis, one voice per person, chosen under Voice.
+     - eleven: ElevenLabs through the household's own sheet script (needs the private connect link and a key in
+       that script's properties; the page never holds an ElevenLabs key).
+   Later, a voice-ID service can say who is speaking: set window.klSpeaker = () => 'Name' (or null).
+   When it returns one of the household names, that person's ticks and reply voice are used for the command. */
+const VOICE=(()=>{
+ const SR=window.SpeechRecognition||window.webkitSpeechRecognition,canTalk='speechSynthesis' in window;
+ const st={on:false,awake:0,speaking:false,quiet:0,rec:null,heard:'',state:'off',retry:0,warned:false};
+ const WAKE=/\b(?:hey|hi|okay|ok|a)\s*,?\s+kitchen\b[\s,.!?:-]*/i,LEAD=/^kitchen\b[\s,.!?:-]*/i;
+ const pref=ls.get('voices',{}),save=()=>ls.set('voices',pref);
+ // ---- text to speech providers ----
+ const LISTS=[['Google UK English Male','Microsoft Guy','Microsoft Andrew','Microsoft Davis','Microsoft Mark','Microsoft David','Daniel','Alex'],['Google US English','Microsoft Aria','Microsoft Jenny','Microsoft Ava','Google UK English Female','Microsoft Zira','Samantha','Karen']];
+ const voices=()=>canTalk?speechSynthesis.getVoices().filter(v=>/^en/i.test(v.lang)):[];
+ function voiceFor(who){const vs=voices();if(!vs.length)return null;const k=Math.max(0,NAMES.indexOf(who));
+  const want=pref['b:'+who];if(want){const v=vs.find(v=>v.name===want);if(v)return v}
+  const list=LISTS[k%2];for(const n of list){const v=vs.find(v=>v.name.startsWith(n));if(v)return v}
+  return vs[k%vs.length]}
+ const spoken=t=>String(t).replace(/<[^>]+>/g,' ').replace(/\((\d+) °C \/ (\d+) °F\)/g,'($2 degrees)').replace(/(\d)\s?°C\b/g,'$1 degrees Celsius').replace(/(\d)\s?°F\b/g,'$1 degrees')
+  .replace(/(\d)\s?kg\b/g,'$1 kilograms').replace(/(\d)\s?g\b/g,'$1 grams').replace(/(\d)\s?ml\b/gi,'$1 milliliters').replace(/\bTbsp\b/g,'tablespoons').replace(/\btsp\b/g,'teaspoons').replace(/\boz\b/g,'ounces').replace(/\blb\b/g,'pounds')
+  .replace(/^- /gm,'').replace(/·/g,',').replace(/→/g,' to ').replace(/\s+\n/g,'\n').replace(/\n+/g,'. ').replace(/\.\s*\./g,'.').replace(/:\./g,':').trim();
+ const chunks=t=>{const out=[];let cur='';for(const s of t.split(/(?<=[.!?:])\s+/)){if((cur+' '+s).length>380&&cur){out.push(cur);cur=s}else cur=cur?cur+' '+s:s}if(cur)out.push(cur);return out.map(c=>c.slice(0,600))};
+ const PROV={
+  browser:{name:'Browser voices',ok:()=>canTalk,speak:(text,who)=>new Promise(res=>{const u=new SpeechSynthesisUtterance(text);const v=voiceFor(who);if(v){u.voice=v;u.lang=v.lang}u.rate=1.02;u.onend=u.onerror=()=>res();speechSynthesis.speak(u)}),stop(){if(canTalk)speechSynthesis.cancel()}},
+  eleven:{name:'ElevenLabs',ok:()=>MODE==='sheet'&&!!S.tts,audio:null,
+   async speak(text,who){const j=await api({action:'tts',text,who,idx:Math.max(0,NAMES.indexOf(who))});const a=this.audio=new Audio('data:'+(j.type||'audio/mpeg')+';base64,'+j.audio);await a.play();await new Promise(r=>{a.onended=a.onerror=r})},
+   stop(){if(this.audio){this.audio.pause();this.audio=null}}}};
+ const provider=()=>pref.provider==='eleven'&&PROV.eleven.ok()?PROV.eleven:PROV.browser;
+ let qid=0;
+ async function say(text,who){if(!text)return;who=NAMES.includes(who)?who:S.who;const id=++qid;stopTalk(true);const p=provider();
+  st.speaking=true;draw();
+  try{for(const c of chunks(spoken(text))){if(id!==qid)break;try{await p.speak(c,who)}catch(e){if(p===PROV.eleven){if(!st.warned){st.warned=true;HOOK.toast('ElevenLabs did not answer'+(e&&e.message?': '+e.message:'')+'. Using the browser voice.')}await PROV.browser.speak(c,who)}}}}
+  finally{if(id===qid){st.speaking=false;st.quiet=Date.now()+700;draw()}}}
+ function stopTalk(keep){qid+=keep?0:1;PROV.browser.stop();PROV.eleven.stop()}
+ if(tts)tts.speak=t=>say(t);
+ // ---- listening ----
+ function draw(){const b=$('#hf');if(!b)return;const now=Date.now();
+  st.state=!st.on?'off':st.speaking?'speaking':now<st.awake?'awake':'wait';
+  b.dataset.state=st.state;b.setAttribute('aria-pressed',st.on);
+  b.querySelector('span').textContent={off:'Hands-free',wait:'Say “Hey Kitchen”',awake:'Listening…',speaking:'Speaking'}[st.state];
+  const c=$('#cmic');if(c)c.textContent=st.on?'Hands-free is on':'Hands-free'}
+ setInterval(()=>{if(st.on&&st.awake&&Date.now()>st.awake){st.awake=0;draw()}},500);
+ function listen(){if(!SR||!st.on)return;const r=st.rec=new SR();r.lang=navigator.language||'en-US';r.continuous=true;r.interimResults=true;
+  r.onresult=e=>{if(st.speaking||Date.now()<st.quiet)return;
+   for(let i=e.resultIndex;i<e.results.length;i++){const t=e.results[i][0].transcript.trim(),fin=e.results[i].isFinal;if(!t)continue;
+    const w=t.match(WAKE)||t.match(LEAD);
+    if(!fin){if(w&&!(Date.now()<st.awake)){st.awake=Date.now()+8000;chime();draw()}continue}
+    if(w){const rest=t.slice(w.index+w[0].length).trim();if(rest.length>1){st.awake=0;draw();run(rest,true)}else{st.awake=Date.now()+8000;draw()}}
+    else if(Date.now()<st.awake){st.awake=0;draw();run(t,true)}}};
+  r.onerror=e=>{if(e.error==='not-allowed'||e.error==='service-not-allowed'){set(false);HOOK.toast('The microphone is blocked for this page. Allow it in the address bar, then turn Hands-free on again.')}};
+  r.onend=()=>{if(st.rec!==r)return;if(st.on){st.retry=Math.min(st.retry+1,6);setTimeout(()=>{if(st.on&&st.rec===r)listen()},st.retry>3?2000:250)}};
+  r.onstart=()=>{st.retry=0};
+  try{r.start()}catch(e){}}
+ let ac;function chime(){try{ac=ac||new AudioContext();const o=ac.createOscillator(),g=ac.createGain();o.type='sine';o.frequency.value=880;g.gain.setValueAtTime(.0001,ac.currentTime);g.gain.exponentialRampToValueAtTime(.08,ac.currentTime+.02);g.gain.exponentialRampToValueAtTime(.0001,ac.currentTime+.25);o.connect(g).connect(ac.destination);o.start();o.stop(ac.currentTime+.3)}catch(e){}}
+ function set(on){if(!SR){HOOK.toast('This browser cannot listen. Chrome or Edge can.');return}st.on=on;ls.set('hf',on);
+  if(on){listen();chime();say(`Hands-free is on. Say “Hey Kitchen”, then what you need.`)}else{const r=st.rec;st.rec=null;try{r&&r.abort()}catch(e){}st.awake=0;stopTalk()}draw()}
+ // ---- commands ----
+ const NUM={one:1,two:2,three:3,four:4,five:5,six:6,seven:7,eight:8,nine:9,ten:10,twelve:12,fifteen:15,twenty:20,thirty:30};
+ const STN=[[/pantry|grocer|order|shopping|unpack|cart/,'shop'],[/prep|counter|cutting board/,'prep'],[/stove|cook|kitchen dinner/,'cook'],[/fridge|freezer|thaw|pull/,'pull'],[/calendar|this week|week plan|the week/,'glance'],[/board|what changed|changes/,'changes'],[/table|recap/,'done']];
+ const title=()=>($('#title').textContent||'').trim();
+ function stepText(){const m=cur().mode;
+  if(m==='prep'){const s=S._steps&&S._steps[S.prepIdx];if(!s)return title();return `Step ${S.prepIdx+1}. ${s.g('Step')}.\n${s.g('Details')||''}`}
+  if(m==='cook'){const e=$('#cstep');return e?e.textContent:title()}
+  return title()+'. '+(($('#sub').textContent)||'')}
+ const after=f=>setTimeout(f,60);
+ function run(raw,heard){let s=raw.toLowerCase().replace(/[.!?]+$/,'').replace(/\b(please|can you|could you)\b/g,'').replace(/\s+/g,' ').trim();if(!s)return;
+  for(const k in NUM)s=s.replace(new RegExp('\\b'+k+'\\b','g'),NUM[k]);
+  const spk=typeof window.klSpeaker==='function'?window.klSpeaker():null;if(spk&&NAMES.includes(spk)&&spk!==S.who){S.who=spk;render()}
+  const who=S.who,m=cur().mode,reply=(t,show)=>{S.say=esc(show||t);render();say(t,who)};
+  if(heard){S.say='“'+esc(raw)+'”';render()}
+  if(/^(stop listening|go to sleep|goodbye|good night|hands[- ]free off|turn off)/.test(s)){reply('Okay, I’ll stop listening.');setTimeout(()=>set(false),2200);return}
+  if(/^(stop|quiet|shush|stop talking|be quiet|never ?mind|cancel)$/.test(s)){stopTalk();S.say='';render();return}
+  if(/^(repeat|say (it|that) again|read (it|that|the step)|what (do i do|('s| is) (the|this) step))/.test(s)||/^read( it)?$/.test(s))return say(stepText());
+  if(/^(next|next step|go on|continue|keep going|ok(ay)? next)$/.test(s)){if(m==='prep'){S.prepIdx=Math.min(S._steps.length-1,S.prepIdx+1);render();return say(stepText())}if(m==='cook'){cstep(1,false);return after(()=>say(stepText()))}}
+  if(/^(back|go back|previous( step)?|last step|step back)$/.test(s)){if(m==='prep'){S.prepIdx=Math.max(0,S.prepIdx-1);render();return say(stepText())}if(m==='cook'){cstep(-1,false);return after(()=>say(stepText()))}}
+  let g=s.match(/^(?:go to|jump to)? ?step (\d+)$/);if(g&&m==='prep'){S.prepIdx=Math.max(0,Math.min(S._steps.length-1,+g[1]-1));render();return say(stepText())}
+  if(/^(done|i'?m done|mark (it|that|this)( as)? done|check (it|that|this) off|finished( that)?|that'?s done|got it|cooked|we'?re done)$/.test(s)){
+   if(m==='prep'){const s0=S._steps[S.prepIdx];if(s0&&isT(s0.g('Done')))return reply('That one is already done.');$('[data-pdone]')?.click();return setTimeout(()=>{const n=S._steps&&S._steps[S.prepIdx];say(n&&n!==s0?'Done. Next, '+stepText():'Done.')},700)}
+   if(m==='cook'){$('#cooked')?$('#cooked').click():null;return reply('Marked as cooked.')}
+   if(m==='pull'){$('#moved')?.click();return reply('Noted: the meat is in the fridge.')}}
+  if(/^undo/.test(s)&&m==='prep'){const p=S._steps[Math.max(0,S.prepIdx-1)];if(p&&isT(p.g('Done'))){S.prepIdx=Math.max(0,S.prepIdx-1);render();$('[data-pdone]')?.click();return reply('Undone: '+p.g('Step'))}return reply('Nothing to undo there.')}
+  g=s.match(/timer.*?(\d+)|(\d+)\s*min/);if(g){startTimer(+(g[1]||g[2]));return reply(`Timer set for ${g[1]||g[2]} minutes.`)}
+  if(/(stop|cancel|clear) (the )?timer/.test(s)){S.timer=null;render();return reply('Timer stopped.')}
+  if(/how (long|much time)( is)? left|time left/.test(s)&&S.timer){const l=Math.max(0,S.timer.end-Date.now()),mn=Math.floor(l/60000),sc=Math.round(l%60000/1000);return reply(`${mn?mn+' minute'+(mn===1?'':'s')+' ':''}${sc} seconds left.`)}
+  g=s.match(/^(?:go to|take me to|show me|show|open|walk to|let'?s go to|over to|the) ?(?:the )?(.*)$/);
+  if(g){for(const [re,k] of STN)if(re.test(g[1])&&!/what|dinner|for /.test(g[1])){KL.go(k);return after(()=>say(title()))}}
+  if(/what('s| is) left|how many (things )?left|still to (unpack|get|buy)/.test(s)){const t=tbl('Groceries'),left=t.rows.filter(r=>!isT(r.g('Got it')));apply({mode:'shop'});return after(()=>reply(left.length?`${left.length} thing${left.length===1?' is':'s are'} still to unpack: ${left.slice(0,6).map(r=>r.g('Item')).join(', ')}${left.length>6?', and more':''}.`:'Everything is unpacked.'))}
+  if(/what('s| is| are we having| are we eating)|for dinner|tonight|tomorrow/.test(s)){const r=route(s);if(r&&r.mode==='cook'){const d=D.dinners[r.day];apply(r);return after(()=>reply(d?`${dname(r.day)} is ${d.name}.`:title()))}}
+  const r=route(s);if(r){apply(r);return after(()=>say(title()))}
+  reply('I didn’t catch a command. Try “next step”, “mark it done”, “go to the fridge” or “what’s for Wednesday”.')}
+ // ---- UI ----
+ function ui(){const top=$('.top');if(!top||$('#hf'))return;
+  const b=document.createElement('button');b.type='button';b.id='hf';b.className='hf';b.innerHTML='<i></i><span>Hands-free</span>';b.title='Hands-free: say “Hey Kitchen”, then a command';
+  const v=document.createElement('button');v.type='button';v.id='vset';v.textContent='Voice';
+  top.insertBefore(v,$('#whoseg'));top.insertBefore(b,v);
+  b.addEventListener('click',()=>set(!st.on));v.addEventListener('click',openSet);
+  if(!SR&&!canTalk){b.hidden=v.hidden=true}
+  draw()}
+ function openSet(){let d=$('#vdlg');if(!d){d=document.createElement('dialog');d.id='vdlg';document.body.append(d)}
+  const vs=voices(),opt=who=>{const cur=voiceFor(who);return vs.map(v=>`<option ${cur&&v.name===cur.name?'selected':''}>${esc(v.name)}</option>`).join('')};
+  d.innerHTML=`<form method="dialog"><h2 style="font-size:24px">Voice</h2>
+  <p class="sm mut">Turn on Hands-free, then say “Hey Kitchen” and a command: “next step”, “mark it done”, “repeat”, “go to the fridge”, “what's for Wednesday”, “set a timer for 10 minutes”, “stop listening”. Each person hears replies in their own voice.</p>
+  ${NAMES.map(n=>`<label>${esc(n)}'s reply voice<span style="display:flex;gap:8px;margin-top:6px"><select data-vfor="${esc(n)}" style="flex:1;font:inherit;padding:8px;border-radius:12px;background:var(--bg);color:var(--ink);border:1px solid var(--edge)">${opt(n)}</select><button type="button" data-vtest="${esc(n)}">Test</button></span></label>`).join('')}
+  <label style="display:flex;gap:10px;align-items:center"><input type="checkbox" id="v11" style="width:auto;margin:0" ${pref.provider==='eleven'?'checked':''} ${PROV.eleven.ok()?'':'disabled'}> Use ElevenLabs voices</label>
+  <p class="sm mut" style="margin-top:-6px">${PROV.eleven.ok()?'Through your own sheet script, which holds the ElevenLabs key and a daily limit.':MODE==='sheet'?'Not set up yet: add an ElevenLabs key to your sheet script (see the agents page).':'Only on a connected household sheet.'}</p>
+  <div class="ctl"><button value="ok" class="pri">Done</button></div></form>`;
+  d.querySelectorAll('[data-vfor]').forEach(s=>s.onchange=()=>{pref['b:'+s.dataset.vfor]=s.value;save()});
+  d.querySelectorAll('[data-vtest]').forEach(x=>x.onclick=()=>say(`Hi ${x.dataset.vtest}, this is how I sound.`,x.dataset.vtest));
+  const e=d.querySelector('#v11');e.onchange=()=>{pref.provider=e.checked?'eleven':'browser';save();st.warned=false};
+  d.showModal()}
+ if(canTalk)speechSynthesis.onvoiceschanged=()=>{};
+ return{ui,run,say,set,get on(){return st.on},wake(){st.awake=Date.now()+8000;chime();draw()},resume(){if(ls.get('hf',false)&&SR){st.on=true;listen();draw()}}}})();
+
 
 function renderEmpty(){document.body.dataset.mode='shop';const c=$('#conn');c.classList.toggle('on',false);c.querySelector('span').textContent=S.err?'Sheet not reachable':'Connecting…';
  $('#whoseg').innerHTML=NAMES.map((w,k)=>`<button data-who="${k}" aria-pressed="${S.who===w}">${esc(w)}</button>`).join('');
@@ -544,10 +688,14 @@ HOOK.onWeek=()=>{const b=$('#bands');if(b)b.innerHTML='';document.querySelectorA
 setInterval(()=>{if(S.timer)drawTimer()},1000);
 if(dict){$('#askmic').hidden=false;
  dict.onPartial(({text})=>{if(micFor==='ask')$('#ask').value=text});
- dict.onFinal(({text})=>{if(micFor==='ask'){$('#ask').value='';micFor=null;dict.stop();ask(text)}else if(micFor==='cook')cookCmd(text)});
+ dict.onFinal(({text})=>{if(micFor==='ask'){$('#ask').value='';micFor=null;dict.stop();VOICE.run(text,true)}});
  dict.onState(({state})=>{$('#askmic').classList.toggle('live',state==='listening'&&micFor==='ask');if(state==='idle'&&micFor){micFor=null;render()}})}
+window.KL={go(k){const ti=Math.max(0,dayIdx(now()));S.say='';
+ if(k==='glance'){S.view={mode:'glance',day:Math.min(ti,D.dinners.length-1)};render();return}
+ if(k==='cook')return apply({mode:'cook',day:Math.min(ti,D.dinners.length-1)});if(k==='pull')return apply({mode:'pull',day:Math.min(ti,Math.max(0,D.dinners.length-2))});apply({mode:k})},ask:t=>VOICE.run(t)};
+VOICE.ui();
 if(MODE==='demo')document.body.classList.add('demo');
-renderEmpty();bootData().then(()=>{if(MODE==='demo')tourBoot()});
+renderEmpty();bootData().then(()=>{if(MODE==='demo')tourBoot();VOICE.resume()});
 setInterval(()=>{if(S.tset==null&&!S.view&&D.dinners.length)render()},60000);
 
 </script>
@@ -570,221 +718,284 @@ async function chk(){try{const r=await fetch(src+'?t='+Date.now(),{cache:'no-sto
 if(fresh!=null){sessionStorage.removeItem('kl_updated');addEventListener('load',()=>{add();pill.style.boxShadow='0 0 0 4px rgba(120,240,255,.35),0 0 40px rgba(120,240,255,.8)';setTimeout(()=>pill.style.boxShadow='',2400)})}
 chk();setInterval(chk,15000);setInterval(draw,20000)})();
 </script>
-<script type="module">/* Kitchen Live depth layer: a quiet three.js scene behind the page.
-   One glass composition per phase of the week; the camera drifts between them.
-   Off for reduced motion, no WebGL, ?flat=1, or if three.js fails to load. The page works the same without it. */
-const off = matchMedia('(prefers-reduced-motion: reduce)').matches || /[?&]flat=1/.test(location.search);
-if (!off) start().catch(() => document.documentElement.classList.remove('has3d'));
+<script type="module">/* Kitchen Live world: the page lives inside a quiet 3D kitchen.
+   Each part of the week is a station (pantry, prep counter, stove, fridge, calendar, board, table).
+   The live screen stands at the station for the current mode, drawn 1:1 so text stays sharp and every
+   control works; the camera glides between stations when the mode changes. Other stations show a sign you
+   can tap to go there. Room shows the whole kitchen; Walk lets you move freely (WASD or arrows, drag to look).
+   Off for reduced motion, ?flat=1, small windows, no WebGL, or if three.js fails to load. */
+import * as THREE from 'three';
+import { CSS3DRenderer, CSS3DObject } from 'three/addons/renderers/CSS3DRenderer.js';
 
-async function start() {
-  const probe = document.createElement('canvas');
-  if (!(probe.getContext('webgl2') || probe.getContext('webgl'))) return;
-  const THREE = await import('https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js');
+const off = matchMedia('(prefers-reduced-motion: reduce)').matches || /[?&]flat=1/.test(location.search) ||
+  innerWidth < 900 || innerHeight < 560 || !(() => { const c = document.createElement('canvas'); return c.getContext('webgl2') || c.getContext('webgl'); })();
+if (!off) try { start(); } catch (e) { console.warn('world off', e); document.documentElement.classList.remove('world'); }
 
-  const canvas = document.createElement('canvas');
-  canvas.className = 'depth';
-  canvas.setAttribute('aria-hidden', 'true');
-  document.body.prepend(canvas);
-  const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true, powerPreference: 'low-power' });
-  renderer.setClearColor(0x000000, 0);
-  const scene = new THREE.Scene();
-  const cam = new THREE.PerspectiveCamera(38, 1, 0.1, 200);
-
-  // Colours come from the page, so light and dark themes both hold.
-  const sw = document.createElement('i');
-  sw.style.cssText = 'position:absolute;width:0;height:0;overflow:hidden';
-  document.body.append(sw);
+function start() {
+  const doc = document.documentElement, body = document.body;
+  doc.classList.add('world');
+  const $ = s => document.querySelector(s);
+  const FOV = 46;
+  // ---------- colours from the page ----------
+  const sw = document.createElement('i'); sw.style.cssText = 'position:absolute;width:0;height:0;overflow:hidden'; body.append(sw);
   const css = v => { sw.style.color = `var(${v})`; return new THREE.Color(getComputedStyle(sw).color); };
-  let INK = css('--ink'), ACC = css('--acc');
-  scene.fog = new THREE.Fog(css('--bg'), 7, 26);
 
-  // Shared materials, so a phase change is one colour tween.
-  const fillM = new THREE.MeshBasicMaterial({ color: INK, transparent: true, opacity: 0.035, depthWrite: false, side: THREE.DoubleSide });
-  const lineM = new THREE.LineBasicMaterial({ color: ACC, transparent: true, opacity: 0.5 });
-  const faintM = new THREE.LineBasicMaterial({ color: INK, transparent: true, opacity: 0.16 });
+  // ---------- renderers ----------
+  const canvas = document.createElement('canvas'); canvas.className = 'wgl'; canvas.setAttribute('aria-hidden', 'true');
+  const gl = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: 'low-power' });
+  gl.outputColorSpace = THREE.SRGBColorSpace;
+  const css3 = new CSS3DRenderer(); css3.domElement.className = 'css3';
+  body.prepend(css3.domElement); body.prepend(canvas);
+  const scene = new THREE.Scene(), dom = new THREE.Scene();
+  const cam = new THREE.PerspectiveCamera(FOV, 1, 10, 40000);
 
-  const slab = (w, h, d, line = lineM) => {
-    const g = new THREE.Group(), geo = new THREE.BoxGeometry(w, h, d);
-    g.add(new THREE.Mesh(geo, fillM), new THREE.LineSegments(new THREE.EdgesGeometry(geo), line));
-    return g;
+  // ---------- the room (units: px, 800 px ≈ 1 m) ----------
+  const FLOOR = -1100, TOP = -380, X = 3600, Z = 2800, H = 2600, STOVE = 2750;
+  const M = {};
+  const mats = () => {
+    const bg = css('--bg'), pan = css('--pan'), pan2 = css('--pan2'), edge = css('--edge'), ink = css('--ink'), acc = css('--acc');
+    const dark = bg.r + bg.g + bg.b < 1.2;
+    const std = (c, r = .9) => new THREE.MeshStandardMaterial({ color: c, roughness: r, metalness: 0 });
+    M.wall = std(pan.clone().lerp(bg, .35)); M.floor = std(pan2.clone().lerp(bg, .2), .95);
+    M.cab = std(pan2); M.top = std(edge.clone().lerp(ink, dark ? .08 : .12), .6);
+    M.steel = new THREE.MeshStandardMaterial({ color: dark ? 0x8a8f94 : 0xc9ccd0, roughness: .35, metalness: .6 });
+    M.dark = std(dark ? 0x1a1816 : 0x2b2725, .5); M.wood = std(dark ? 0x6b5038 : 0xb38a5e, .8);
+    M.acc = new THREE.MeshStandardMaterial({ color: acc, roughness: .5, emissive: acc, emissiveIntensity: .25 });
+    M.line = new THREE.LineBasicMaterial({ color: ink, transparent: true, opacity: dark ? .12 : .16 });
+    M.bg = bg; M.dark_ = dark;
   };
-  const ring = (r, seg = 96, line = lineM) => {
-    const pts = []; for (let i = 0; i <= seg; i++) { const a = i / seg * Math.PI * 2; pts.push(new THREE.Vector3(Math.cos(a) * r, 0, Math.sin(a) * r)); }
-    return new THREE.Line(new THREE.BufferGeometry().setFromPoints(pts), line);
+  mats();
+  const box = (w, h, d, x, y, z, m = M.cab, edges = true) => {
+    const g = new THREE.BoxGeometry(w, h, d), o = new THREE.Mesh(g, m); o.position.set(x, y, z); scene.add(o);
+    if (edges) { const l = new THREE.LineSegments(new THREE.EdgesGeometry(g), M.line); l.position.copy(o.position); scene.add(l); }
+    return o;
   };
+  const build = () => {
+    scene.clear();
+    scene.fog = new THREE.Fog(M.bg, 5200, 16000); scene.background = M.bg;
+    scene.add(new THREE.HemisphereLight(0xffffff, M.dark_ ? 0x1c1712 : 0xb9ad9c, M.dark_ ? .55 : 1.1));
+    const sun = new THREE.DirectionalLight(0xfff1dc, M.dark_ ? .9 : 1.3); sun.position.set(-2000, 3000, 2500); scene.add(sun);
+    // floor, walls, ceiling line
+    const fl = new THREE.Mesh(new THREE.PlaneGeometry(X * 2, Z * 2 + 2000), M.floor); fl.rotation.x = -Math.PI / 2; fl.position.set(0, FLOOR, 1000); scene.add(fl);
+    const wall = (w, x, z, ry) => { const o = new THREE.Mesh(new THREE.PlaneGeometry(w, H), M.wall); o.position.set(x, FLOOR + H / 2, z); o.rotation.y = ry; scene.add(o); };
+    wall(X * 2, 0, -Z, 0); wall(Z * 2, -X, 0, Math.PI / 2); wall(Z * 2, X, 0, -Math.PI / 2);
+    const tiles = new THREE.GridHelper(X * 2, 18, M.line.color, M.line.color); tiles.material.transparent = true; tiles.material.opacity = .08; tiles.position.y = FLOOR + 1; scene.add(tiles);
+    // back counter run with upper cabinets
+    const cd = 520, ch = TOP - FLOOR;
+    const c0 = -X + 1120, cw = X - c0;
+    box(cw, ch - 40, cd, c0 + cw / 2, FLOOR + (ch - 40) / 2, -Z + cd / 2);
+    box(cw + 30, 40, cd + 30, c0 + cw / 2, TOP - 20, -Z + cd / 2 + 15, M.top);
+    for (let x = c0 + 760; x < X - 200; x += 760) if (Math.abs(x - STOVE) > 560) box(6, ch - 140, 4, x, FLOOR + ch / 2 - 10, -Z + cd + 2, M.top, false);
+    for (let x = c0 + 500; x < X - 300; x += 900) if (Math.abs(x - STOVE) > 900) box(860, 620, 300, x, TOP + 900, -Z + 150);
+    // pantry: tall shelving at back-left, with jars and boxes
+    box(1100, 2200, 520, -X + 560, FLOOR + 1100, -Z + 260);
+    for (let i = 0; i < 4; i++) {
+      box(1040, 24, 500, -X + 560, FLOOR + 420 + i * 460, -Z + 270, M.top, false);
+      for (let j = 0; j < 5; j++) {
+        const w = 120 + ((i * 7 + j * 3) % 4) * 30, h = 160 + ((i + j * 5) % 3) * 70;
+        box(w, h, 140, -X + 160 + j * 190, FLOOR + 432 + i * 460 + h / 2, -Z + 430, j % 2 ? M.wood : M.cab);
+      }
+    }
+    // prep: cutting board, bags, knife block
+    box(900, 30, 380, -150, TOP + 15, -Z + 300, M.wood);
+    for (let i = 0; i < 4; i++) box(260, 330, 14, -650 + i * 90, TOP + 165, -Z + 160 + i * 18, M.cab);
+    box(140, 260, 160, 620, TOP + 130, -Z + 220, M.wood);
+    // stove: cooktop, oven door, hood
+    box(980, 20, 500, STOVE, TOP + 10, -Z + 260, M.dark);
+    [[-230, -110], [230, -110], [-230, 120], [230, 120]].forEach(([dx, dz]) => {
+      const r = new THREE.Mesh(new THREE.TorusGeometry(85, 9, 8, 40), M.steel); r.rotation.x = Math.PI / 2; r.position.set(STOVE + dx, TOP + 24, -Z + 260 + dz); scene.add(r);
+    });
+    box(940, 560, 20, STOVE, FLOOR + 380, -Z + cd + 8, M.dark); box(700, 24, 30, STOVE, FLOOR + 700, -Z + cd + 30, M.steel, false);
+    box(1000, 380, 520, STOVE, TOP + 1050, -Z + 260, M.steel); box(260, 900, 260, STOVE, TOP + 1700, -Z + 130, M.steel);
+    const pan = new THREE.Mesh(new THREE.CylinderGeometry(150, 130, 70, 40), M.dark); pan.position.set(STOVE - 230, TOP + 70, -Z + 150); scene.add(pan);
+    // fridge in the back-right corner, facing the room
+    box(760, 1500, 620, X - 380, FLOOR + 750, -Z + 900, M.steel);
+    box(16, 300, 30, X - 770, FLOOR + 1050, -Z + 700, M.dark, false); box(16, 300, 30, X - 770, FLOOR + 1050, -Z + 1100, M.dark, false);
+    box(4, 2, 600, X - 762, FLOOR + 1260, -Z + 900, M.dark, false);
+    // calendar wall (left): a big calendar grid
+    const cal = new THREE.Group();
+    for (let r = 0; r < 4; r++) for (let c = 0; c < 7; c++) {
+      const t = new THREE.Mesh(new THREE.PlaneGeometry(130, 110), r === 1 && c > 0 && c < 5 ? M.acc : M.cab);
+      t.position.set(0, 250 - r * 130, -500 + c * 150); t.rotation.y = Math.PI / 2; cal.add(t);
+    }
+    cal.position.set(-X + 6, TOP + 600, -1900); scene.add(cal);
+    // board (left, nearer): a cork board with pinned cards
+    box(16, 900, 1400, -X + 10, TOP + 500, 1900, M.wood);
+    for (let i = 0; i < 6; i++) box(6, 220, 300, -X + 22, TOP + 700 - (i % 2) * 330, 1400 + (i >> 1) * 380, i === 1 ? M.acc : M.cab, false);
+    // table (right, nearer) with chairs
+    box(1600, 50, 900, X - 1500, FLOOR + 740, 1700, M.wood); [[-700, -380], [700, -380], [-700, 380], [700, 380]].forEach(([dx, dz]) => box(50, 715, 50, X - 1500 + dx, FLOOR + 357, 1700 + dz, M.wood, false));
+    [[-500, -650], [500, -650], [-500, 650], [500, 650]].forEach(([dx, dz]) => { box(420, 40, 420, X - 1500 + dx, FLOOR + 450, 1700 + dz, M.cab); box(420, 500, 30, X - 1500 + dx, FLOOR + 700, 1700 + dz + (dz > 0 ? 200 : -200), M.cab); });
+    // island in the middle, low, so it never hides a screen
+    box(2400, 700, 900, 0, FLOOR + 350, 300, M.cab); box(2460, 40, 960, 0, FLOOR + 720, 300, M.top);
+    // the soft light at the live station
+    glow = new THREE.PointLight(css('--acc'), 0, 2600, 1.6); scene.add(glow);
+    if (ST) place();
+  };
+  let glow;
 
-  // Stations, left to right in the order a week runs.
-  const BUILD = {
-    shop() { // orders: three parcels, slightly askew
-      const g = new THREE.Group();
-      [[-1.1, 0, 0, 1.5, .9, 1.1, .08], [.5, -.15, .4, 1.2, .7, 1, -.12], [-.2, .72, .1, 1, .55, .8, .2]]
-        .forEach(([x, y, z, w, h, d, r]) => { const s = slab(w, h, d); s.position.set(x, y, z); s.rotation.y = r; g.add(s); });
-      return g;
-    },
-    prep() { // the bags: slim panes in a row
-      const g = new THREE.Group();
-      for (let i = 0; i < 5; i++) { const s = slab(.78, 1.5, .04, i === 2 ? lineM : faintM); s.position.set((i - 2) * .62, 0, -Math.abs(i - 2) * .25); s.rotation.y = (i - 2) * -.12; g.add(s); }
-      return g;
-    },
-    glance() { // a single quiet frame
-      const g = new THREE.Group(); g.add(slab(2.2, 1.4, .03)); const r = ring(.42); r.rotation.x = Math.PI / 2; r.position.z = .05; g.add(r); return g;
-    },
-    pull() { // a cold block, a frame of frost
-      const g = new THREE.Group(); g.add(slab(1.1, 1.1, 1.1)); const o = slab(1.5, 1.5, 1.5, faintM); o.rotation.set(.3, .5, 0); g.add(o); return g;
-    },
-    cook() { // a pan: rings at rest, one turning
-      const g = new THREE.Group();
-      [1.25, 1.0, .62].forEach((r, i) => { const l = ring(r, 128, i === 1 ? lineM : faintM); l.position.y = i * .05; g.add(l); });
-      const d = new THREE.Mesh(new THREE.CircleGeometry(1, 96), fillM); d.rotation.x = -Math.PI / 2; g.add(d);
-      g.rotation.x = .5; g.userData.spin = g.children[1];
-      return g;
-    },
-    changes() { // two versions, offset
-      const g = new THREE.Group(); const a = slab(1.6, 1.1, .03, faintM), b = slab(1.6, 1.1, .03); a.position.set(-.3, .2, -.35); b.position.set(.3, -.15, .25); g.add(a, b); return g;
-    },
-    done() { // closed: a level plane
-      const g = new THREE.Group(); const s = slab(2.4, .05, 1.6); g.add(s); const r = ring(.5); r.position.y = .4; g.add(r); return g;
+  // ---------- stations ----------
+  // n = the wall normal the screen faces; p = screen centre on the floor plan; side = where the camera stands from.
+  const ST = {
+    shop: { name: 'Pantry', p: [-1950, -Z + 700], n: [0, 1] },
+    prep: { name: 'Prep counter', p: [-150, -Z + 700], n: [0, 1] },
+    cook: { name: 'Stove', p: [1650, -Z + 700], n: [0, 1] },
+    pull: { name: 'Fridge', p: [X - 700, -Z + 1900], n: [-1, 0] },
+    glance: { name: 'Calendar', p: [-X + 700, -900], n: [1, 0] },
+    changes: { name: 'Board', p: [-X + 700, 1400], n: [1, 0] },
+    done: { name: 'Table', p: [X - 700, 900], n: [-1, 0] }
+  };
+  const LINE = { shop: 'Orders and unpacking', prep: 'Prep day', cook: 'Tonight’s dinner', pull: 'Freezer to fridge', glance: 'This week', changes: 'What changed', done: 'Week recap' };
+
+  // the live screen: the page's own heading, stage and footer, moved in
+  const screen = document.createElement('div'); screen.className = 'screen';
+  screen.append($('.head'), $('#stage'), $('#foot'));
+  if ($('#tour')) body.append($('#tour'));
+  const scrObj = new CSS3DObject(screen); dom.add(scrObj);
+  // a sign at every other station
+  const signs = {};
+  for (const k in ST) {
+    const el = document.createElement('button'); el.className = 'sign'; el.type = 'button'; el.dataset.station = k;
+    el.innerHTML = `<span class="sk">${ST[k].name}</span><span class="sn"></span><span class="sl">${LINE[k]}</span>`;
+    el.addEventListener('click', () => window.KL && window.KL.go(k));
+    const o = new CSS3DObject(el); dom.add(o); signs[k] = { el, o };
+  }
+  // HUD buttons
+  const hb = document.createElement('div'); hb.className = 'wbtns';
+  hb.innerHTML = `<button type="button" id="w-room" aria-pressed="false">Room</button><button type="button" id="w-walk" aria-pressed="false">Walk</button>`;
+  $('.top').append(hb);
+
+  let SW = 1100, SH = 700, hud = 220;
+  const size = () => {
+    const W = innerWidth, Hh = innerHeight;
+    hud = Math.round($('.wrap').getBoundingClientRect().height);
+    SW = Math.round(Math.min(1240, W - Math.max(180, W * .2)));
+    SH = Math.max(380, Math.round(Hh - hud - 28));
+    screen.style.width = SW + 'px'; screen.style.height = SH + 'px';
+    for (const k in signs) { signs[k].el.style.width = Math.min(SW, 980) + 'px'; }
+    gl.setPixelRatio(Math.min(devicePixelRatio || 1, 1.75)); gl.setSize(W, Hh, false); css3.setSize(W, Hh);
+    cam.aspect = W / Hh; cam.fov = FOV; cam.updateProjectionMatrix();
+  };
+  const P = () => innerHeight / 2 / Math.tan(cam.fov * Math.PI / 360); // distance at which 1 unit = 1 css px
+  const place = () => {
+    for (const k in ST) {
+      const s = ST[k], [x, z] = s.p, [nx, nz] = s.n, ry = Math.atan2(nx, nz);
+      const y = TOP + 40 + SH / 2;
+      s.pos = new THREE.Vector3(x, y, z); s.ry = ry;
+      signs[k].o.position.set(x, TOP + 520, z); signs[k].o.rotation.set(0, ry, 0);
     }
   };
-  const ORDER = ['shop', 'prep', 'glance', 'pull', 'cook', 'changes', 'done'];
-  const ST = {};
-  ORDER.forEach((k, i) => {
-    const g = BUILD[k](); if (k === 'shop') g.scale.setScalar(.8); g.position.set(i * 9, Math.sin(i * 1.3) * .6, -Math.cos(i * .9) * 1.5); g.userData.base = g.position.clone();
-    // Each piece gets its own line materials so the active one can brighten while the rest recede.
-    const lm = lineM.clone(), fm = faintM.clone(), fl = fillM.clone();
-    g.traverse(o => { if (o.material === lineM) o.material = lm; else if (o.material === faintM) o.material = fm; else if (o.material === fillM) o.material = fl; });
-    Object.assign(g.userData, { lm, fm, fl, a: 0 });
-    scene.add(g); ST[k] = g;
+  // the camera pose that shows a station's screen at exactly 1:1, just under the HUD
+  const poseFor = k => {
+    const s = ST[k], d = P(), [nx, nz] = s.n;
+    const p = new THREE.Vector3(s.pos.x + nx * d, s.pos.y + hud / 2, s.pos.z + nz * d);
+    const q = new THREE.Quaternion().setFromEuler(new THREE.Euler(0, s.ry, 0));
+    return { p, q };
+  };
+  const roomPose = () => {
+    const p = new THREE.Vector3(0, 2300, Z + 3200), q = new THREE.Quaternion();
+    const m = new THREE.Matrix4().lookAt(p, new THREE.Vector3(0, TOP - 200, -400), new THREE.Vector3(0, 1, 0)); q.setFromRotationMatrix(m);
+    return { p, q };
+  };
+
+  // ---------- motion ----------
+  let mode = '', view = 'station', fly = null, dirty = true;
+  const from = { p: new THREE.Vector3(), q: new THREE.Quaternion() };
+  const ease = t => t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+  const flyTo = (to, ms) => {
+    from.p.copy(cam.position); from.q.copy(cam.quaternion);
+    const mid = from.p.clone().lerp(to.p, .5); const back = Math.min(1800, from.p.distanceTo(to.p) * .35);
+    // pull back toward the middle of the room on the way, so you see where you are going
+    const toward = new THREE.Vector3(0, mid.y, 600).sub(mid).setY(0); if (toward.length() > 1) toward.setLength(back);
+    const ctrl = mid.add(toward); ctrl.y += back * .35;
+    fly = { to, ctrl, t0: performance.now(), ms: ms || Math.max(900, Math.min(2000, from.p.distanceTo(to.p) * .28)) };
+    screen.classList.add('moving'); dirty = true;
+  };
+  const showMode = (snap) => {
+    const m = body.dataset.mode || 'shop'; if (!ST[m]) return;
+    const changed = m !== mode; mode = m;
+    // the screen moves to the live station; that station's sign hides
+    scrObj.position.copy(ST[m].pos); scrObj.rotation.set(0, ST[m].ry, 0);
+    for (const k in signs) signs[k].el.classList.toggle('here', k === m);
+    glow.color.copy(css('--acc')); glow.position.set(ST[m].pos.x + ST[m].n[0] * 500, TOP + 600, ST[m].pos.z + ST[m].n[1] * 500); glow.intensity = 1.4;
+    if (view !== 'station') { dirty = true; return; }
+    const to = poseFor(m);
+    if (snap || !changed && !fly) { cam.position.copy(to.p); cam.quaternion.copy(to.q); fly = null; screen.classList.remove('moving'); dirty = true; }
+    else flyTo(to);
+  };
+  const setView = v => {
+    view = v; $('#w-room').setAttribute('aria-pressed', v === 'room'); $('#w-walk').setAttribute('aria-pressed', v === 'walk');
+    body.classList.toggle('walking', v === 'walk'); body.classList.toggle('inroom', v === 'room');
+    if (v === 'room') flyTo(roomPose(), 1600);
+    else if (v === 'station') flyTo(poseFor(mode));
+    else { yaw = new THREE.Euler().setFromQuaternion(cam.quaternion, 'YXZ').y; pitch = 0; }
+    dirty = true;
+  };
+  $('#w-room').addEventListener('click', () => setView(view === 'room' ? 'station' : 'room'));
+  $('#w-walk').addEventListener('click', () => setView(view === 'walk' ? 'station' : 'walk'));
+
+  // walking: WASD or arrows move, drag looks, Esc goes back to the station
+  let yaw = 0, pitch = 0; const keys = new Set();
+  addEventListener('keydown', e => {
+    if (view !== 'walk') return;
+    if (e.key === 'Escape') { setView('station'); return; }
+    if (/^(w|a|s|d|ArrowUp|ArrowDown|ArrowLeft|ArrowRight)$/i.test(e.key) && !/INPUT|TEXTAREA/.test(e.target.tagName)) { keys.add(e.key.toLowerCase()); e.preventDefault(); e.stopImmediatePropagation(); dirty = true; }
+  }, true);
+  addEventListener('keyup', e => keys.delete(e.key.toLowerCase()), true);
+  let drag = null;
+  addEventListener('pointerdown', e => { if (view !== 'walk' || e.target.closest('.screen,.sign,.wrap,button,input,a')) return; drag = { x: e.clientX, y: e.clientY }; });
+  addEventListener('pointermove', e => { if (!drag) return; yaw -= (e.clientX - drag.x) * .004; pitch = Math.max(-.6, Math.min(.5, pitch - (e.clientY - drag.y) * .003)); drag = { x: e.clientX, y: e.clientY }; dirty = true; });
+  addEventListener('pointerup', () => { drag = null; });
+
+  // a new mode, from any source (time, a tap, a voice command)
+  new MutationObserver(() => showMode(false)).observe(body, { attributes: true, attributeFilter: ['data-mode'] });
+  // status lines on the signs
+  const STATUS = st => ({
+    shop: st.orders && st.orders.n ? `${st.orders.d} of ${st.orders.n} carts checked out · ${st.groc.d} of ${st.groc.n} unpacked` : `${st.groc.d} of ${st.groc.n} unpacked`,
+    prep: `${st.prep.d} of ${st.prep.n} steps done`, cook: `${st.cooked.d} of ${st.cooked.n} dinners cooked`, done: `${st.cooked.d} of ${st.cooked.n} dinners cooked`
+  });
+  const applyState = st => { if (!st) return; const s = STATUS(st); for (const k in signs) signs[k].el.querySelector('.sn').textContent = s[k] || ''; dirty = true; };
+  addEventListener('kl:state', e => applyState(e.detail)); applyState(window.KL_STATE);
+  // the HUD can grow (a spoken answer, a note): keep the screen just under it
+  new ResizeObserver(() => { const h = Math.round($('.wrap').getBoundingClientRect().height); if (Math.abs(h - hud) > 2) { size(); place(); showMode(true); } }).observe($('.wrap'));
+  addEventListener('resize', () => { size(); place(); if (view === 'station') showMode(true); dirty = true; });
+  matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => { mats(); build(); dirty = true; });
+  // prep and cook steps: a small push forward or back, so a step change feels like moving along the counter
+  addEventListener('kl:step', e => {
+    if (view !== 'station' || fly) return;
+    const to = poseFor(mode), d = (e.detail || 1) > 0 ? 1 : -1, r = new THREE.Vector3(1, 0, 0).applyQuaternion(to.q).multiplyScalar(d * 260);
+    cam.position.copy(to.p).add(r); flyTo(to, 520);
   });
 
-  // A soft light behind the active piece.
-  const halo = (() => {
-    const c = document.createElement('canvas'); c.width = c.height = 128; const x = c.getContext('2d');
-    const gr = x.createRadialGradient(64, 64, 0, 64, 64, 64); gr.addColorStop(0, 'rgba(255,255,255,1)'); gr.addColorStop(.35, 'rgba(255,255,255,.35)'); gr.addColorStop(1, 'rgba(255,255,255,0)');
-    x.fillStyle = gr; x.fillRect(0, 0, 128, 128);
-    const s = new THREE.Sprite(new THREE.SpriteMaterial({ map: new THREE.CanvasTexture(c), color: ACC, transparent: true, opacity: .14, depthWrite: false, blending: THREE.AdditiveBlending, fog: false }));
-    s.scale.set(7, 7, 1); scene.add(s); return s;
-  })();
-
-  // Steam: a few slow points rising off the pan, only visible when cooking.
-  const SN = 36, sp = new Float32Array(SN * 3), sl = new Float32Array(SN);
-  for (let i = 0; i < SN; i++) sl[i] = Math.random();
-  const sc = new Float32Array(SN * 4), sg = new THREE.BufferGeometry(); sg.setAttribute('position', new THREE.BufferAttribute(sp, 3)); sg.setAttribute('color', new THREE.BufferAttribute(sc, 4));
-  const dot = (() => { const c = document.createElement('canvas'); c.width = c.height = 32; const x = c.getContext('2d');
-    const gr = x.createRadialGradient(16, 16, 0, 16, 16, 16); gr.addColorStop(0, 'rgba(255,255,255,1)'); gr.addColorStop(.4, 'rgba(255,255,255,.4)'); gr.addColorStop(1, 'rgba(255,255,255,0)');
-    x.fillStyle = gr; x.fillRect(0, 0, 32, 32); return new THREE.CanvasTexture(c); })();
-  const steam = new THREE.Points(sg, new THREE.PointsMaterial({ color: ACC, map: dot, vertexColors: true, size: .22, transparent: true, opacity: 0, depthWrite: false, blending: THREE.AdditiveBlending }));
-  steam.frustumCulled = false; scene.add(steam);
-
-  // A floor of fine lines, and slow motes, for depth.
-  const grid = new THREE.GridHelper(120, 60, INK, INK);
-  grid.material.transparent = true; grid.material.opacity = .06; grid.material.depthWrite = false;
-  grid.position.set(27, -2.4, 0); scene.add(grid);
-  const N = 160, mp = new Float32Array(N * 3);
-  for (let i = 0; i < N; i++) { mp[i * 3] = Math.random() * 70 - 8; mp[i * 3 + 1] = Math.random() * 7 - 2.5; mp[i * 3 + 2] = Math.random() * -14 + 3; }
-  const mg = new THREE.BufferGeometry(); mg.setAttribute('position', new THREE.BufferAttribute(mp, 3));
-  const motes = new THREE.Points(mg, new THREE.PointsMaterial({ color: ACC, size: .045, transparent: true, opacity: .45, depthWrite: false }));
-  scene.add(motes);
-
-  // Framing: the active piece sits upper right on wide screens, above the content on tall ones.
-  let wide = true;
-  const resize = () => {
-    const w = innerWidth, h = innerHeight; wide = w / h > 1.05;
-    renderer.setPixelRatio(Math.min(devicePixelRatio || 1, 1.5)); renderer.setSize(w, h, false);
-    cam.aspect = w / h; cam.fov = wide ? 38 : 50; cam.updateProjectionMatrix();
-  };
-  addEventListener('resize', resize); resize();
-
-  const pos = new THREE.Vector3(), look = new THREE.Vector3(), wantP = new THREE.Vector3(), wantL = new THREE.Vector3();
-  let mode = '';
-  const aim = snap => {
-    const g = ST[mode] || ST.shop, b = g.userData.base;
-    // Place the piece at a fixed spot on screen whatever the window shape:
-    // right of the reading column on wide screens, above it on tall ones.
-    const dist = wide ? 10.5 : 11, th = Math.tan(cam.fov * Math.PI / 360), hw = dist * th * cam.aspect, hh = dist * th;
-    const nx = wide ? Math.min(.66, .38 + (cam.aspect - 1.05) * .32) : 0, ny = wide ? .3 : .42;
-    wantL.set(b.x - nx * hw, b.y - ny * hh, b.z);
-    wantP.set(wantL.x + (wide ? .9 : 0), wantL.y + .9, b.z + dist);
-    if (snap) { pos.copy(wantP); look.copy(wantL); }
-  };
-  const fromCol = ACC.clone(), toCol = ACC.clone(); let colT = 1;
-  const setMode = () => {
-    const m = document.body.dataset.mode || 'shop'; if (m === mode) return;
-    const first = !mode; mode = m; aim(first);
-    fromCol.copy(lineM.color); toCol.copy(css('--acc')); colT = first ? 1 : 0;
-    if (first) { lineM.color.copy(toCol); motes.material.color.copy(toCol); }
-  };
-  new MutationObserver(setMode).observe(document.body, { attributes: true, attributeFilter: ['data-mode'] });
-  matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => { INK = css('--ink'); fillM.color.copy(INK); faintM.color.copy(INK); grid.material.color.copy(INK); scene.fog.color.copy(css('--bg')); toCol.copy(css('--acc')); colT = 0; fromCol.copy(lineM.color); });
-  setMode();
-
-  // The pieces answer the sheet: lit panes for prep done, parcels for orders, rings for dinners cooked.
-  const setLines = (grp, st, on) => grp.traverse(o => { if (o.isLineSegments || o.isLine) o.material = on ? st.userData.lm : st.userData.fm; });
-  const applyState = d => {
-    if (!d) return;
-    const P = ST.prep, pn = d.prep && d.prep.n ? Math.round(5 * d.prep.d / d.prep.n) : -1;
-    if (pn >= 0) P.children.forEach((c, i) => setLines(c, P, i < pn || (pn === 0 && i === 2)));
-    const O = ST.shop, on = d.orders && d.orders.n ? d.orders : null;
-    if (on) O.children.forEach((c, i) => { c.visible = i < Math.max(1, Math.min(3, on.n)); setLines(c, O, i < on.d || on.d === 0); });
-    const C = ST.done, cn = d.cooked ? d.cooked.d : 0;
-    C.children.forEach((c, i) => { if (i > 0) c.visible = i <= Math.max(1, cn); });
-    while (cn > C.children.length - 1 && C.children.length < 6) { const r = ring(.5 - (C.children.length - 1) * .07, 96, C.userData.lm); r.position.y = .4 + (C.children.length - 1) * .18; C.add(r); }
-  };
-  addEventListener('kl:state', e => applyState(e.detail)); applyState(window.KL_STATE);
-
-  // Glow adds light on a dark page; on a light page it would wash out, so it lays colour on instead.
-  const glowMats = [halo.material, steam.material];
-  const setBlend = () => { const b = css('--bg'), light = b.r * .3 + b.g * .59 + b.b * .11 > .5;
-    glowMats.forEach(m => { m.blending = light ? THREE.NormalBlending : THREE.AdditiveBlending; m.needsUpdate = true; });
-    halo.userData.k = light ? .6 : 1; steam.material.size = light ? .15 : .22; steam.userData.k = light ? .6 : 1; };
-  setBlend(); matchMedia('(prefers-color-scheme: dark)').addEventListener('change', setBlend);
-  new MutationObserver(() => { INK = css('--ink'); fillM.color.copy(INK); faintM.color.copy(INK); grid.material.color.copy(INK); scene.fog.color.copy(css('--bg')); setBlend(); fromCol.copy(lineM.color); toCol.copy(css('--acc')); colT = 0; })
-    .observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
-
-  // A tick lifts the active piece's lines for a moment.
-  let glow = 0; addEventListener('kl:tick', () => { glow = 1; });
-
-  // Parallax, small.
-  const par = { x: 0, y: 0, tx: 0, ty: 0 };
-  let moved = 0; addEventListener('pointermove', e => { moved = performance.now(); par.tx = (e.clientX / innerWidth - .5); par.ty = (e.clientY / innerHeight - .5); }, { passive: true });
-
-  document.documentElement.classList.add('has3d');
-  let last = performance.now(), run = true;
-  document.addEventListener('visibilitychange', () => { run = !document.hidden; if (run) { last = performance.now(); requestAnimationFrame(frame); } });
-  addEventListener('resize', () => aim(false));
-
-  const s0 = t => t / 1000;
-  function frame(t) {
-    if (!run) return;
-    // Motion here is slow, so 60 frames a second is plenty, even on fast screens: saves battery.
-    if (t - last < 15.5) { requestAnimationFrame(frame); return; }
-    const dt = Math.min(.05, (t - last) / 1000); last = t;
-    const k = 1 - Math.exp(-dt * 1.4); // slow, settled
-    pos.lerp(wantP, k); look.lerp(wantL, k);
-    if (t - moved > 4000) { par.tx = Math.sin(s0(t) * .09) * .22; par.ty = Math.sin(s0(t) * .061) * .12; }
-    par.x += (par.tx - par.x) * (1 - Math.exp(-dt * 2)); par.y += (par.ty - par.y) * (1 - Math.exp(-dt * 2));
-    cam.position.set(pos.x + par.x * .7, pos.y - par.y * .4, pos.z);
-    cam.lookAt(look);
-    if (colT < 1) { colT = Math.min(1, colT + dt / 1.6); lineM.color.copy(fromCol).lerp(toCol, colT); motes.material.color.copy(lineM.color); halo.material.color.copy(lineM.color); }
-    glow = Math.max(0, glow - dt * .8);
-    const ka = 1 - Math.exp(-dt * 1.2);
-    for (const k2 of ORDER) { const u = ST[k2].userData; u.a += ((k2 === mode ? 1 : 0) - u.a) * ka;
-      u.lm.color.copy(lineM.color); u.lm.opacity = .06 + u.a * (.59 + glow * .35); u.fm.opacity = .03 + u.a * .16; u.fl.color.copy(fillM.color); u.fl.opacity = .008 + u.a * .03; }
-    const ag = ST[mode] || ST.shop; halo.position.lerp(ag.position, ka); halo.material.opacity = (.1 + glow * .12) * (halo.userData.k || 1);
-    const s = t / 1000;
-    for (const k2 of ORDER) { const g = ST[k2], b = g.userData.base; g.position.y = b.y + Math.sin(s * .35 + b.x) * .08; g.rotation.y = Math.sin(s * .12 + b.x) * .18; if (g.userData.spin) g.userData.spin.rotation.y = s * .25; }
-    { const pan = ST.cook, u = pan.userData, a = sg.attributes.position.array;
-      steam.material.opacity = .55 * u.a * (steam.userData.k || 1); steam.material.color.copy(lineM.color);
-      if (u.a > .01) for (let i = 0; i < SN; i++) { sl[i] = (sl[i] + dt * .12) % 1; const r = .9 * (1 - sl[i] * .4), an = i * 2.4 + s * .1;
-        a[i * 3] = pan.position.x + Math.cos(an) * r * .6 + Math.sin(s * .5 + i) * .1; a[i * 3 + 1] = pan.position.y + .1 + sl[i] * 1.25; a[i * 3 + 2] = pan.position.z + Math.sin(an) * r * .4;
-        const f = Math.sin(Math.sqrt(sl[i]) * Math.PI); sc[i * 4] = sc[i * 4 + 1] = sc[i * 4 + 2] = 1; sc[i * 4 + 3] = f * f; }
-      sg.attributes.color.needsUpdate = true;
-      sg.attributes.position.needsUpdate = true; }
-    motes.rotation.y = Math.sin(s * .03) * .04; motes.position.y = Math.sin(s * .2) * .1;
-    renderer.render(scene, cam);
+  // ---------- loop ----------
+  let last = performance.now();
+  const frame = t => {
+    const dt = Math.min(50, t - last); last = t;
+    if (fly) {
+      const k = Math.min(1, (t - fly.t0) / fly.ms), e = ease(k), a = 1 - e;
+      cam.position.set(a * a * from.p.x + 2 * a * e * fly.ctrl.x + e * e * fly.to.p.x, a * a * from.p.y + 2 * a * e * fly.ctrl.y + e * e * fly.to.p.y, a * a * from.p.z + 2 * a * e * fly.ctrl.z + e * e * fly.to.p.z);
+      cam.quaternion.slerpQuaternions(from.q, fly.to.q, e);
+      if (k >= 1) { cam.position.copy(fly.to.p); cam.quaternion.copy(fly.to.q); fly = null; screen.classList.remove('moving'); }
+      dirty = true;
+    } else if (view === 'walk') {
+      const sp = dt * 2.2, f = new THREE.Vector3(-Math.sin(yaw), 0, -Math.cos(yaw)), rgt = new THREE.Vector3(-f.z, 0, f.x);
+      if (keys.has('w') || keys.has('arrowup')) cam.position.addScaledVector(f, sp);
+      if (keys.has('s') || keys.has('arrowdown')) cam.position.addScaledVector(f, -sp);
+      if (keys.has('a') || keys.has('arrowleft')) cam.position.addScaledVector(rgt, -sp);
+      if (keys.has('d') || keys.has('arrowright')) cam.position.addScaledVector(rgt, sp);
+      cam.position.x = Math.max(-X + 300, Math.min(X - 300, cam.position.x)); cam.position.z = Math.max(-Z + 900, Math.min(Z + 3000, cam.position.z));
+      cam.quaternion.setFromEuler(new THREE.Euler(pitch, yaw, 0, 'YXZ'));
+      if (keys.size || drag) dirty = true;
+    }
+    if (dirty) {
+      dirty = false;
+      if (!fly && view === 'station') { cam.position.set(Math.round(cam.position.x), Math.round(cam.position.y), Math.round(cam.position.z)); }
+      cam.updateMatrixWorld(); gl.render(scene, cam); css3.render(dom, cam);
+    }
     requestAnimationFrame(frame);
-  }
+  };
+  size(); build(); place(); showMode(true);
   requestAnimationFrame(frame);
+  window.KL_WORLD = { setView, get view() { return view; }, get mode() { return mode; } };
 }
 </script>
 </body>
