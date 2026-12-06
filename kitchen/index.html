@@ -657,8 +657,11 @@ async function start() {
   // Steam: a few slow points rising off the pan, only visible when cooking.
   const SN = 36, sp = new Float32Array(SN * 3), sl = new Float32Array(SN);
   for (let i = 0; i < SN; i++) sl[i] = Math.random();
-  const sg = new THREE.BufferGeometry(); sg.setAttribute('position', new THREE.BufferAttribute(sp, 3));
-  const steam = new THREE.Points(sg, new THREE.PointsMaterial({ color: ACC, size: .06, transparent: true, opacity: 0, depthWrite: false, blending: THREE.AdditiveBlending }));
+  const sc = new Float32Array(SN * 3), sg = new THREE.BufferGeometry(); sg.setAttribute('position', new THREE.BufferAttribute(sp, 3)); sg.setAttribute('color', new THREE.BufferAttribute(sc, 3));
+  const dot = (() => { const c = document.createElement('canvas'); c.width = c.height = 32; const x = c.getContext('2d');
+    const gr = x.createRadialGradient(16, 16, 0, 16, 16, 16); gr.addColorStop(0, 'rgba(255,255,255,1)'); gr.addColorStop(.4, 'rgba(255,255,255,.4)'); gr.addColorStop(1, 'rgba(255,255,255,0)');
+    x.fillStyle = gr; x.fillRect(0, 0, 32, 32); return new THREE.CanvasTexture(c); })();
+  const steam = new THREE.Points(sg, new THREE.PointsMaterial({ color: ACC, map: dot, vertexColors: true, size: .22, transparent: true, opacity: 0, depthWrite: false, blending: THREE.AdditiveBlending }));
   scene.add(steam);
 
   // A floor of fine lines, and slow motes, for depth.
@@ -684,9 +687,12 @@ async function start() {
   let mode = '';
   const aim = snap => {
     const g = ST[mode] || ST.shop, b = g.userData.base;
-    const off = wide ? new THREE.Vector3(-2.1, -1.05, 0) : new THREE.Vector3(0, -1.6, 0);
-    wantL.copy(b).add(off);
-    wantP.set(b.x + off.x * .5, b.y + (wide ? .7 : .3), b.z + (wide ? 9.5 : 11));
+    // Place the piece at a fixed spot on screen whatever the window shape:
+    // right of the reading column on wide screens, above it on tall ones.
+    const dist = wide ? 10.5 : 11, th = Math.tan(cam.fov * Math.PI / 360), hw = dist * th * cam.aspect, hh = dist * th;
+    const nx = wide ? Math.min(.66, .38 + (cam.aspect - 1.05) * .32) : 0, ny = wide ? .3 : .42;
+    wantL.set(b.x - nx * hw, b.y - ny * hh, b.z);
+    wantP.set(wantL.x + (wide ? .9 : 0), wantL.y + .9, b.z + dist);
     if (snap) { pos.copy(wantP); look.copy(wantL); }
   };
   const fromCol = ACC.clone(), toCol = ACC.clone(); let colT = 1;
@@ -731,9 +737,11 @@ async function start() {
     const s = t / 1000;
     for (const k2 of ORDER) { const g = ST[k2], b = g.userData.base; g.position.y = b.y + Math.sin(s * .35 + b.x) * .08; g.rotation.y = Math.sin(s * .12 + b.x) * .18; if (g.userData.spin) g.userData.spin.rotation.y = s * .25; }
     { const pan = ST.cook, u = pan.userData, a = sg.attributes.position.array;
-      steam.material.opacity = .5 * u.a; steam.material.color.copy(lineM.color);
+      steam.material.opacity = .55 * u.a; steam.material.color.copy(lineM.color);
       if (u.a > .01) for (let i = 0; i < SN; i++) { sl[i] = (sl[i] + dt * .12) % 1; const r = .9 * (1 - sl[i] * .4), an = i * 2.4 + s * .1;
-        a[i * 3] = pan.position.x + Math.cos(an) * r * .6 + Math.sin(s * .5 + i) * .1; a[i * 3 + 1] = pan.position.y + .2 + sl[i] * 2.4; a[i * 3 + 2] = pan.position.z + Math.sin(an) * r * .4; }
+        a[i * 3] = pan.position.x + Math.cos(an) * r * .6 + Math.sin(s * .5 + i) * .1; a[i * 3 + 1] = pan.position.y + .15 + sl[i] * 1.7; a[i * 3 + 2] = pan.position.z + Math.sin(an) * r * .4;
+        const f = Math.sin(sl[i] * Math.PI); sc[i * 3] = sc[i * 3 + 1] = sc[i * 3 + 2] = f * f; }
+      sg.attributes.color.needsUpdate = true;
       sg.attributes.position.needsUpdate = true; }
     motes.rotation.y = Math.sin(s * .03) * .04; motes.position.y = Math.sin(s * .2) * .1;
     renderer.render(scene, cam);
