@@ -727,9 +727,11 @@ chk();setInterval(chk,15000);setInterval(draw,20000)})();
 import * as THREE from 'three';
 import { CSS3DRenderer, CSS3DObject } from 'three/addons/renderers/CSS3DRenderer.js';
 
-const off = matchMedia('(prefers-reduced-motion: reduce)').matches || /[?&]flat=1/.test(location.search) ||
-  innerWidth < 900 || innerHeight < 560 || !(() => { const c = document.createElement('canvas'); return c.getContext('webgl2') || c.getContext('webgl'); })();
-if (!off) try { start(); } catch (e) { console.warn('world off', e); document.documentElement.classList.remove('world'); }
+const why = matchMedia('(prefers-reduced-motion: reduce)').matches ? 'reduced motion' : /[?&]flat=1/.test(location.search) ? 'flat=1' :
+  innerWidth < 900 || innerHeight < 560 ? 'small window' : !(() => { const c = document.createElement('canvas'); return c.getContext('webgl2') || c.getContext('webgl'); })() ? 'no WebGL' : '';
+const note = t => { document.documentElement.dataset.world = t; if (/[?&]wdebug=1/.test(location.search)) { const d = document.createElement('div'); d.style.cssText = 'position:fixed;left:8px;bottom:8px;z-index:9;background:#000;color:#fff;padding:4px 8px;font:12px monospace'; d.textContent = 'world: ' + t; document.body.append(d); } };
+if (why) note('off: ' + why);
+else try { start(); note('on'); } catch (e) { console.warn('world off', e); note('error: ' + (e && e.message)); document.documentElement.classList.remove('world'); }
 
 function start() {
   const doc = document.documentElement, body = document.body;
@@ -998,5 +1000,6 @@ function start() {
   window.KL_WORLD = { setView, get view() { return view; }, get mode() { return mode; } };
 }
 </script>
+<script>setTimeout(()=>{if(/[?&]wdebug=1/.test(location.search)&&!document.documentElement.dataset.world){const d=document.createElement("div");d.style.cssText="position:fixed;left:8px;bottom:8px;z-index:9;background:#000;color:#fff;padding:4px 8px;font:12px monospace";d.textContent="world: module did not run";document.body.append(d)}},6000)</script>
 </body>
 </html>

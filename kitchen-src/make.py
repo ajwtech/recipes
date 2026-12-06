@@ -163,7 +163,7 @@ async function poll(){if(MODE!=='sheet'||POLL.busy||S.pending.size)return;POLL.b
  catch(e){}finally{POLL.busy=false}}
 async function load(manual){""", 1)
 scene = rd('world.js'); voice = rd('voice.js')
-script = f'<script id="data" type="application/json">{data}</script>\n<script>\n{core}\n{f}\n{t}\n{voice}\n{BOOT}\n</script>\n<script>{live}</script>\n<script type="module">{scene}</script>'
+script = f'<script id="data" type="application/json">{data}</script>\n<script>\n{core}\n{f}\n{t}\n{voice}\n{BOOT}\n</script>\n<script>{live}</script>\n<script type="module">{scene}</script>\n<script>setTimeout(()=>{{if(/[?&]wdebug=1/.test(location.search)&&!document.documentElement.dataset.world){{const d=document.createElement("div");d.style.cssText="position:fixed;left:8px;bottom:8px;z-index:9;background:#000;color:#fff;padding:4px 8px;font:12px monospace";d.textContent="world: module did not run";document.body.append(d)}}}},6000)</script>'
 out = p[:s0] + script + p[s1:]
 for bad in ('Adam', 'Morgan', 'Wheeler', 'mamerritt', 'claude.use', 'mcp.'):
     assert bad not in out, bad
