@@ -113,6 +113,23 @@ for b in batches:
     for s in b["recipes"]:
         if not any(r["slug"]==s for r in recipes): raise SystemExit(f'batch {b["slug"]}: no recipe {s}')
 BORDER={b["slug"]:i for i,b in enumerate(batches)}
+# Scan these: every product the batch uses that has no barcode on file in verified-foods.json
+# gets its own prep step, so future batches pick it up automatically.
+def scan_stage(b):
+    used=[]
+    for s in b["recipes"]:
+        for i in next(r for r in recipes if r["slug"]==s)["ingredients"]:
+            f=i.get("food")
+            if f and f in VF and not VF[f].get("upc") and f not in used: used.append(f)
+    if not used: return None
+    steps=[]
+    for f in used:
+        v=VF[f]; name=(v.get("brand","")+" "+v.get("product","")).replace(" (raw)","").strip()
+        steps.append([f"Scan the {name.split(',')[0]}", f"Photo the barcode and the Nutrition Facts panel of the {name}, and upload them in this chat."])
+    return {"name":"Scan these","note":"These products have no barcode on file yet. One photo of the barcode and one of the Nutrition Facts panel for each.","steps":steps}
+for b in batches:
+    sc=scan_stage(b)
+    if sc and not any(st["name"]=="Scan these" for st in b["stages"]): b["stages"].insert(1,sc)
 recipes.sort(key=lambda r:(r.get("batch") is None,BORDER.get(r.get("batch"),0),r["dinner_no"] or 0,r["name"]))
 for r in recipes:
     n=r["nut"]; steps=r["ahead"]+r["dinner"]
