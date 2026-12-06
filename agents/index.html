@@ -186,7 +186,7 @@ table{border-collapse:collapse;width:100%;font-size:15px}td,th{text-align:left;p
 <li>Never upgrade a plan on your own, and never change a plan's structure because this page changed.</li>
 </ol>
 <h3>Older versions</h3>
-<p>Each major version keeps its own copy that stays as it was: <a href="../agents/v1/">/agents/v1/</a> is the latest 1.x and won't take breaking changes. Exact releases are tagged in the <a href="https://github.com/ajwtech/recipes">source repository</a> as <code>agents-v1.1.0</code> and so on.</p>
+<p>Each major version keeps its own copy that stays as it was: <a href="../agents/v1/">/agents/v1/</a> is the latest 1.x and won't take breaking changes. Every exact release is in the <a href="https://github.com/ajwtech/recipes/commits/main/agents-src/version.json">history of the source repository</a>: each commit that changed <code>agents-src/version.json</code> is a release.</p>
 <h3>Making your own version</h3>
 <p>A household or developer can copy the spec and change it. Copy the repository (or just its agents-src folder), and keep the version you started from. Mark your copy with a suffix after a plus sign, e.g. <code>1.1.0+ourhouse.1</code>, and write your changes in the plan's Local changes cell (or plan_meta) and in your copy's changelog. To take later updates, read this changelog from your base version up, apply what you want, and move your base version forward. Your suffix keeps your changes apart from the official ones.</p>
 <h3>Changelog</h3>
