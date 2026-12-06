@@ -315,20 +315,52 @@
   },
   {
    "name": "Raw meat",
-   "note": "Do all the raw meat in one go, then clean down. Press each bag flat so it thaws overnight.",
+   "note": "Do all the raw meat in one go, then clean down. One bag at a time.",
    "raw": true,
    "steps": [
     [
-     "Carbonara chicken (fridge)",
-     "Dice 462 g (16.3 oz) chicken breast into 2 cm (3/4 in) pieces. In the gallon bag labeled RAW 1 · Mon, toss with 3 g (1 tsp) lemon pepper, 3 g (1/2 tsp) salt, 1 g (1/4 tsp) black pepper and 14 g (1 Tbsp) olive oil. Press flat, seal and put it in the fridge."
+     "Cut the chicken",
+     "Dice 462 g (16.3 oz) chicken breast into 2 cm (3/4 in) pieces for RAW 1. Then halve any of the 510 g (18 oz) whole breasts thicker than 2 cm (3/4 in) through the middle for RAW 2. Keep the two piles apart."
     ],
     [
-     "Balsamic chicken (freezer)",
-     "510 g (18 oz) whole breasts, about 3. Halve any thicker than 2 cm (3/4 in) through the middle. In the gallon bag labeled RAW 2 · Tue, coat with 2 g (1 tsp) poultry seasoning, 3 g (1/2 tsp) salt and 14 g (1 Tbsp) olive oil. Lay them in one layer, press out the air, seal and freeze flat."
+     "Bag RAW 1",
+     "Weigh the 462 g (16.3 oz) diced chicken into the gallon bag marked RAW 1 · Mon."
     ],
     [
-     "Sausage (freezer)",
-     "In a bowl, mix 680 g (1 1/2 lb) bulk sweet Italian sausage, 20 g (4 tsp) jarred minced garlic and 1 g (1/2 tsp) red pepper flakes. Weigh 340 g into the gallon bag labeled RAW 3 · Wed and 340 g into RAW 4 · Thu. Press each flat, seal and freeze flat."
+     "Bag RAW 2",
+     "Weigh the 510 g (18 oz) chicken breasts into the gallon bag marked RAW 2 · Tue."
+    ],
+    [
+     "Bag RAW 3",
+     "Weigh 340 g (12 oz) bulk sweet Italian sausage into the gallon bag marked RAW 3 · Wed."
+    ],
+    [
+     "Bag RAW 4",
+     "Weigh the other 340 g (12 oz) sausage into the gallon bag marked RAW 4 · Thu."
+    ],
+    [
+     "Season RAW 1",
+     "Add 3 g (1 tsp) lemon pepper, 3 g (1/2 tsp) salt, 1 g (1/4 tsp) black pepper and 14 g (1 Tbsp) olive oil. Seal and squish to coat."
+    ],
+    [
+     "Season RAW 2",
+     "Add 2 g (1 tsp) poultry seasoning, 3 g (1/2 tsp) salt and 14 g (1 Tbsp) olive oil. Seal and squish to coat."
+    ],
+    [
+     "Season RAW 3",
+     "Add 10 g (2 tsp) jarred minced garlic and 0.5 g (1/4 tsp) red pepper flakes. Seal and squish to mix."
+    ],
+    [
+     "Season RAW 4",
+     "Add 10 g (2 tsp) jarred minced garlic and 0.5 g (1/4 tsp) red pepper flakes. Seal and squish to mix."
+    ],
+    [
+     "RAW 1 to the fridge",
+     "Press RAW 1 flat, push out the air, seal and put it in the fridge."
+    ],
+    [
+     "RAW 2, 3 and 4 to the freezer",
+     "Press each bag flat (RAW 2 breasts in one layer), push out the air, seal and freeze flat."
     ],
     [
      "Clean down",
