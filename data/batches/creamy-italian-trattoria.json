@@ -34,104 +34,447 @@
   "1 small airtight container for the glaze"
  ],
  "shopping": [
-  {"section": "Meat", "items": [
-   ["Boneless skinless chicken breast", "935 g (2 lb 1 oz)", "Carbonara, balsamic chicken", "chicken"],
-   ["Bulk sweet Italian sausage", "680 g (1 1/2 lb)", "Both sausage dinners", "sausage"]
-  ]},
-  {"section": "Dairy", "items": [
-   ["Heavy cream", "360 g (1 1/2 cups)", "Both orzos, both sauces", "cream"],
-   ["Grated Parmesan", "135 g (about 1 1/3 cups)", "All four dinners", "parm"],
-   ["Cream cheese", "42 g (3 Tbsp)", "Artichoke pasta sauce", "ccheese"],
-   ["Butter", "28 g (2 Tbsp)", "Balsamic orzo", "butter"]
-  ]},
-  {"section": "Pasta and broth", "items": [
-   ["Orzo", "340 g (12 oz) dry", "Both orzos", "orzo"],
-   ["Penne or cavatappi", "340 g (12 oz) dry", "Both sausage dinners", "penne"],
-   ["Chicken bone broth", "840 g (3 1/2 cups)", "Both orzos, both sauces", "bonebroth"]
-  ]},
-  {"section": "Produce and frozen", "items": [
-   ["Broccoli florets", "280 g (10 oz)", "Sausage and broccoli pasta", "broccoli"],
-   ["Brussels sprouts", "170 g (6 oz)", "Balsamic chicken", "brussels"],
-   ["Lemon", "1, for 15 g (1 Tbsp) juice", "Sausage and broccoli sauce", "lemon"],
-   ["Fresh chives", "5 g (2 Tbsp) chopped", "Balsamic chicken", "chives"],
-   ["Frozen peas", "140 g (1 cup)", "Carbonara", "peas"]
-  ]},
-  {"section": "Pantry and toppings", "items": [
-   ["Quartered artichoke hearts in water", "225 g (1 cup) drained", "Artichoke pasta", "artich"],
-   ["Real bacon bits", "85 g (3 oz)", "Carbonara crunch", "bacon"],
-   ["Butter crackers", "20 g (about 6 crackers)", "Carbonara crunch", "ritz"],
-   ["Panko", "60 g (1 cup)", "Both pasta toppings", "panko"],
-   ["Crispy fried onions", "20 g (1/3 cup)", "Sausage and broccoli crunch", "onions"],
-   ["Balsamic glaze", "60 g (3 Tbsp)", "Balsamic chicken", "glaze"],
-   ["Jarred minced garlic", "50 g (10 tsp)", "Meat, orzo, sprouts, sauces", "garlic"],
-   ["Lemon pepper seasoning", "3 g (1 tsp)", "Carbonara chicken", "lemonpep"],
-   ["Poultry seasoning", "2 g (1 tsp)", "Balsamic chicken", ""],
-   ["Garlic powder", "1.5 g (1/2 tsp)", "Artichoke pasta sauce", "gpowder"],
-   ["Red pepper flakes", "1 g (1/2 tsp)", "Both sausage dinners", ""],
-   ["Olive oil", "80 g (about 6 Tbsp)", "Searing, pasta, toppings", "oil"],
-   ["Salt and black pepper", "to taste", "Seasoning", ""]
-  ]},
-  {"section": "Optional protein boost", "optional": true, "items": [
-   ["93% lean ground turkey", "680 g (1 1/2 lb)", "6 boost packs", "turkey"]
-  ]}
+  {
+   "section": "Meat",
+   "items": [
+    [
+     "Boneless skinless chicken breast",
+     "935 g (2 lb 1 oz)",
+     "Carbonara, balsamic chicken",
+     "chicken"
+    ],
+    [
+     "Bulk sweet Italian sausage",
+     "680 g (1 1/2 lb)",
+     "Both sausage dinners",
+     "sausage"
+    ]
+   ]
+  },
+  {
+   "section": "Dairy",
+   "items": [
+    [
+     "Heavy cream",
+     "360 g (1 1/2 cups)",
+     "Both orzos, both sauces",
+     "cream"
+    ],
+    [
+     "Grated Parmesan",
+     "135 g (about 1 1/3 cups)",
+     "All four dinners",
+     "parm"
+    ],
+    [
+     "Cream cheese",
+     "42 g (3 Tbsp)",
+     "Artichoke pasta sauce",
+     "ccheese"
+    ],
+    [
+     "Butter",
+     "28 g (2 Tbsp)",
+     "Balsamic orzo",
+     "butter"
+    ]
+   ]
+  },
+  {
+   "section": "Pasta and broth",
+   "items": [
+    [
+     "Orzo",
+     "340 g (12 oz) dry",
+     "Both orzos",
+     "orzo"
+    ],
+    [
+     "Penne or cavatappi",
+     "340 g (12 oz) dry",
+     "Both sausage dinners",
+     "penne"
+    ],
+    [
+     "Chicken bone broth",
+     "840 g (3 1/2 cups)",
+     "Both orzos, both sauces",
+     "bonebroth"
+    ]
+   ]
+  },
+  {
+   "section": "Produce and frozen",
+   "items": [
+    [
+     "Broccoli florets",
+     "280 g (10 oz)",
+     "Sausage and broccoli pasta",
+     "broccoli"
+    ],
+    [
+     "Brussels sprouts",
+     "170 g (6 oz)",
+     "Balsamic chicken",
+     "brussels"
+    ],
+    [
+     "Lemon",
+     "1, for 15 g (1 Tbsp) juice",
+     "Sausage and broccoli sauce",
+     "lemon"
+    ],
+    [
+     "Fresh chives",
+     "5 g (2 Tbsp) chopped",
+     "Balsamic chicken",
+     "chives"
+    ],
+    [
+     "Frozen peas",
+     "140 g (1 cup)",
+     "Carbonara",
+     "peas"
+    ]
+   ]
+  },
+  {
+   "section": "Pantry and toppings",
+   "items": [
+    [
+     "Quartered artichoke hearts in water",
+     "225 g (1 cup) drained",
+     "Artichoke pasta",
+     "artich"
+    ],
+    [
+     "Real bacon bits",
+     "85 g (3 oz)",
+     "Carbonara crunch",
+     "bacon"
+    ],
+    [
+     "Butter crackers",
+     "20 g (about 6 crackers)",
+     "Carbonara crunch",
+     "ritz"
+    ],
+    [
+     "Panko",
+     "60 g (1 cup)",
+     "Both pasta toppings",
+     "panko"
+    ],
+    [
+     "Crispy fried onions",
+     "20 g (1/3 cup)",
+     "Sausage and broccoli crunch",
+     "onions"
+    ],
+    [
+     "Balsamic glaze",
+     "60 g (3 Tbsp)",
+     "Balsamic chicken",
+     "glaze"
+    ],
+    [
+     "Jarred minced garlic",
+     "50 g (10 tsp)",
+     "Meat, orzo, sprouts, sauces",
+     "garlic"
+    ],
+    [
+     "Lemon pepper seasoning",
+     "3 g (1 tsp)",
+     "Carbonara chicken",
+     "lemonpep"
+    ],
+    [
+     "Poultry seasoning",
+     "2 g (1 tsp)",
+     "Balsamic chicken",
+     ""
+    ],
+    [
+     "Garlic powder",
+     "1.5 g (1/2 tsp)",
+     "Artichoke pasta sauce",
+     "gpowder"
+    ],
+    [
+     "Red pepper flakes",
+     "1 g (1/2 tsp)",
+     "Both sausage dinners",
+     ""
+    ],
+    [
+     "Olive oil",
+     "80 g (about 6 Tbsp)",
+     "Searing, pasta, toppings",
+     "oil"
+    ],
+    [
+     "Salt and black pepper",
+     "to taste",
+     "Seasoning",
+     ""
+    ]
+   ]
+  },
+  {
+   "section": "Optional protein boost",
+   "optional": true,
+   "items": [
+    [
+     "93% lean ground turkey",
+     "680 g (1 1/2 lb)",
+     "6 boost packs",
+     "turkey"
+    ]
+   ]
+  }
  ],
  "stages": [
-  {"name": "Set up", "note": "Clear the counter and get everything out before you start.", "steps": [
-   ["Lay out the supplies", "The kit bags, meat bags, small bags and containers from the packaging list, plus tape, a marker, the scale and a sheet pan."],
-   ["Label the kit bags", "Write one tape label per large bag: 1 · Mon · Chicken Carbonara Orzo; 2 · Tue · Balsamic Chicken & Brussels Orzo; 3 · Wed · Sausage Broccoli Pasta; 4 · Thu · Sausage Artichoke Cavatappi. Each dinner's small bags and containers go inside its large bag; raw meat bags get the same number and are stored separately."]
-  ]},
-  {"name": "Pasta and vegetables", "note": "No raw meat at this station.", "steps": [
-   ["Boil a big pot of salted water", ""],
-   ["Cook the pasta", "Two 170 g (6 oz) portions of penne or cavatappi, each 2 minutes short of the box time. If you use two kinds (chickpea pasta cooks faster), cook them separately. Drain, toss each with 5 g (1 tsp) oil and spread on the sheet pan to cool."],
-   ["Prep the vegetables", "Broccoli: 280 g (10 oz) florets into a quart bag. Brussels sprouts: slice 170 g (6 oz) thin. Lemon: juice 15 g (1 Tbsp) into a cup. Chives: chop 5 g (2 Tbsp) into a sandwich bag. Artichokes: drain and chop 225 g (1 cup)."],
-   ["Make the bacon crunch", "Toast 85 g (3 oz) bacon bits with 20 g (about 6) crushed butter crackers in a dry skillet, 2 to 3 minutes. Cool, then into a quart bag."],
-   ["Toast the panko", "60 g (1 cup) panko in 28 g (2 Tbsp) oil until golden. Put half (30 g) in a sandwich bag with 20 g (1/3 cup) crispy onions. The other 30 g goes in a second sandwich bag for the artichoke pasta topping."],
-   ["Sauté the Brussels sprouts", "The 170 g with 10 g (2 tsp) minced garlic in 14 g (1 Tbsp) butter, 4 to 5 minutes until tender. Cool in a bowl."],
-   ["Pack the cooled pasta", "One 170 g portion into a large container for the sausage and broccoli pasta. The other, with the chopped artichokes, into a second large container."],
-   ["Small bags and the glaze", "Peas: 140 g (1 cup) frozen peas into a quart bag. Glaze: 60 g (3 Tbsp) balsamic glaze into the small container."]
-  ]},
-  {"name": "Orzo and cream sauces", "note": "", "steps": [
-   ["Simmer the two orzos", "In each of two saucepans (or one after the other): 170 g (6 oz) orzo, 360 g (1 1/2 cups) bone broth and 60 g (1/4 cup) cream. Add 10 g (2 tsp) minced garlic to the carbonara one. Low heat, stirring, 8 to 10 minutes until just tender."],
-   ["Finish the balsamic orzo", "Stir in the Brussels sprouts, 30 g (1/3 cup) Parmesan and 14 g (1 Tbsp) butter. Cool both orzos, then each into a large container."],
-   ["Sausage and broccoli sauce", "In a medium container: 120 g (1/2 cup) cream, 60 g (1/4 cup) bone broth, 25 g (1/4 cup) Parmesan, 10 g (2 tsp) minced garlic and the 15 g lemon juice."],
-   ["Artichoke pasta sauce and topping", "In the other medium container: 42 g (3 Tbsp) cream cheese, 1.5 g (1/2 tsp) garlic powder, 0.5 g (1/4 tsp) black pepper, 120 g (1/2 cup) cream, 60 g (1/4 cup) bone broth and 25 g (1/4 cup) Parmesan; stir well. Add 25 g (1/4 cup) Parmesan to the panko topping bag."],
-   ["Carbonara Parmesan", "30 g (1/3 cup) Parmesan into a sandwich bag."]
-  ]},
-  {"name": "Raw meat", "note": "Do all the raw meat in one go, then clean down. Press each bag flat so it thaws overnight.", "raw": true, "steps": [
-   ["Carbonara chicken (fridge)", "Dice 425 g (15 oz) breast into 2 cm (3/4 in) pieces. Toss with 3 g (1 tsp) lemon pepper, 3 g (1/2 tsp) salt, 1 g (1/4 tsp) pepper and 14 g (1 Tbsp) oil. Seal flat in a gallon bag, mark it 1 for Dinner 1 and refrigerate."],
-   ["Balsamic chicken (freezer)", "510 g (18 oz) whole breasts, about 3. Halve any thicker than 2 cm (3/4 in) through the middle. Season with 2 g (1 tsp) poultry seasoning, 3 g (1/2 tsp) salt and 14 g (1 Tbsp) oil. Seal in a gallon bag in one layer, mark it 1 for Dinner 2 and freeze."],
-   ["Sausage (freezer)", "Mix 680 g (1 1/2 lb) sausage, 20 g (4 tsp) minced garlic and 1 g (1/2 tsp) red pepper flakes. Weigh 340 g into each of two gallon bags, press flat, mark them 1 for Dinner 3 and 1 for Dinner 4, and freeze."],
-   ["Clean down", "Freeze any leftover meat from bulk packs flat and labeled. Wipe the counters and wash your hands."]
-  ]},
-  {"name": "Protein boost packs", "note": "Optional. Not part of any recipe.", "optional": true, "raw": true, "steps": [
-   ["Brown the turkey", "Brown 680 g (1 1/2 lb) ground turkey with 3 g (1/2 tsp) salt, breaking it up, until no pink is left (74 °C / 165 °F). Drain and cool."],
-   ["Pack and freeze", "About 80 g (2/3 cup) into each of 6 sandwich bags. Press flat, label \"Boost pack\" and freeze."]
-  ]},
-  {"name": "Pack and store", "note": "", "steps": [
-   ["Fill the kits", "Pack each large kit bag as its card below lists. All four kits go in the fridge."],
-   ["Put the meat away", "Dinner 1's chicken stays in the fridge. The other three meat bags and any boost packs go in the freezer."]
-  ]}
+  {
+   "name": "Set up",
+   "note": "Clear the counter and get everything out before you start.",
+   "steps": [
+    [
+     "Lay out the supplies",
+     "From the packaging list: 4 large zip bags (1.5 or 2.5 gal) for the kits, 4 gallon freezer bags for the raw meat, 3 quart bags, 4 sandwich bags (plus 6 more if you make boost packs), 4 large airtight containers, 2 medium airtight containers and 1 small airtight container. Also masking tape, a marker, the kitchen scale and a sheet pan."
+    ],
+    [
+     "Label the kit bags",
+     "Tape a label on each large zip bag: 1 · Mon · Chicken Carbonara Orzo; 2 · Tue · Balsamic Chicken & Brussels Orzo; 3 · Wed · Sausage Broccoli Pasta; 4 · Thu · Sausage Artichoke Cavatappi. Label the 4 gallon freezer bags RAW 1 · Mon, RAW 2 · Tue, RAW 3 · Wed, RAW 4 · Thu. Every container and small bag you fill today gets the number of its dinner and goes inside that large bag. What ends up in each: 1 = orzo (large container), peas 140 g (quart bag), Parmesan 30 g (sandwich bag), bacon crunch (quart bag). 2 = Brussels sprout orzo (large container), balsamic glaze 60 g (small container), chives 5 g (sandwich bag). 3 = penne (large container), sauce (medium container), broccoli 280 g (quart bag), onion and panko crunch (sandwich bag). 4 = pasta and artichokes (large container), sauce (medium container), Parmesan panko topping (sandwich bag). RAW bags never go inside a kit."
+    ]
+   ]
+  },
+  {
+   "name": "Pasta and vegetables",
+   "note": "No raw meat at this station.",
+   "steps": [
+    [
+     "Boil a big pot of salted water",
+     "Fill the large pot about three-quarters with water, salt it well, lid on, and bring to a boil on high."
+    ],
+    [
+     "Cook the pasta",
+     "Weigh two 170 g (6 oz) portions of dry penne or cavatappi. Cook each 2 minutes short of the box time (cook chickpea pasta on its own, it cooks faster). Drain in the colander, toss each portion with 5 g (1 tsp) olive oil and spread both on the sheet pan to cool, kept apart: one is for kit 3, the other for kit 4."
+    ],
+    [
+     "Prep the vegetables",
+     "Broccoli: 280 g (10 oz) florets into a quart bag marked 3, then into large bag 3. Brussels sprouts: slice 170 g (6 oz) thin and set aside in a bowl (they go into the kit 2 orzo). Lemon: juice 15 g (1 Tbsp) into a cup for the kit 3 sauce. Chives: chop 5 g (2 Tbsp) into a sandwich bag marked 2, then into large bag 2. Artichokes: drain and chop 225 g (1 cup) and set aside for the kit 4 pasta."
+    ],
+    [
+     "Make the bacon crunch",
+     "In a dry skillet on medium, toast 85 g (3 oz) real bacon bits with 20 g (about 6) crushed butter crackers, stirring, 2 to 3 minutes. Cool on a plate, then into a quart bag marked 1, then into large bag 1."
+    ],
+    [
+     "Toast the panko",
+     "In the skillet on medium, toast 60 g (1 cup) panko in 28 g (2 Tbsp) olive oil, stirring, until golden. Cool. Put 30 g with 20 g (1/3 cup) crispy fried onions in a sandwich bag marked 3, then into large bag 3. Put the other 30 g in a sandwich bag marked 4 and set it aside (Parmesan goes in later)."
+    ],
+    [
+     "Sauté the Brussels sprouts",
+     "In the skillet on medium, melt 14 g (1 Tbsp) butter. Add the 170 g (6 oz) sliced sprouts and 10 g (2 tsp) jarred minced garlic and cook 4 to 5 minutes until tender. Cool in a bowl; they get stirred into the kit 2 orzo later."
+    ],
+    [
+     "Pack the cooled pasta",
+     "Once cool: one 170 g portion into a large airtight container marked 3, then into large bag 3. The other portion plus the 225 g chopped artichokes into a second large container marked 4, then into large bag 4."
+    ],
+    [
+     "Small bags and the glaze",
+     "Peas: 140 g (1 cup) frozen peas into a quart bag marked 1, then into large bag 1. Glaze: 60 g (3 Tbsp) balsamic glaze into the small airtight container marked 2, then into large bag 2."
+    ]
+   ]
+  },
+  {
+   "name": "Orzo and cream sauces",
+   "note": "",
+   "steps": [
+    [
+     "Simmer the two orzos",
+     "Two saucepans, or one after the other. Each gets 170 g (6 oz) orzo, 360 g (1 1/2 cups) chicken bone broth and 60 g (1/4 cup) heavy cream. The kit 1 (carbonara) pan also gets 10 g (2 tsp) jarred minced garlic. Low heat, stirring, 8 to 10 minutes until just tender. Keep track of which pan is kit 1 and which is kit 2."
+    ],
+    [
+     "Finish the balsamic orzo",
+     "Into the kit 2 orzo, stir the cooled Brussels sprouts, 30 g (1/3 cup) grated Parmesan and 14 g (1 Tbsp) butter. Cool both orzos. Kit 1 orzo into a large airtight container marked 1, then into large bag 1. Kit 2 orzo into a large container marked 2, then into large bag 2."
+    ],
+    [
+     "Sausage and broccoli sauce",
+     "In a medium airtight container marked 3: 120 g (1/2 cup) heavy cream, 60 g (1/4 cup) bone broth, 25 g (1/4 cup) grated Parmesan, 10 g (2 tsp) jarred minced garlic and the 15 g (1 Tbsp) lemon juice. Stir, lid on, then into large bag 3."
+    ],
+    [
+     "Artichoke pasta sauce and topping",
+     "In the other medium container, marked 4: 42 g (3 Tbsp) cream cheese, 1.5 g (1/2 tsp) garlic powder, 0.5 g (1/4 tsp) black pepper, 120 g (1/2 cup) heavy cream, 60 g (1/4 cup) bone broth and 25 g (1/4 cup) grated Parmesan. Stir until smooth, lid on, then into large bag 4. Add 25 g (1/4 cup) Parmesan to the panko sandwich bag marked 4, seal, then into large bag 4."
+    ],
+    [
+     "Carbonara Parmesan",
+     "30 g (1/3 cup) grated Parmesan into a sandwich bag marked 1, then into large bag 1."
+    ]
+   ]
+  },
+  {
+   "name": "Raw meat",
+   "note": "Do all the raw meat in one go, then clean down. Press each bag flat so it thaws overnight.",
+   "raw": true,
+   "steps": [
+    [
+     "Carbonara chicken (fridge)",
+     "Dice 425 g (15 oz) chicken breast into 2 cm (3/4 in) pieces. In the gallon bag labeled RAW 1 · Mon, toss with 3 g (1 tsp) lemon pepper, 3 g (1/2 tsp) salt, 1 g (1/4 tsp) black pepper and 14 g (1 Tbsp) olive oil. Press flat, seal and put it in the fridge."
+    ],
+    [
+     "Balsamic chicken (freezer)",
+     "510 g (18 oz) whole breasts, about 3. Halve any thicker than 2 cm (3/4 in) through the middle. In the gallon bag labeled RAW 2 · Tue, coat with 2 g (1 tsp) poultry seasoning, 3 g (1/2 tsp) salt and 14 g (1 Tbsp) olive oil. Lay them in one layer, press out the air, seal and freeze flat."
+    ],
+    [
+     "Sausage (freezer)",
+     "In a bowl, mix 680 g (1 1/2 lb) bulk sweet Italian sausage, 20 g (4 tsp) jarred minced garlic and 1 g (1/2 tsp) red pepper flakes. Weigh 340 g into the gallon bag labeled RAW 3 · Wed and 340 g into RAW 4 · Thu. Press each flat, seal and freeze flat."
+    ],
+    [
+     "Clean down",
+     "Freeze any leftover meat from the bulk packs flat in its own labeled bag. Wash the board, knife and bowl in hot soapy water, wipe the counters and wash your hands."
+    ]
+   ]
+  },
+  {
+   "name": "Protein boost packs",
+   "note": "Optional. Not part of any recipe.",
+   "optional": true,
+   "raw": true,
+   "steps": [
+    [
+     "Brown the turkey",
+     "In the skillet on medium-high, brown 680 g (1 1/2 lb) 93% lean ground turkey with 3 g (1/2 tsp) salt, breaking it up, until no pink is left (74 °C / 165 °F). Drain and cool."
+    ],
+    [
+     "Pack and freeze",
+     "About 80 g (2/3 cup) into each of 6 sandwich bags. Press flat, label each \"Boost pack\" and freeze."
+    ]
+   ]
+  },
+  {
+   "name": "Pack and store",
+   "note": "",
+   "steps": [
+    [
+     "Fill the kits",
+     "Check each large bag before sealing. 1: orzo (large container), peas 140 g (quart bag), Parmesan 30 g (sandwich bag), bacon crunch (quart bag). 2: Brussels sprout orzo (large container), balsamic glaze 60 g (small container), chives 5 g (sandwich bag). 3: penne (large container), sauce (medium container), broccoli 280 g (quart bag), onion and panko crunch (sandwich bag). 4: pasta and artichokes (large container), sauce (medium container), Parmesan panko topping (sandwich bag). Seal all four and put them in the fridge."
+    ],
+    [
+     "Put the meat away",
+     "RAW 1 · Mon (diced chicken) stays in the fridge, apart from the kits. RAW 2, RAW 3, RAW 4 and any boost packs go in the freezer, flat. Move each RAW bag to the fridge the night before its dinner so it thaws overnight."
+    ]
+   ]
+  }
  ],
  "kits": {
   "chicken-carbonara-orzo": {
    "meat": "fridge",
-   "parts": [["Diced chicken, 425 g raw", "gallon bag"], ["Orzo", "large container"], ["Peas, 140 g", "quart bag"], ["Parmesan, 30 g", "sandwich bag"], ["Bacon crunch", "quart bag"]],
-   "steps": ["Heat 9 g (2 tsp) oil in the skillet on medium-high. Tip in 1 and sear 5 to 7 minutes, stirring once golden, until cooked through (74 °C / 165 °F).", "Add 2, 3 and 120 g (1/2 cup) water; stir 4 to 5 minutes until hot. Top with 4 and 5."]
+   "parts": [
+    [
+     "Diced chicken, 425 g raw",
+     "gallon bag"
+    ],
+    [
+     "Orzo",
+     "large container"
+    ],
+    [
+     "Peas, 140 g",
+     "quart bag"
+    ],
+    [
+     "Parmesan, 30 g",
+     "sandwich bag"
+    ],
+    [
+     "Bacon crunch",
+     "quart bag"
+    ]
+   ],
+   "steps": [
+    "Heat 9 g (2 tsp) oil in the skillet on medium-high. Tip in 1 and sear 5 to 7 minutes, stirring once golden, until cooked through (74 °C / 165 °F).",
+    "Add 2, 3 and 120 g (1/2 cup) water; stir 4 to 5 minutes until hot. Top with 4 and 5."
+   ]
   },
   "balsamic-chicken-brussels-orzo": {
    "meat": "freezer",
-   "parts": [["Chicken breasts, 510 g raw", "gallon bag"], ["Brussels sprout orzo", "large container"], ["Balsamic glaze, 60 g", "small container"], ["Chives, 5 g", "sandwich bag"]],
-   "steps": ["Heat 5 g (1 tsp) oil on medium-high. Lay in 1 with tongs; sear 5 to 7 minutes per side until cooked through (74 °C / 165 °F). Move to a plate.", "Same pan: add 2 and 30 g (2 Tbsp) water; stir 4 to 5 minutes until hot. Plate with 3 and 4."]
+   "parts": [
+    [
+     "Chicken breasts, 510 g raw",
+     "gallon bag"
+    ],
+    [
+     "Brussels sprout orzo",
+     "large container"
+    ],
+    [
+     "Balsamic glaze, 60 g",
+     "small container"
+    ],
+    [
+     "Chives, 5 g",
+     "sandwich bag"
+    ]
+   ],
+   "steps": [
+    "Heat 5 g (1 tsp) oil on medium-high. Lay in 1 with tongs; sear 5 to 7 minutes per side until cooked through (74 °C / 165 °F). Move to a plate.",
+    "Same pan: add 2 and 30 g (2 Tbsp) water; stir 4 to 5 minutes until hot. Plate with 3 and 4."
+   ]
   },
   "sausage-broccoli-pasta": {
    "meat": "freezer",
-   "parts": [["Sausage, 340 g raw", "gallon bag"], ["Broccoli, 280 g", "quart bag"], ["Penne", "large container"], ["Sauce", "medium container"], ["Onion and panko crunch", "sandwich bag"]],
-   "steps": ["Heat the skillet on medium-high. Brown 1 in its own fat 6 to 8 minutes, breaking it up, until no pink is left (71 °C / 160 °F). Add 2 and 30 g (2 Tbsp) water; cover 4 minutes.", "Add 3 and 4; stir 3 minutes until hot. Top with 5."]
+   "parts": [
+    [
+     "Sausage, 340 g raw",
+     "gallon bag"
+    ],
+    [
+     "Broccoli, 280 g",
+     "quart bag"
+    ],
+    [
+     "Penne",
+     "large container"
+    ],
+    [
+     "Sauce",
+     "medium container"
+    ],
+    [
+     "Onion and panko crunch",
+     "sandwich bag"
+    ]
+   ],
+   "steps": [
+    "Heat the skillet on medium-high. Brown 1 in its own fat 6 to 8 minutes, breaking it up, until no pink is left (71 °C / 160 °F). Add 2 and 30 g (2 Tbsp) water; cover 4 minutes.",
+    "Add 3 and 4; stir 3 minutes until hot. Top with 5."
+   ]
   },
   "sausage-artichoke-cavatappi": {
    "meat": "freezer",
-   "parts": [["Sausage, 340 g raw", "gallon bag"], ["Pasta and artichokes", "large container"], ["Sauce", "medium container"], ["Parmesan panko topping", "sandwich bag"]],
-   "steps": ["Heat the skillet on medium-high. Brown 1 hard in its own fat 6 to 8 minutes, breaking it up, until no pink is left (71 °C / 160 °F).", "Add 2, 3 and 60 g (1/4 cup) water; stir 3 to 4 minutes until hot. Top with 4."]
+   "parts": [
+    [
+     "Sausage, 340 g raw",
+     "gallon bag"
+    ],
+    [
+     "Pasta and artichokes",
+     "large container"
+    ],
+    [
+     "Sauce",
+     "medium container"
+    ],
+    [
+     "Parmesan panko topping",
+     "sandwich bag"
+    ]
+   ],
+   "steps": [
+    "Heat the skillet on medium-high. Brown 1 hard in its own fat 6 to 8 minutes, breaking it up, until no pink is left (71 °C / 160 °F).",
+    "Add 2, 3 and 60 g (1/4 cup) water; stir 3 to 4 minutes until hot. Top with 4."
+   ]
   }
  },
  "storage": [
