@@ -1,0 +1,94 @@
+{
+ "updated": "2026-12-06",
+ "timezone": "America/New_York",
+ "days": {
+  "2026-12-07": {
+   "name": "Chicken Carbonara Orzo",
+   "url": "https://ajwtech.github.io/recipes/chicken-carbonara-orzo/",
+   "servings": 3,
+   "perServing": {
+    "kcal": 870,
+    "fat": 35,
+    "sat": 12,
+    "trans": 0.0,
+    "chol": 225,
+    "na": 1850,
+    "carb": 56,
+    "fib": 4,
+    "sug": 6,
+    "add": 0,
+    "pro": 82,
+    "vd": 0.5,
+    "ca": 150,
+    "fe": 4.6,
+    "k": 1230
+   }
+  },
+  "2026-12-08": {
+   "name": "Balsamic Chicken with Brussels Sprout Orzo",
+   "url": "https://ajwtech.github.io/recipes/balsamic-chicken-brussels-orzo/",
+   "servings": 3,
+   "perServing": {
+    "kcal": 800,
+    "fat": 31,
+    "sat": 13,
+    "trans": 0.5,
+    "chol": 215,
+    "na": 870,
+    "carb": 60,
+    "fib": 4,
+    "sug": 12,
+    "add": 0,
+    "pro": 69,
+    "vd": 0.6,
+    "ca": 160,
+    "fe": 4.2,
+    "k": 1220
+   }
+  },
+  "2026-12-09": {
+   "name": "Sausage & Broccoli Pasta",
+   "url": "https://ajwtech.github.io/recipes/sausage-broccoli-pasta/",
+   "servings": 3,
+   "perServing": {
+    "kcal": 1280,
+    "fat": 90,
+    "sat": 38,
+    "trans": 1.0,
+    "chol": 270,
+    "na": 1170,
+    "carb": 65,
+    "fib": 5,
+    "sug": 7,
+    "add": 1,
+    "pro": 53,
+    "vd": 2.3,
+    "ca": 230,
+    "fe": 4.8,
+    "k": 1160
+   }
+  },
+  "2026-12-10": {
+   "name": "Sausage & Artichoke Cavatappi",
+   "url": "https://ajwtech.github.io/recipes/sausage-artichoke-cavatappi/",
+   "servings": 3,
+   "perServing": {
+    "kcal": 1260,
+    "fat": 88,
+    "sat": 37,
+    "trans": 1.0,
+    "chol": 275,
+    "na": 1560,
+    "carb": 61,
+    "fib": 5,
+    "sug": 6,
+    "add": 0,
+    "pro": 55,
+    "vd": 2.2,
+    "ca": 270,
+    "fe": 4.5,
+    "k": 970
+   }
+  }
+ }
+}
