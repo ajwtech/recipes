@@ -1,6 +1,6 @@
 {
- "spec_version": "1.1.0",
- "about": "Layout of a household's private meal-plan Google Sheet. Make one sheet per household with these four tabs, in this order, with these headers in row 1. Explained at https://ajwtech.github.io/recipes/agents/",
+ "spec_version": "1.2.0",
+ "about": "Layout of a household's private meal-plan Google Sheet. Make one sheet per household with these tabs (Orders and Inventory are optional), in this order, with these headers in row 1. Explained at https://ajwtech.github.io/recipes/agents/",
  "name": "Dinner Plan",
  "tabs": [
   {
@@ -135,6 +135,102 @@
     {
      "header": "Got by",
      "type": "text"
+    }
+   ]
+  },
+  {
+   "name": "Orders",
+   "optional": true,
+   "since": "1.2.0",
+   "one_row_per": "store order",
+   "columns": [
+    {
+     "header": "Week of",
+     "type": "date",
+     "note": "Monday of the dinner week, same as the other tabs."
+    },
+    {
+     "header": "Store",
+     "type": "text",
+     "note": "Must match the Store column in Groceries."
+    },
+    {
+     "header": "Total",
+     "type": "text",
+     "note": "Order total as the store showed it, e.g. $34.84. Prefix ~ if it is an estimate."
+    },
+    {
+     "header": "Pay with",
+     "type": "text",
+     "note": "Which card to use, by name or last four digits only. Never a full card number."
+    },
+    {
+     "header": "Why this card",
+     "type": "text",
+     "note": "One line: the reward or offer that made it the pick."
+    },
+    {
+     "header": "Delivery",
+     "type": "text",
+     "note": "Delivery or pickup window, e.g. Sun Dec 6, 8-10 AM."
+    },
+    {
+     "header": "Cart link",
+     "type": "url",
+     "note": "Optional: the store's own cart page."
+    },
+    {
+     "header": "Checked out",
+     "type": "checkbox",
+     "note": "Ticked by the person once they have paid."
+    },
+    {
+     "header": "Checked out by",
+     "type": "text",
+     "note": "First name of whoever checked out."
+    },
+    {
+     "header": "Notes",
+     "type": "text",
+     "note": "Order number, substitutions, anything odd."
+    }
+   ]
+  },
+  {
+   "name": "Inventory",
+   "optional": true,
+   "since": "1.2.0",
+   "one_row_per": "thing on hand",
+   "columns": [
+    {
+     "header": "Item",
+     "type": "text",
+     "note": "What is on hand."
+    },
+    {
+     "header": "Amount",
+     "type": "text",
+     "note": "Grams first where it matters."
+    },
+    {
+     "header": "Where",
+     "type": "text",
+     "note": "Fridge, freezer, pantry, counter."
+    },
+    {
+     "header": "Since",
+     "type": "date",
+     "note": "When it was counted or arrived."
+    },
+    {
+     "header": "Source",
+     "type": "text",
+     "note": "Which order it came from, or on hand before."
+    },
+    {
+     "header": "Notes",
+     "type": "text",
+     "note": ""
     }
    ]
   },

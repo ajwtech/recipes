@@ -46,7 +46,7 @@
 </section>
 
 <section id="layout"><h2>The plan sheet layout</h2>
-<p>One sheet per household, four tabs in this order. Row 1 holds the headers and is frozen. Each tab is a running log: every week is added as new rows at the bottom, tagged with its <b>Week of</b> date (the Monday of the dinner week), so past weeks stay as history. Checkbox columns are real checkboxes (data validation, TRUE or FALSE). The "by" columns hold the first name of whoever ticked the box next to them.</p>
+<p>One sheet per household, with these tabs in this order. Orders and Inventory are optional (added in 1.2.0). Row 1 holds the headers and is frozen. Each tab is a running log: every week is added as new rows at the bottom, tagged with its <b>Week of</b> date (the Monday of the dinner week), so past weeks stay as history. Checkbox columns are real checkboxes (data validation, TRUE or FALSE). The "by" columns hold the first name of whoever ticked the box next to them.</p>
 {TABLES}
 <p><b>Version record:</b> the How to use tab says which version of this page the plan was built on. Cell B1 reads "Spec version" and C1 the version, e.g. {SPEC}. Cell B2 reads "Local changes" and C2 lists any changes the household made to the layout, or "None". Fill these in when you build a sheet, and update C1 only after an upgrade is done.</p>
 <p>The same layout as JSON: <a href="plan-sheet-template.json">plan-sheet-template.json</a>.</p>
@@ -58,7 +58,8 @@
 <li><b>Pick:</b> choose a batch with the person, a prep day and the dinner nights.</li>
 <li><b>Plan:</b> append that week's rows. Dinners gets one row per dinner in the batch's order, Dinner 1 first. Prep day gets one row per step from the batch page's Prep section, in order. Groceries gets one row per item from its shopping list. Every row gets the same Week of date. Set each checkbox to FALSE.</li>
 <li><b>Meat timing:</b> Dinner 1's raw meat goes in the fridge on prep day; the rest is frozen. Each frozen pack moves to the fridge the night before its dinner, so "Move meat to fridge" is the day before its Date. That column is what a reminder should read.</li>
-<li><b>Shop:</b> tick Got it as items are bought or arrive, and fill in Brand and product and Store with what was actually bought.</li>
+<li><b>Order:</b> the household's assistant fills a cart at each store and picks the card that pays best there, then adds one Orders row per store (total, card, why, delivery window). A person checks out, since paying is theirs, and ticks Checked out. Items left out because they are already at home get Store "Other" (or blank) and a row in Inventory.</li>
+<li><b>Unpack:</b> when a delivery arrives, tick Got it as each item is put away, and fix Brand and product if the store substituted something.</li>
 <li><b>Prep day:</b> work through the stages in order and tick Done for each step.</li>
 <li><b>Cook night:</b> open the dinner's recipe page or kit card, cook, tick Cooked.</li>
 <li><b>Changes:</b> a moved night or a swapped item goes in Notes, or in the Date or Item cell if the plan really changed.</li>
@@ -67,6 +68,19 @@
 <h3>Plans on this site</h3>
 {BATCHES}
 <p class="mute">Each plan's data is also served as JSON (menu, shopping list, prep stages, kit cards), which is easier to copy into a sheet than the page.</p>
+</section>
+
+<section id="kitchen"><h2>Kitchen Live: a screen on your own sheet</h2>
+<p><a href="{ROOT}kitchen/">Kitchen Live</a> is a page that reshapes itself around the week: the orders to check out and unpack, the prep line, the cook-night steps, which bag to move to the fridge, and what changed. With no sheet connected it shows a made-up household. To point it at a household's own sheet, the sheet's owner adds a small script that only the page can talk to.</p>
+<ol>
+<li>In the plan sheet, open <b>Extensions › Apps Script</b>. Replace what is there with <a href="{ROOT}kitchen/kitchen-sheet.gs">kitchen-sheet.gs</a> and save.</li>
+<li>In the function menu pick <b>setKey</b> and press <b>Run</b>. Approve the permissions (it is your own script on your own sheet). Open <b>Execution log</b> and copy the key.</li>
+<li>Press <b>Deploy › New deployment</b>, type <b>Web app</b>, <b>Execute as: Me</b>, <b>Who has access: Anyone</b>. Deploy and copy the web app address (it ends in /exec).</li>
+<li>Open Kitchen Live, press <b>Connect your own sheet</b>, paste the address and the key, and type your first names as they should appear in the "by" columns.</li>
+<li>Press <b>Copy a link for another phone</b> and open that link once on each other phone or screen. It remembers.</li>
+</ol>
+<p>The address and the key together let a page read the plan tabs and tick only the checkbox, "by" and Notes columns. Keep both private, like a house key. To change the key, run setKey again and reconnect. The page stores them only in that browser.</p>
+<p class="mute">The script reads the tabs Dinners, Prep day, Groceries, Orders, Inventory and How to use. Each tick checks that the row still holds what the page saw (week, item and so on) before writing, so two people ticking at once cannot overwrite each other.</p>
 </section>
 
 <section id="supabase"><h2>The Supabase option</h2>

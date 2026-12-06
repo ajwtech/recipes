@@ -1,13 +1,38 @@
 [
- {"version": "1.1.0", "date": "2026-12-06", "kind": "minor", "schema": "1.0.0",
+ {
+  "version": "1.2.0",
+  "date": "2026-12-06",
+  "kind": "minor",
+  "schema": "1.1.0",
+  "changes": [
+   "Added two optional tabs: Orders (one row per store: total, card, why that card, delivery window, Checked out and Checked out by) and Inventory (what is already on hand).",
+   "Shopping is now ordering: the household's assistant fills the carts and picks the card, a person checks out, and Got it means unpacked from the delivery.",
+   "Added Kitchen Live: a screen at /kitchen/ that reads and ticks a household's own sheet through a small Apps Script web app, with the script and setup steps."
+  ],
+  "breaking": [],
+  "upgrade": "Nothing has to change. To use Kitchen Live or track orders, add the Orders tab (and Inventory if wanted) with the headers above, then follow the Kitchen Live steps."
+ },
+ {
+  "version": "1.1.0",
+  "date": "2026-12-06",
+  "kind": "minor",
+  "schema": "1.0.0",
   "changes": [
    "Added the Supabase option: a database schema (schema 1.0.0) with households, members, invites, weeks, dinners, prep steps and groceries, row-level security, and ticks that record who and when.",
-   "Added versioning: this changelog, the rules for major, minor and patch, a stable copy of each major version, and a record of the spec version inside each plan (How to use tab cells B1:C2, or the plan_meta table)."],
+   "Added versioning: this changelog, the rules for major, minor and patch, a stable copy of each major version, and a record of the spec version inside each plan (How to use tab cells B1:C2, or the plan_meta table)."
+  ],
   "breaking": [],
-  "upgrade": "Nothing has to change. Optionally add the version cells to the How to use tab: B1 'Spec version', C1 '1.1.0', B2 'Local changes', C2 'None'. A plan with no version cells is treated as 1.0.0."},
- {"version": "1.0.0", "date": "2026-12-06", "kind": "major", "schema": "",
+  "upgrade": "Nothing has to change. Optionally add the version cells to the How to use tab: B1 'Spec version', C1 '1.1.0', B2 'Local changes', C2 'None'. A plan with no version cells is treated as 1.0.0."
+ },
+ {
+  "version": "1.0.0",
+  "date": "2026-12-06",
+  "kind": "major",
+  "schema": "",
   "changes": [
-   "First release: the Google Sheet layout (Dinners, Prep day, Groceries, How to use) with checkboxes and Cooked by, Done by and Got by columns; the three set-up paths (on your own, with a partner, joining); how a week runs; the rules for sharing one plan."],
+   "First release: the Google Sheet layout (Dinners, Prep day, Groceries, How to use) with checkboxes and Cooked by, Done by and Got by columns; the three set-up paths (on your own, with a partner, joining); how a week runs; the rules for sharing one plan."
+  ],
   "breaking": [],
-  "upgrade": ""}
+  "upgrade": ""
+ }
 ]
