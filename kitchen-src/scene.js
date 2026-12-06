@@ -77,7 +77,7 @@ async function start() {
   const ORDER = ['shop', 'prep', 'glance', 'pull', 'cook', 'changes', 'done'];
   const ST = {};
   ORDER.forEach((k, i) => {
-    const g = BUILD[k](); g.position.set(i * 9, Math.sin(i * 1.3) * .6, -Math.cos(i * .9) * 1.5); g.userData.base = g.position.clone();
+    const g = BUILD[k](); if (k === 'shop') g.scale.setScalar(.8); g.position.set(i * 9, Math.sin(i * 1.3) * .6, -Math.cos(i * .9) * 1.5); g.userData.base = g.position.clone();
     // Each piece gets its own line materials so the active one can brighten while the rest recede.
     const lm = lineM.clone(), fm = faintM.clone();
     g.traverse(o => { if (o.material === lineM) o.material = lm; else if (o.material === faintM) o.material = fm; });
@@ -97,7 +97,7 @@ async function start() {
   // Steam: a few slow points rising off the pan, only visible when cooking.
   const SN = 36, sp = new Float32Array(SN * 3), sl = new Float32Array(SN);
   for (let i = 0; i < SN; i++) sl[i] = Math.random();
-  const sc = new Float32Array(SN * 3), sg = new THREE.BufferGeometry(); sg.setAttribute('position', new THREE.BufferAttribute(sp, 3)); sg.setAttribute('color', new THREE.BufferAttribute(sc, 3));
+  const sc = new Float32Array(SN * 4), sg = new THREE.BufferGeometry(); sg.setAttribute('position', new THREE.BufferAttribute(sp, 3)); sg.setAttribute('color', new THREE.BufferAttribute(sc, 4));
   const dot = (() => { const c = document.createElement('canvas'); c.width = c.height = 32; const x = c.getContext('2d');
     const gr = x.createRadialGradient(16, 16, 0, 16, 16, 16); gr.addColorStop(0, 'rgba(255,255,255,1)'); gr.addColorStop(.4, 'rgba(255,255,255,.4)'); gr.addColorStop(1, 'rgba(255,255,255,0)');
     x.fillStyle = gr; x.fillRect(0, 0, 32, 32); return new THREE.CanvasTexture(c); })();
@@ -160,6 +160,15 @@ async function start() {
   };
   addEventListener('kl:state', e => applyState(e.detail)); applyState(window.KL_STATE);
 
+  // Glow adds light on a dark page; on a light page it would wash out, so it lays colour on instead.
+  const glowMats = [halo.material, steam.material];
+  const setBlend = () => { const b = css('--bg'), light = b.r * .3 + b.g * .59 + b.b * .11 > .5;
+    glowMats.forEach(m => { m.blending = light ? THREE.NormalBlending : THREE.AdditiveBlending; m.needsUpdate = true; });
+    halo.userData.k = light ? .6 : 1; };
+  setBlend(); matchMedia('(prefers-color-scheme: dark)').addEventListener('change', setBlend);
+  new MutationObserver(() => { INK = css('--ink'); fillM.color.copy(INK); faintM.color.copy(INK); grid.material.color.copy(INK); scene.fog.color.copy(css('--bg')); setBlend(); fromCol.copy(lineM.color); toCol.copy(css('--acc')); colT = 0; })
+    .observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+
   // A tick lifts the active piece's lines for a moment.
   let glow = 0; addEventListener('kl:tick', () => { glow = 1; });
 
@@ -187,14 +196,14 @@ async function start() {
     const ka = 1 - Math.exp(-dt * 1.2);
     for (const k2 of ORDER) { const u = ST[k2].userData; u.a += ((k2 === mode ? 1 : 0) - u.a) * ka;
       u.lm.color.copy(lineM.color); u.lm.opacity = .1 + u.a * (.55 + glow * .35); u.fm.opacity = .05 + u.a * .14; }
-    const ag = ST[mode] || ST.shop; halo.position.lerp(ag.position, ka); halo.material.opacity = .1 + glow * .12;
+    const ag = ST[mode] || ST.shop; halo.position.lerp(ag.position, ka); halo.material.opacity = (.1 + glow * .12) * (halo.userData.k || 1);
     const s = t / 1000;
     for (const k2 of ORDER) { const g = ST[k2], b = g.userData.base; g.position.y = b.y + Math.sin(s * .35 + b.x) * .08; g.rotation.y = Math.sin(s * .12 + b.x) * .18; if (g.userData.spin) g.userData.spin.rotation.y = s * .25; }
     { const pan = ST.cook, u = pan.userData, a = sg.attributes.position.array;
       steam.material.opacity = .55 * u.a; steam.material.color.copy(lineM.color);
       if (u.a > .01) for (let i = 0; i < SN; i++) { sl[i] = (sl[i] + dt * .12) % 1; const r = .9 * (1 - sl[i] * .4), an = i * 2.4 + s * .1;
         a[i * 3] = pan.position.x + Math.cos(an) * r * .6 + Math.sin(s * .5 + i) * .1; a[i * 3 + 1] = pan.position.y + .15 + sl[i] * 1.7; a[i * 3 + 2] = pan.position.z + Math.sin(an) * r * .4;
-        const f = Math.sin(sl[i] * Math.PI); sc[i * 3] = sc[i * 3 + 1] = sc[i * 3 + 2] = f * f; }
+        const f = Math.sin(sl[i] * Math.PI); sc[i * 4] = sc[i * 4 + 1] = sc[i * 4 + 2] = 1; sc[i * 4 + 3] = f * f; }
       sg.attributes.color.needsUpdate = true;
       sg.attributes.position.needsUpdate = true; }
     motes.rotation.y = Math.sin(s * .03) * .04; motes.position.y = Math.sin(s * .2) * .1;
