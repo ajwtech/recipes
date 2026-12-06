@@ -35,3 +35,7 @@ Nutrition uses the label of the exact product bought wherever it has been checke
 - Order of sources: Open Food Facts by barcode (`tools/off_lookup.py`, API v2), then the store's or brand's page.
 - Anything not verified keeps `scan: true` and goes on a private "Scan these" list for prep day: four photos each (package front, ingredients list, Nutrition Facts panel, barcode). A photo makes it `verified`, source `label photo`, marked to submit to Open Food Facts. Nothing is submitted without the owner's yes (`submit_off` stays false until then).
 - Ingredient lines link to the product's Open Food Facts page when `off-products.json` says that barcode has a matching product (`found: true`). `python3 tools/off_lookup.py --check` (read only, needs a network that can reach Open Food Facts) refreshes that file for every barcode in `verified-foods.json`, so a newly added barcode gets its link on the next check and build.
+
+## For AI agents
+
+`agents/` is the start page for an agent helping a household use these plans: the solo, shared and joining set-ups, the private plan-sheet layout, how a week runs and the rules for two people editing one sheet. Its text is `agents-src/page.html` and the sheet layout is `agents-src/plan-sheet-template.json`; the build fills in the tables and the list of plans and also publishes the layout as `agents/plan-sheet-template.json`. Keep it generic like the rest of the site.
