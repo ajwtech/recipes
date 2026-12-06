@@ -15,11 +15,24 @@ var WRITABLE = {
   'Orders': ['Checked out', 'Checked out by']
 };
 
+// Optional: fill these in so setKey also logs a ready-made link for the page.
+// KITCHEN_URL is this script's web app address (ends in /exec), from Deploy > Manage deployments.
+// KITCHEN_NAMES is the first names to tick with, comma-separated, e.g. 'Sam, Alex'.
+var KITCHEN_PAGE = 'https://ajwtech.github.io/recipes/kitchen/';
+var KITCHEN_URL = '';
+var KITCHEN_NAMES = '';
+
 /** Run once from the editor. It makes a key and shows it in the log (View > Logs). */
 function setKey() {
   var key = Utilities.getUuid().replace(/-/g, '');
   PropertiesService.getScriptProperties().setProperty('KITCHEN_KEY', key);
   Logger.log('Your kitchen key: ' + key);
+  if (/^https:\/\/script\.google\.com\/macros\/s\/[\w-]+\/exec$/.test(KITCHEN_URL)) {
+    var names = KITCHEN_NAMES.split(',').map(function (s) { return s.trim(); }).filter(String).slice(0, 6);
+    var cfg = JSON.stringify({ url: KITCHEN_URL, key: key, names: names });
+    var code = Utilities.base64EncodeWebSafe(cfg, Utilities.Charset.UTF_8).replace(/=+$/, '');
+    Logger.log('Open this link on each phone to connect it (keep it private): ' + KITCHEN_PAGE + '#k=' + code);
+  }
   return key;
 }
 
