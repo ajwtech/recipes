@@ -288,6 +288,11 @@ function buildFromSheet(){const din=S.tabs.Dinners||[];const h=din[0]||[];const 
  if(!base){base={};for(const t of ['Dinners','Prep day','Groceries','Orders']){const v=S.tabs[t]||[[]];const hh=v[0]||[];const clr=hh.map((x,i)=>/^(Got it|Done|Cooked|Checked out)$/.test(x)?i:-1).filter(i=>i>=0),clb=hh.map((x,i)=>/ by$/.test(x)?i:-1).filter(i=>i>=0);
   base[t]=[hh,...v.slice(1).filter(r=>r[0]===wk).map(r=>r.map((c,i)=>clr.includes(i)?'FALSE':clb.includes(i)?'':c))]}ls.set(bk,base)}
  D.snap=base;if(changed)setWeek(mon)}
+const POLL={busy:false,seq:0,last:''};
+async function poll(){if(MODE!=='sheet'||POLL.busy||S.pending.size)return;POLL.busy=true;const seq=POLL.seq;
+ try{const j=await api();if(seq!==POLL.seq||S.pending.size)return;const k=JSON.stringify(j.tabs||{});
+  S.live=true;S.err='';S.at=Date.now();if(k===POLL.last)return;POLL.last=k;S.tabs=j.tabs||{};buildFromSheet();HOOK.render()}
+ catch(e){}finally{POLL.busy=false}}
 async function load(manual){
  try{if(MODE==='demo'){S.tabs=JSON.parse(JSON.stringify(STORE))}
   else{const j=await api();S.tabs=j.tabs||{};buildFromSheet()}
@@ -298,7 +303,7 @@ function errText(e){const c=e&&e.code;const m={bad_key:'The key does not match. 
  if(m)return m;if(e&&e.message)return e.message;if(e instanceof TypeError)return 'Could not reach the sheet. Check the web app address and that it is deployed for Anyone.';return 'Could not read the sheet'}
 async function setCells(tab,row,keyCols,edits,label){
  if(!S.live){HOOK.toast(MODE==='demo'?'One moment':'Read-only right now: the sheet is not reachable');return false}
- const id=tab+row.r;if(S.pending.has(id))return false;S.pending.add(id);HOOK.render();
+ const id=tab+row.r;if(S.pending.has(id))return false;S.pending.add(id);POLL.seq++;HOOK.render();
  try{if(MODE==='demo'){await nap(80);const tr=STORE[tab][row.r-1];if(!tr||keyCols.some(k=>String(tr[k]??'')!==String(row.c[k]??''))){HOOK.toast('That row moved. Refreshing first.');await load();return false}for(const [c,v] of edits){while(tr.length<=c)tr.push('');tr[c]=v}saveStore()}
   else await api({action:'write',tab,row:row.r,check:keyCols.map(k=>[k,String(row.c[k]??'')]),edits});
   for(const [col,val] of edits)row.c[col]=val;
@@ -365,7 +370,7 @@ function cfgLink(){if(!CFG)return '';const s=btoa(unescape(encodeURIComponent(JS
 function saveCfg(url,key,names){url=url.trim();key=key.trim();if(!/^https:\/\/script\.google\.com\/macros\/s\/[\w-]+\/exec$/.test(url))return 'The address should look like https://script.google.com/macros/s/…/exec';if(!key)return 'Paste the key from setKey';
  const n=names.split(',').map(x=>x.trim()).filter(Boolean).slice(0,6);localStorage.setItem('wk_cfg',JSON.stringify({url,key,names:n.length?n:['Me']}));location.reload();return ''}
 function useDemo(){localStorage.removeItem('wk_cfg');location.reload()}
-async function bootData(){if(MODE==='demo'){demoBoot();await load()}else{await load();if(MODE==='sheet')setInterval(()=>{if(!document.hidden&&!S.pending.size)load()},60000)}}
+async function bootData(){if(MODE==='demo'){demoBoot();await load()}else{await load();if(MODE==='sheet')setInterval(()=>{if(!document.hidden)poll()},5000);addEventListener('focus',()=>poll());document.addEventListener('visibilitychange',()=>{if(!document.hidden)poll()})}}
 
 const hl=s=>esc(s).replace(/(\d+(?:\.\d+)?(?:\s\d\/\d)?\s?(?:g|kg|°C|minutes?))\b/g,'<span class="g">$1</span>');
 /* ---------- render ---------- */

@@ -120,6 +120,17 @@ pack = {'recipes': RECIPES, 'demo': json.load(open(os.path.join(K, 'demo.json'))
 data = json.dumps(pack, separators=(',', ':'), ensure_ascii=False).replace('<', '\\u003c')
 s0 = p.index('<script id="data"'); s1 = p.index('</script>', p.index('<script>', s0)) + len('</script>')
 core = core.replace('HOOK.onTick({tab,row,label,who:S.who});', "HOOK.onTick({tab,row,label,who:S.who});dispatchEvent(new CustomEvent('kl:tick'));")
+# Live sync: while the page is open, read the sheet every few seconds so the other person's ticks show without a refresh.
+OLDPOLL = "setInterval(()=>{if(!document.hidden&&!S.pending.size)load()},60000)"
+assert OLDPOLL in core
+core = core.replace(OLDPOLL, "setInterval(()=>{if(!document.hidden)poll()},5000);addEventListener('focus',()=>poll());document.addEventListener('visibilitychange',()=>{if(!document.hidden)poll()})")
+core = core.replace("S.pending.add(id);HOOK.render();", "S.pending.add(id);POLL.seq++;HOOK.render();", 1)
+core = core.replace("async function load(manual){", """const POLL={busy:false,seq:0,last:''};
+async function poll(){if(MODE!=='sheet'||POLL.busy||S.pending.size)return;POLL.busy=true;const seq=POLL.seq;
+ try{const j=await api();if(seq!==POLL.seq||S.pending.size)return;const k=JSON.stringify(j.tabs||{});
+  S.live=true;S.err='';S.at=Date.now();if(k===POLL.last)return;POLL.last=k;S.tabs=j.tabs||{};buildFromSheet();HOOK.render()}
+ catch(e){}finally{POLL.busy=false}}
+async function load(manual){""", 1)
 scene = rd('scene.js')
 script = f'<script id="data" type="application/json">{data}</script>\n<script>\n{core}\n{f}\n{t}\n{BOOT}\n</script>\n<script>{live}</script>\n<script type="module">{scene}</script>'
 out = p[:s0] + script + p[s1:]
