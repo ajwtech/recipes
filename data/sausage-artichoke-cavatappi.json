@@ -27,7 +27,7 @@
    "g": 170
   },
   {
-   "line": "225 g (1 cup) Reese Quartered Artichoke Hearts in water, drained",
+   "line": "225 g (1 cup) Reese Quartered Artichoke Hearts in water, drained (1 can, from the pantry)",
    "food": "artich",
    "g": 225
   },
@@ -78,11 +78,12 @@
  ],
  "ahead": [
   "Mix the sausage, garlic and pepper flakes. Press flat in a bag and freeze; thaw in the fridge overnight before cooking.",
-  "Drain the artichoke hearts (already quartered, no chopping) and bag them.",
   "Sauce: whisk the cream, bone broth, cream cheese, garlic powder, pepper and 25 g (1/4 cup) Parmesan.",
   "Topping: toast the panko in 14 g (1 Tbsp) oil until golden. Cool, then mix with the rest of the Parmesan."
  ],
  "equipment": [
+  "1 can quartered artichoke hearts in water, from the pantry",
+  "Can opener",
   "Large pot and a colander, for the pasta",
   "Large skillet, 30 cm (12 in)",
   "Wooden spoon or spatula, to break up the sausage",
@@ -92,7 +93,7 @@
  "dinner": [
   "Bring a large pot of salted water to a boil and cook the pasta for the time on the box. Drain.",
   "While it cooks, heat a skillet over medium-high. Brown the sausage hard in its own fat 6 to 8 minutes, breaking it up, until no pink is left (71 °C / 160 °F).",
-  "Add the drained pasta, the artichokes and the sauce; stir 2 to 3 minutes until hot and creamy. Top with the Parmesan crumbs."
+  "Open and drain the can of artichoke hearts. Add them, the drained pasta and the sauce; stir 2 to 3 minutes until hot and creamy. Top with the Parmesan crumbs."
  ],
  "boost": {
   "name": "Turkey boost pack",
