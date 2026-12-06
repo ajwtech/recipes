@@ -1,11 +1,26 @@
 #!/usr/bin/env python3
 """Build the recipe site: one page per data/*.json, index.html, menu.json.
-Nutrition is estimated from per-100 g values (USDA FoodData Central / package labels)."""
+
+Nutrition comes from per-100 g values in two files:
+- verified-foods.json: label values for the exact products bought (brand, store, UPC,
+  label serving in grams, per-100 g values, source page, date checked). Used first.
+- foods.json: generic USDA FoodData Central estimates, used only where no verified
+  entry exists. Look up a product only when it is new; never re-check a verified one
+  unless the product or brand changes.
+New labels go in labels-raw/*.json (per-serving, as printed) and tools/merge_labels.py
+turns them into verified-foods.json. tools/off_lookup.py reads a barcode from Open Food
+Facts (API v2). Anything not verified is listed on the prep page as "Scan these"."""
 import json, glob, os, html, datetime
 ROOT=os.path.dirname(os.path.abspath(__file__))
 BASE="https://ajwtech.github.io/recipes/"
 K=["kcal","fat","sat","trans","chol","na","carb","fib","sug","add","pro","vd","ca","fe","k"]
-F=json.load(open(os.path.join(ROOT,"foods.json")))
+F=json.load(open(os.path.join(ROOT,"foods.json")))          # USDA estimates
+VF=json.load(open(os.path.join(ROOT,"verified-foods.json")))  # label values, exact products
+VERIFIED=set()
+for k,v in VF.items():
+    if k.startswith("_"): continue
+    if v.get("verified") or v.get("use"): F[k]=[v["per100"].get(x) or 0 for x in K]   # best available is used too
+    if v.get("verified"): VERIFIED.add(k)   # only label-checked products count as verified on the page
 DV=dict(fat=78,sat=20,chol=300,na=2300,carb=275,fib=28,add=50,pro=50,vd=20,ca=1300,fe=18,k=4700)
 def rnd(v,s): return round(v/s)*s
 def fat(x): return rnd(x,0.5) if x<5 else round(x)
@@ -69,7 +84,16 @@ for r in recipes:
              f'<p>Per serving: <b>{n["pro"]} g protein</b> and {n["kcal"]:,} calories as written; <b>{r["bnut"]["pro"]} g protein</b> and {r["bnut"]["kcal"]:,} calories with a boost pack.'
              +(f' Under {FLOOR} g protein on its own, so add a boost pack to reach {FLOOR} g.' if low else '')+'</p>'
              '<p class="mute">The boost is not part of the recipe, and the Nutrition Facts show the recipe without it.</p>')
-    src=f'<p class="mute">Adapted from <a href="{html.escape(r["adapted"])}">the original recipe</a>.</p>' if r.get("adapted") else ""
+    used=sorted({i["food"] for i in r["ingredients"] if i.get("food")})
+    nv=[f for f in used if f in VERIFIED]
+    nu=[f for f in used if f in VF and f not in VERIFIED and VF[f].get("use")]
+    nm=lambda f: html.escape(VF[f]["brand"]+" "+VF[f]["product"])
+    rest=len(used)-len(nv)-len(nu)
+    srcn=(f'<p class="mute">Nutrition uses package labels for {len(nv)} of {len(used)} ingredients'
+          +(f' ({", ".join(nm(f) for f in nv)})' if nv else '')+'.'
+          +(f' {", ".join(nm(f) for f in nu)}: best available numbers until the label is checked.' if nu else '')
+          +(f' The other {rest} are USDA estimates.' if rest else '')+'</p>')
+    src=srcn+(f'<p class="mute">Adapted from <a href="{html.escape(r["adapted"])}">the original recipe</a>.</p>' if r.get("adapted") else "")
     body=(f'<p class="crumb"><a href="../">All recipes</a></p><h1>{html.escape(r["name"])}</h1><p class="lede">{html.escape(r["description"])}</p>'
           f'<p class="meta"><b>{r["servings"]} servings</b> · {html.escape(r["method"])} · amounts by weight, with cups and spoons in brackets</p>'
           f'<div class="cols"><div><h2>Ingredients</h2><ul>{ing}</ul>{ahead}{dn}{bst}{src}</div>{panel(n,r["servings"])}</div>')
