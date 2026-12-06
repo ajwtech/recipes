@@ -184,6 +184,8 @@ async function start() {
   const s0 = t => t / 1000;
   function frame(t) {
     if (!run) return;
+    // Motion here is slow, so 60 frames a second is plenty, even on fast screens: saves battery.
+    if (t - last < 15.5) { requestAnimationFrame(frame); return; }
     const dt = Math.min(.05, (t - last) / 1000); last = t;
     const k = 1 - Math.exp(-dt * 1.4); // slow, settled
     pos.lerp(wantP, k); look.lerp(wantL, k);
