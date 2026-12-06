@@ -7,12 +7,12 @@
  "description": "Seared Italian sausage with pasta and artichokes in a creamy Parmesan sauce, topped with Parmesan panko crumbs. A skillet version of a baked dish, so the sausage gets a proper sear.",
  "ingredients": [
   {
-   "line": "340 g (12 oz) Premio Sweet Italian Ground Sausage Meat",
+   "line": "340 g (12 oz) Premio Sweet Italian Ground Sausage Meat", "track": "340 g (12 oz) Johnsonville Mild Italian Ground Sausage",
    "food": "sausage",
    "g": 340
   },
   {
-   "line": "10 g (2 tsp) Great Value Minced Garlic in Water",
+   "line": "10 g (2 tsp) Great Value Minced Garlic in Water", "track": "10 g (2 tsp) Spice World Minced Garlic",
    "food": "garlic",
    "g": 10
   },
@@ -30,27 +30,27 @@
    "g": 225
   },
   {
-   "line": "120 g (1/2 cup) Wellsley Farms Heavy Whipping Cream",
+   "line": "120 g (1/2 cup) Wellsley Farms Heavy Whipping Cream", "track": "120 g (1/2 cup) Land O Lakes Heavy Whipping Cream",
    "food": "cream",
    "g": 120
   },
   {
-   "line": "60 g (1/4 cup) Kettle & Fire Chicken Bone Broth",
+   "line": "60 g (1/4 cup) Kettle & Fire Chicken Bone Broth", "track": "60 g (1/4 cup) Pacific Foods Organic Chicken Bone Broth",
    "food": "bonebroth",
    "g": 60
   },
   {
-   "line": "42 g (3 Tbsp) Great Value Original Cream Cheese",
+   "line": "42 g (3 Tbsp) Great Value Original Cream Cheese", "track": "42 g (3 Tbsp) Philadelphia Original Cream Cheese",
    "food": "ccheese",
    "g": 42
   },
   {
-   "line": "1.5 g (1/2 tsp) Great Value Garlic Powder",
+   "line": "1.5 g (1/2 tsp) Great Value Garlic Powder", "track": "1.5 g (1/2 tsp) McCormick Garlic Powder",
    "food": "gpowder",
    "g": 1.5
   },
   {
-   "line": "0.5 g (1/4 tsp) ground black pepper"
+   "line": "0.5 g (1/4 tsp) ground black pepper", "track": "0.5 g (1/4 tsp) McCormick Ground Black Pepper"
   },
   {
    "line": "50 g (1/2 cup) BelGioioso Grated Parmesan Cheese, divided",
@@ -58,7 +58,7 @@
    "g": 50
   },
   {
-   "line": "30 g (1/2 cup) Great Value Plain Panko Bread Crumbs",
+   "line": "30 g (1/2 cup) Great Value Plain Panko Bread Crumbs", "track": "30 g (1/2 cup) Kikkoman Panko Bread Crumbs",
    "food": "panko",
    "g": 30
   },
