@@ -234,7 +234,7 @@ def batch_page(b):
       f'<section class="noprint"><h2>Prep</h2><div class="prepgrid"><div>{stages}</div><aside class="side"><div class="cnt" id="cnt"></div><div class="prog"><i id="bar"></i></div>'
       f'<p class="mute" id="nextup"></p><button class="pbtn" id="reset" type="button">Clear all ticks</button><p class="mute">Ticks are saved in this browser only.</p></aside></div></section>'
       f'<section id="kits"><h2 class="noprint">Kit cards</h2><p class="mute noprint">One card per dinner, each prints on its own page. Write the number on every bag and container in marker. Bags are numbered in the order they go in the pan.</p>'
-      f'<button type="button" class="pbtn noprint" data-print="all">Print all kit cards</button>{kits}</section>'
+      f'<button type="button" class="pbtn noprint" data-print="all">Print all kit cards</button> <a class="pbtn noprint" href="labels/">Print bag tags</a>{kits}</section>'
       f'{boost}<section class="noprint"><h2>Storage</h2><ul>{"".join(f"<li>{E(x)}</li>" for x in b["storage"])}</ul></section>')
     ld={"@context":"https://schema.org","@type":"ItemList","name":b["name"],"description":b["tagline"],"url":b["url"],
         "itemListElement":[{"@type":"ListItem","position":i,"url":r["url"],"name":r["name"]} for i,r in enumerate(rs,1)]}
@@ -242,6 +242,40 @@ def batch_page(b):
     os.makedirs(os.path.join(ROOT,"batches",b["slug"]),exist_ok=True)
     open(os.path.join(ROOT,"batches",b["slug"],"index.html"),"w").write(out)
 for b in batches: batch_page(b)
+
+# Bag tags: letter paper, black on white, dashed cut lines. RAW tags 4 to a page, kit tags 2 to a page.
+DAYN={"Mon":"Monday","Tue":"Tuesday","Wed":"Wednesday","Thu":"Thursday","Fri":"Friday","Sat":"Saturday","Sun":"Sunday"}
+def labels_page(b):
+    days=b.get("days") or [str(i) for i in range(1,len(b["recipes"])+1)]
+    raw=[]; kit=[]
+    for i,s in enumerate(b["recipes"]):
+        r=BYR[s]; k=b["kits"][s]; dy=days[i]; prev=days[i-1] if i else "prep"
+        meat=k["parts"][0][0]
+        if k["meat"]=="fridge": where=f"<p class=big>FRIDGE</p><p>Cook {E(DAYN.get(dy,dy))}.</p>"
+        else: where=f"<p class=big>FREEZER</p><p>Move to the fridge {E(DAYN.get(prev,prev))} night. Thaw in the fridge, never on the counter.</p>"
+        raw.append(f'<div class="tag raw"><p class=no>RAW {i+1} · {E(dy)}</p><p class=nm>{E(r["name"])}</p><p class=big>{E(meat)}</p>{where}<p class=sm>Raw meat. Keep out of the kit bag.</p></div>')
+        parts="".join(f"<li><b>{j}</b> {E(x[0])} <span>({E(x[1])})</span></li>" for j,x in enumerate(k["parts"],1))
+        parts=parts.replace("<li><b>1</b> ","<li><b>1</b> RAW bag: ",1)
+        steps="".join(f"<li>{E(x)}</li>" for x in k["steps"])
+        kit.append(f'<div class="tag kit"><p class=no>{i+1} · {E(dy)}</p><p class=nm>{E(r["name"])}</p><div class=cols><div><h4>Inside</h4><ol class=parts>{parts}</ol></div><div><h4>Cook night: skillet{", plus a pot" if "pot" in " ".join(k["steps"]).lower() else ""}</h4><ol>{steps}</ol></div></div></div>')
+    pages=[raw[i:i+4] for i in range(0,len(raw),4)]+[kit[i:i+2] for i in range(0,len(kit),2)]
+    body="".join(f'<section class="sheet {"r" if "raw" in pg[0][:20] else "k"}">{"".join(pg)}</section>' for pg in pages)
+    css="""*{box-sizing:border-box}body{margin:0;font:16px/1.3 Arial,Helvetica,sans-serif;color:#000;background:#fff}
+.bar{padding:12px 16px;border-bottom:1px solid #000}.bar a,.bar button{font:inherit;margin-right:12px}
+.sheet{width:8.5in;height:11in;padding:.35in;display:grid;gap:0;margin:0 auto;page-break-after:always;break-after:page}
+.sheet.r{grid-template:1fr 1fr/1fr 1fr}.sheet.k{grid-template:1fr 1fr/1fr}
+.tag{border:2px dashed #000;margin:-1px 0 0 -1px;padding:.25in;overflow:hidden}
+.no{font-size:40px;font-weight:700;margin:0}.nm{font-size:22px;font-weight:700;margin:.05in 0 .12in}
+.big{font-size:24px;font-weight:700;margin:.1in 0}.sm{font-size:14px}p{margin:.06in 0}
+.cols{display:grid;grid-template-columns:1fr 1.35fr;gap:.25in}h4{margin:0 0 .06in;font-size:16px;text-transform:uppercase}
+ol{margin:0;padding-left:1.2em;font-size:15px}.parts{list-style:none;padding:0}.parts li{margin:.04in 0}.parts b{display:inline-block;width:1.4em}.parts span{font-size:13px}
+.kit ol li{margin-bottom:.06in}
+@media print{.bar{display:none}.sheet{margin:0}}@page{size:letter;margin:0}"""
+    html_=(f'<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Bag tags: {E(b["name"])}</title><style>{css}</style></head><body>'
+           f'<div class="bar"><a href="../">Back to {E(b["name"])}</a><button onclick="window.print()">Print</button> Letter paper, 100% scale. Cut on the dashed lines.</div>{body}</body></html>')
+    os.makedirs(os.path.join(ROOT,"batches",b["slug"],"labels"),exist_ok=True)
+    open(os.path.join(ROOT,"batches",b["slug"],"labels","index.html"),"w").write(html_)
+for b in batches: labels_page(b)
 lis=""
 if batches:
     lis+='<h2 id="plans">Meal-prep plans</h2><ul class="plans">'+"".join(

@@ -9,6 +9,12 @@
   "sausage-broccoli-pasta",
   "sausage-artichoke-cavatappi"
  ],
+ "days": [
+  "Mon",
+  "Tue",
+  "Wed",
+  "Thu"
+ ],
  "highlights": [
   "Raw meat is seasoned and bagged on its own, never packed with cooked food",
   "Pasta and orzo cook fresh at dinner, never ahead",
