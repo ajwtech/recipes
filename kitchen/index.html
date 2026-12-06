@@ -775,8 +775,8 @@ function start() {
   const build = () => {
     scene.clear();
     scene.fog = new THREE.Fog(M.bg, 5200, 16000); scene.background = M.bg;
-    scene.add(new THREE.HemisphereLight(0xffffff, M.dark_ ? 0x1c1712 : 0xb9ad9c, M.dark_ ? .55 : 1.1));
-    const sun = new THREE.DirectionalLight(0xfff1dc, M.dark_ ? .9 : 1.3); sun.position.set(-2000, 3000, 2500); scene.add(sun);
+    scene.add(new THREE.HemisphereLight(0xfff4e6, M.dark_ ? 0x2a221a : 0xb9ad9c, M.dark_ ? 1.05 : 1.2));
+    const sun = new THREE.DirectionalLight(0xfff1dc, M.dark_ ? 1.1 : 1.3); sun.position.set(-2000, 3000, 2500); scene.add(sun);
     // floor, walls, ceiling line
     const fl = new THREE.Mesh(new THREE.PlaneGeometry(X * 2, Z * 2 + 2000), M.floor); fl.rotation.x = -Math.PI / 2; fl.position.set(0, FLOOR, 1000); scene.add(fl);
     const wall = (w, x, z, ry) => { const o = new THREE.Mesh(new THREE.PlaneGeometry(w, H), M.wall); o.position.set(x, FLOOR + H / 2, z); o.rotation.y = ry; scene.add(o); };
@@ -789,6 +789,17 @@ function start() {
     box(cw + 30, 40, cd + 30, c0 + cw / 2, TOP - 20, -Z + cd / 2 + 15, M.top);
     for (let x = c0 + 760; x < X - 200; x += 760) if (Math.abs(x - STOVE) > 560) box(6, ch - 140, 4, x, FLOOR + ch / 2 - 10, -Z + cd + 2, M.top, false);
     for (let x = c0 + 500; x < X - 300; x += 900) if (Math.abs(x - STOVE) > 900) box(860, 620, 300, x, TOP + 900, -Z + 150);
+    // warm light under the upper cabinets, and pendants over the island
+    const warm = new THREE.MeshBasicMaterial({ color: 0xffd9a8 });
+    for (let x = c0 + 500; x < X - 300; x += 900) if (Math.abs(x - STOVE) > 900) box(820, 8, 30, x, TOP + 586, -Z + 290, warm, false);
+    const strip = new THREE.PointLight(0xffcf96, M.dark_ ? 1.1 : .7, 2400, 0); strip.position.set(-300, TOP + 520, -Z + 500); scene.add(strip);
+    const strip2 = new THREE.PointLight(0xffcf96, M.dark_ ? .9 : .5, 2200, 0); strip2.position.set(STOVE - 200, TOP + 700, -Z + 600); scene.add(strip2);
+    [-700, 0, 700].forEach(dx => {
+      box(4, 900, 4, dx, TOP + 1450, 300, M.dark, false);
+      const sh = new THREE.Mesh(new THREE.CylinderGeometry(70, 170, 160, 32, 1, true), M.dark); sh.position.set(dx, TOP + 930, 300); scene.add(sh);
+      const b = new THREE.Mesh(new THREE.SphereGeometry(46, 16, 12), warm); b.position.set(dx, TOP + 880, 300); scene.add(b);
+    });
+    const pend = new THREE.PointLight(0xffd2a0, M.dark_ ? 1.3 : .8, 2600, 0); pend.position.set(0, TOP + 820, 300); scene.add(pend);
     // pantry: tall shelving at back-left, with jars and boxes
     box(1100, 2200, 520, -X + 560, FLOOR + 1100, -Z + 260);
     for (let i = 0; i < 4; i++) {
@@ -830,7 +841,7 @@ function start() {
     // island in the middle, low, so it never hides a screen
     box(2400, 700, 900, 0, FLOOR + 350, 300, M.cab); box(2460, 40, 960, 0, FLOOR + 720, 300, M.top);
     // the soft light at the live station
-    glow = new THREE.PointLight(css('--acc'), 0, 2600, 1.6); scene.add(glow);
+    glow = new THREE.PointLight(css('--acc'), 0, 2200, 0); scene.add(glow);
     if (ST) place();
   };
   let glow;
@@ -838,10 +849,10 @@ function start() {
   // ---------- stations ----------
   // n = the wall normal the screen faces; p = screen centre on the floor plan; side = where the camera stands from.
   const ST = {
-    shop: { name: 'Pantry', p: [-1950, -Z + 700], n: [0, 1] },
+    shop: { name: 'Pantry', p: [-2100, -Z + 700], n: [0, 1] },
     prep: { name: 'Prep counter', p: [-150, -Z + 700], n: [0, 1] },
-    cook: { name: 'Stove', p: [1650, -Z + 700], n: [0, 1] },
-    pull: { name: 'Fridge', p: [X - 700, -Z + 1900], n: [-1, 0] },
+    cook: { name: 'Stove', p: [1850, -Z + 700], n: [0, 1] },
+    pull: { name: 'Fridge', p: [X - 900, -Z + 1450], n: [-1, 0] },
     glance: { name: 'Calendar', p: [-X + 700, -900], n: [1, 0] },
     changes: { name: 'Board', p: [-X + 700, 1400], n: [1, 0] },
     done: { name: 'Table', p: [X - 700, 900], n: [-1, 0] }
@@ -870,8 +881,8 @@ function start() {
   const size = () => {
     const W = innerWidth, Hh = innerHeight;
     hud = Math.round($('.wrap').getBoundingClientRect().height);
-    SW = Math.round(Math.min(1240, W - Math.max(180, W * .2)));
-    SH = Math.max(380, Math.round(Hh - hud - 28));
+    SW = Math.round(Math.min(1120, Math.max(680, W * .6)));
+    SH = Math.max(380, Math.round((Hh - hud) * .78));
     screen.style.width = SW + 'px'; screen.style.height = SH + 'px';
     for (const k in signs) { signs[k].el.style.width = Math.min(SW, 980) + 'px'; }
     gl.setPixelRatio(Math.min(devicePixelRatio || 1, 1.75)); gl.setSize(W, Hh, false); css3.setSize(W, Hh);
@@ -889,7 +900,8 @@ function start() {
   // the camera pose that shows a station's screen at exactly 1:1, just under the HUD
   const poseFor = k => {
     const s = ST[k], d = P(), [nx, nz] = s.n;
-    const p = new THREE.Vector3(s.pos.x + nx * d, s.pos.y + hud / 2, s.pos.z + nz * d);
+    const dy = hud + 18 + SH / 2 - innerHeight / 2; // put the screen just under the HUD, the counter showing below it
+    const p = new THREE.Vector3(s.pos.x + nx * d, s.pos.y + dy, s.pos.z + nz * d);
     const q = new THREE.Quaternion().setFromEuler(new THREE.Euler(0, s.ry, 0));
     return { p, q };
   };
@@ -918,8 +930,8 @@ function start() {
     // the screen moves to the live station; that station's sign hides
     scrObj.position.copy(ST[m].pos); scrObj.rotation.set(0, ST[m].ry, 0);
     for (const k in signs) signs[k].el.classList.toggle('here', k === m);
-    glow.color.copy(css('--acc')); glow.position.set(ST[m].pos.x + ST[m].n[0] * 500, TOP + 600, ST[m].pos.z + ST[m].n[1] * 500); glow.intensity = 1.4;
-    if (view !== 'station') { dirty = true; return; }
+    glow.color.copy(css('--acc')); glow.position.set(ST[m].pos.x + ST[m].n[0] * 500, TOP + 600, ST[m].pos.z + ST[m].n[1] * 500); glow.intensity = M.dark_ ? .9 : .6;
+    if (view !== 'station') { if (changed && !snap) { setView('station'); return; } dirty = true; return; }
     const to = poseFor(m);
     if (snap || !changed && !fly) { cam.position.copy(to.p); cam.quaternion.copy(to.q); fly = null; screen.classList.remove('moving'); dirty = true; }
     else flyTo(to);
