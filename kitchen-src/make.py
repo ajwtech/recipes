@@ -1,0 +1,122 @@
+# Builds kitchen/index.html (flat Kitchen Live) from page.html + core.js + flat.js + tour.js.
+import json, re, hashlib, time, os, sys
+K = os.path.dirname(os.path.abspath(__file__)); R = os.path.dirname(K)
+rd = lambda f: open(os.path.join(K, f)).read()
+p = rd('page.html'); core = rd('core.js'); flat = rd('flat.js'); tour = rd('tour.js'); live = rd('live.js')
+def rep(s, a, b, cnt=1):
+    assert a in s, ('missing', a[:90]); return s.replace(a, b, cnt)
+
+# ---------- refined look: quiet palette, serif display, no emoji ----------
+p = rep(p, 'family=Unbounded:wght@500;700&family=Manrope:wght@400;600;800', 'family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600')
+p = p.replace('Unbounded', "'Instrument Serif'").replace('Manrope', 'Inter')
+p = rep(p, '--gold:light-dark(#b7791f,#f4b942);--tom:light-dark(#d9381c,#ff5a36);--bas:light-dark(#1f8a4c,#5ccf8a);--ice:light-dark(#1f78b8,#7cc8ff);--teal:light-dark(#0d7680,#4fc3cf)',
+          '--gold:light-dark(#8a6a2f,#d8b878);--tom:light-dark(#9a4a36,#d99a84);--bas:light-dark(#4d6b55,#a9c4ae);--ice:light-dark(#4a6680,#a8c0d6);--teal:light-dark(#3f6b6e,#9cc3c4)')
+p = rep(p, '--bg:light-dark(#ffffff,#120f0d)', '--bg:light-dark(#fbfaf7,#0e0d0c)')
+REFINED = '''
+/* refined: restrained colour, serif display, quiet motion */
+h1,h2,h3,.disp{font-weight:400;letter-spacing:-.01em;line-height:1.08}
+h1{font-size:clamp(34px,5vw,56px)}
+button{font-weight:500;border-radius:999px;transition:border-color .5s,background .5s,color .5s}
+button.pri{color:light-dark(#fbfaf7,#0e0d0c)}
+.panel{border-radius:18px}
+.nm{font-weight:500}.g{font-weight:600}
+.aura{opacity:.55;transition:background 1.6s ease}
+.order dl{margin:6px 0 4px;display:grid;gap:8px}.order dl div{display:flex;gap:12px;align-items:baseline}
+.order dt{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--mut);width:84px;flex:none}.order dd{margin:0}
+.order dd span{display:block;font-size:14px;color:var(--mut)}
+.it.ro{cursor:default;opacity:.8}
+.lede{color:var(--mut);max-width:62ch;margin:0 0 18px}
+'''
+p = rep(p, '</style>', rd('demo.css') + REFINED + '</style>')
+p = p.replace('🎙', 'Speak')
+p = rep(p, "Ask: “what did Theo change”, “what's left to buy”, “cook Wednesday”", "Ask: “what's left to unpack”, “prep day”, “cook Wednesday”")
+p = rep(p, '<p class="foot" id="foot"></p>', '<p class="foot" id="foot"></p>\n<div class="tour" id="tour" role="region" aria-label="Guided tour" hidden></div>')
+
+# ---------- flat view script edits ----------
+f = flat
+f = rep(f, "const nD=D.dinners.length,J=[['Live',null],['Shopping',S6(9)],['Prep day',S6(13)]];if(nD){J.push([dname(0).slice(0,3)+' dinner',dD(0,17.75)]);if(nD>1)J.push([dname(0).slice(0,3)+' pull',dD(0,19.75)]);if(nD>2)J.push([dname(2).slice(0,3)+' dinner',dD(2,17.75)]);J.push(['Week done',dD(nD-1,20)])}", "const J=jumps();")
+f = rep(f, "function render(){const m=cur();", "function render(){if(!D.dinners.length)return renderEmpty();const m=cur();")
+f = rep(f, "c.querySelector('span').textContent=MODE==='demo'?'Demo household':S.live?`Live sheet · ${fmtT(S.at)}`:(S.err?S.err:'Connecting…');",
+          "c.querySelector('span').textContent=MODE==='demo'?'Demo household':S.live?`Your sheet · ${fmtT(S.at)}`:(S.err?'Sheet not reachable':'Connecting…');")
+# shop view -> orders
+i0 = f.index('shop(){'); i1 = f.index('prep(){')
+SHOP = r'''shop(){const O=orders(),L=O.list;const open=L.filter(o=>!o.done),items=L.filter(o=>o.done).flatMap(o=>o.items),un=items.filter(r=>!gotIt(r)).length;
+ const ro=r=>`<div class="it ro"><span><span class="nm">${esc(r.g('Item'))}</span> <span class="g">${esc(r.g('Amount'))}</span><span class="sub">${esc(r.g('Brand and product')||r.g('Used in'))}</span></span></div>`;
+ const card=o=>{const n=o.items.length,u=o.items.filter(gotIt).length,w=o.row&&S.pending.has('Orders'+o.row.r);
+  return `<section class="panel lane order"><h3>${esc(o.store)}<small>${n} item${n===1?'':'s'}${o.total?' · '+esc(o.total):''}</small></h3>
+  <dl>${o.pay?`<div><dt>Card</dt><dd>${esc(o.pay)}${o.why?`<span>${esc(o.why)}</span>`:''}</dd></div>`:''}${o.delivery?`<div><dt>Delivery</dt><dd>${esc(o.delivery)}</dd></div>`:''}</dl>
+  ${o.tracked?`<div class="ctl"><button class="${o.done?'':'pri'}" data-order="${o.row.r}" ${w?'disabled':''} aria-pressed="${o.done}">${o.done?`Checked out${o.by?' by '+esc(o.by):''} ✓`:'I checked out'}</button>${o.link&&!o.done?`<a href="${esc(o.link)}" target="_blank" rel="noopener">Open the cart</a>`:''}</div>`:''}
+  <div class="sec">${o.done?`Unpack · ${u} of ${n}`:'In the cart'}</div><div class="bar"><i style="width:${n?u/n*100:0}%"></i></div>
+  ${o.items.filter(r=>!(S.miss&&gotIt(r))).map(r=>o.done?item('Groceries',r,'Got it','Got by',r.g('Item'),r.g('Amount'),r.g('Brand and product')||r.g('Used in')):ro(r)).join('')}</section>`};
+ const pan=O.pantry.length?`<section class="panel lane"><h3>Already on hand<small>${O.pantry.length}</small></h3><div class="sm mut">Not ordered. Tick each one once you've checked it's in the kitchen.</div>${O.pantry.filter(r=>!(S.miss&&gotIt(r))).map(r=>item('Groceries',r,'Got it','Got by',r.g('Item'),r.g('Amount'),r.g('Used in'))).join('')}</section>`:'';
+ const title=open.length?(open.length===1?`The ${open[0].store} cart is ready to check out`:`${open.length} carts are ready to check out`):un?`${un} thing${un===1?'':'s'} still to unpack`:'Everything is unpacked';
+ return{title,sub:`${D.batch} · groceries for the week of ${D.week}`,
+ x:`<button id="miss" aria-pressed="${S.miss}">${S.miss?'Show everything':'Only what is left'}</button>`,
+ html:`<p class="lede">${open.length?'The carts are filled and the card for each store is picked. Check out each one, then tick it here.':'The orders are placed. As each delivery arrives, tick items as you put them away.'}</p><div class="grid3">${L.map(card).join('')}${pan}</div>`}},
+'''
+f = f[:i0] + SHOP + f[i1:]
+f = rep(f, "grocery items aren't checked in yet. <a href=\"#\" data-go=\"shop\">See them</a>", "grocery items aren't unpacked yet. <a href=\"#\" data-go=\"shop\">See them</a>")
+f = rep(f, "${['Groceries','Prep day','Dinners'].map(", "${['Orders','Groceries','Prep day','Dinners'].filter(tb=>S.tabs[tb]).map(")
+f = rep(f, '🔊 Read it', 'Read aloud'); f = rep(f, '🎙 Hands-free', 'Hands-free')
+f = rep(f, "if(b.dataset.go){e.preventDefault();apply({mode:b.dataset.go,miss:true});return}", "if(b.dataset.go){e.preventDefault();S.miss=true;apply({mode:b.dataset.go});return}\n if(b.dataset.order){const row=tbl('Orders').rows.find(x=>x.r==b.dataset.order);if(row)await tick('Orders',row,'Checked out','Checked out by','Checked out '+row.g('Store'));return}")
+f = rep(f, "case 'moved':{const i=cur().day,r=dinRow(i+1),t=tbl('Dinners'),ni=t.ix('Notes');if(!r||ni<0)break;const old=String(r.c[ni]||'');const d=new Date();await setCells('Dinners',r,[t.ix('Date'),t.ix('Dinner')],[[ni,(old?old+' · ':'')+`Meat moved to fridge (${S.who}, ${fmtT(d.getTime())})`]],'Moved meat for '+D.dinners[i+1].name);break}",
+          "case 'moved':await markMoved(cur().day+1);break;\n  case 'reset':demoReset();break;case 'tourbtn':TOUR.on?tourStop():tourStart();break;case 'tnext':tourGo(TOUR.i+1);break;case 'tprev':tourGo(TOUR.i-1);break;\n  case 'partner':PART.on=!PART.on;drawTour();toast(PART.on?OTHER()+'’s ticks will arrive live':'Partner ticks paused');break;\n  case 'su-save':{const m=saveCfg($('#su-url').value,$('#su-key').value,$('#su-names').value);$('#su-msg').textContent=m;break}\n  case 'su-demo':useDemo();break;case 'su-link':{const l=cfgLink();if(!l){$('#su-msg').textContent='Connect first, then copy the link.';break}try{await navigator.clipboard.writeText(l);$('#su-msg').textContent='Link copied. Open it on the other phone once; it remembers.'}catch(err){$('#su-msg').textContent=l}break}")
+f = f.replace("$('#tbox').innerHTML=''", "{const tb=$('#tbox');if(tb)tb.innerHTML=''}")
+BOOT = r'''
+function renderEmpty(){document.body.dataset.mode='shop';const c=$('#conn');c.classList.toggle('on',false);c.querySelector('span').textContent=S.err?'Sheet not reachable':'Connecting…';
+ $('#whoseg').innerHTML=NAMES.map((w,k)=>`<button data-who="${k}" aria-pressed="${S.who===w}">${esc(w)}</button>`).join('');
+ $('#title').textContent=S.err?'Your sheet did not answer':'Opening your kitchen…';$('#sub').textContent=S.err||'';$('#headx').innerHTML='';$('#jumps').innerHTML='';
+ $('#stage').innerHTML=S.err?`<section class="panel"><p>${esc(S.err)}</p><div class="ctl"><button class="pri" id="refresh">Try again</button><button id="connect">Sheet settings</button></div></section>`:'';$('#foot').innerHTML=''}
+function openSetup(){const d=$('#setup');$('#su-url').value=CFG?.url||'';$('#su-key').value=CFG?.key||'';$('#su-names').value=(CFG?.names||[]).join(', ');$('#su-msg').textContent='';$('#su-link').hidden=!CFG;$('#su-demo').hidden=MODE==='demo';d.showModal()}
+HOOK.render=render;HOOK.toast=toast;HOOK.onPartner=()=>flash('#conn');
+HOOK.onWeek=()=>{const b=$('#bands');if(b)b.innerHTML='';document.querySelectorAll('#rib .ev').forEach(e=>e.remove())};
+setInterval(()=>{if(S.timer)drawTimer()},1000);
+if(dict){$('#askmic').hidden=false;
+ dict.onPartial(({text})=>{if(micFor==='ask')$('#ask').value=text});
+ dict.onFinal(({text})=>{if(micFor==='ask'){$('#ask').value='';micFor=null;dict.stop();ask(text)}else if(micFor==='cook')cookCmd(text)});
+ dict.onState(({state})=>{$('#askmic').classList.toggle('live',state==='listening'&&micFor==='ask');if(state==='idle'&&micFor){micFor=null;render()}})}
+if(MODE==='demo')document.body.classList.add('demo');
+renderEmpty();bootData().then(()=>{if(MODE==='demo')tourBoot()});
+setInterval(()=>{if(S.tset==null&&!S.view&&D.dinners.length)render()},60000);
+'''
+# tour: drop its own partner code (core has it), rewrite captions for orders
+t = tour[tour.index('/* ---------- guided tour'):]
+t = t.replace("const TOUR={on:false,i:0,tm:null};", "const TOUR={on:false,i:0,tm:null};function flash(sel){const e=document.querySelector(sel);if(!e)return;e.classList.remove('flash');void e.offsetWidth;e.classList.add('flash')}")
+S0 = t.index('const STEPS=['); S1 = t.index('function drawTour')
+t = t[:S0] + r'''const STEPS=[
+ {cap:'One screen that changes with the week. It shows what matters now, and nothing else.',d:5200,go:async()=>{J(0)();}},
+ {cap:'Saturday night the household’s assistant has filled a cart at each store and picked the card that pays best there.',d:6400,go:async()=>{J(1)();}},
+ {cap:'Check out each cart and tick it here. The other person sees it at once.',d:5600,go:async()=>{clickSel('[data-order]:not([aria-pressed=true])')()}},
+ {cap:'Sunday morning the deliveries arrive. Tick things as they go into the fridge. Theo is unpacking too.',d:6400,go:async()=>{clickSel('[data-order]:not([aria-pressed=true])')();await nap(1400);clickSel('[data-tick]:not(.on)')();await nap(1600);await partnerTick(true)}},
+ {cap:'Sunday afternoon it becomes the prep line. Each step, one at a time, ticked as it is done.',d:6800,go:async()=>{J(2)();await nap(1500);clickSel('[data-pdone]')();await nap(1600);await partnerTick(true)}},
+ {cap:'At dinner it is a hands-free cook view: the numbered bags for each step, a timer and read-aloud.',d:7200,go:async()=>{J(3)();await nap(2600);clickSel('[data-cv="1"]')()}},
+ {cap:'After dinner it says which frozen bag moves to the fridge for tomorrow.',d:5200,go:async()=>{J(4)()}},
+ {cap:'Ask it anything. “What did Theo change?” builds that view from every tick.',d:7400,go:typeAsk('what did Theo change')},
+ {cap:'By Thursday night it is a quiet recap of the week. That is the tour.',d:5600,go:async()=>{J(6)()}}];
+''' + t[S1:]
+t = t.replace('▶ Play the tour', 'Play the tour')
+t = t.replace("function tourStart(){TOUR.on=true;", "function tourStart(){TOUR.on=true;window.TOUR_ON=true;").replace("function tourStop(){TOUR.on=false;", "function tourStop(){TOUR.on=false;window.TOUR_ON=false;")
+t = t.replace("b.hidden=MODE!=='demo';", "b.hidden=MODE!=='demo';").replace("A made-up household, Jules and Theo,", "A made-up household,")
+# assemble
+import glob
+menu = json.load(open(os.path.join(R, 'menu.json'))); RECIPES = {}
+for bf in sorted(glob.glob(os.path.join(R, 'data/batches/*.json'))):
+    b = json.load(open(bf))
+    for slug, k in b['kits'].items():
+        r = json.load(open(os.path.join(R, 'data', slug + '.json')))
+        m = next((v for v in menu['days'].values() if v.get('url', '').rstrip('/').endswith('/' + slug)), {})
+        RECIPES[slug] = dict(name=r['name'], url='https://ajwtech.github.io/recipes/' + slug + '/', desc=r['description'], parts=k['parts'], steps=k['steps'],
+            boost=(r.get('boost') or {}).get('how', ''), kcal=m.get('perServing', {}).get('kcal'), pro=m.get('perServing', {}).get('pro'),
+            bkcal=m.get('boost', {}).get('perServing', {}).get('kcal'), bpro=m.get('boost', {}).get('perServing', {}).get('pro'))
+pack = {'recipes': RECIPES, 'demo': json.load(open(os.path.join(K, 'demo.json')))}
+data = json.dumps(pack, separators=(',', ':'), ensure_ascii=False).replace('<', '\\u003c')
+s0 = p.index('<script id="data"'); s1 = p.index('</script>', p.index('<script>', s0)) + len('</script>')
+script = f'<script id="data" type="application/json">{data}</script>\n<script>\n{core}\n{f}\n{t}\n{BOOT}\n</script>\n<script>{live}</script>'
+out = p[:s0] + script + p[s1:]
+for bad in ('Adam', 'Morgan', 'Wheeler', 'mamerritt', 'claude.use', 'mcp.'):
+    assert bad not in out, bad
+dst = os.path.join(R, 'kitchen'); os.makedirs(dst, exist_ok=True)
+open(os.path.join(dst, 'index.html'), 'w').write(out)
+note = sys.argv[1] if len(sys.argv) > 1 else 'update'
+json.dump({'stamp': hashlib.sha1(out.encode()).hexdigest()[:12], 'at': int(time.time()*1000), 'note': note}, open(os.path.join(dst, 'build.json'), 'w'))
+print('kitchen ok', len(out))

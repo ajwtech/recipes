@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Kitchen Live</title>
+<meta name="description" content="A meal-prep screen that reshapes itself around the week: shopping, prep day, cook night and what changed.">
+<meta name="color-scheme" content="light dark">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700&family=Manrope:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday, playful-serious: a kitchen that rearranges itself around the hour
+   IDEA a pass-through kitchen display: the week is a heat ribbon, the screen becomes whatever station is live
+   PICTURE the live station drawn large: store lanes, prep track, cook step with kit bubbles, freezer-to-fridge, a who-did-what meter
+   COLOUR cast-iron night or white day; parmesan gold, tomato, basil for done, freezer ice, change teal
+   TYPE Unbounded display + Manrope text
+   LAYOUT top: ask bar + week ribbon; below: one station filling the width; phones stack */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#120f0d);--ink:light-dark(#1b1512,#f6efe6);--mut:light-dark(#6b6058,#b3a698);--pan:light-dark(#f4f1ec,#1d1916);--pan2:light-dark(#ebe6de,#2a241f);--edge:light-dark(#ddd5ca,#3a322b);--gold:light-dark(#b7791f,#f4b942);--tom:light-dark(#d9381c,#ff5a36);--bas:light-dark(#1f8a4c,#5ccf8a);--ice:light-dark(#1f78b8,#7cc8ff);--teal:light-dark(#0d7680,#4fc3cf);--acc:var(--gold)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.5 Manrope,system-ui,sans-serif;overflow-x:clip;min-height:100%}
+body[data-mode=shop]{--acc:var(--gold)}body[data-mode=prep]{--acc:var(--bas)}body[data-mode=cook]{--acc:var(--tom)}body[data-mode=glance]{--acc:var(--gold)}body[data-mode=pull]{--acc:var(--ice)}body[data-mode=changes]{--acc:var(--teal)}body[data-mode=done]{--acc:var(--bas)}
+.aura{position:fixed;inset:-20vmax;z-index:-1;pointer-events:none;background:radial-gradient(40vmax 30vmax at 78% 8%,color-mix(in srgb,var(--acc) 26%,transparent),transparent 70%),radial-gradient(36vmax 28vmax at 8% 92%,color-mix(in srgb,var(--acc) 14%,transparent),transparent 70%);transition:background .8s}
+.wrap{max-width:1240px;margin:0 auto;padding:16px max(4vw,16px) 48px}
+h1,h2,h3,.disp{font-family:Unbounded,Manrope,sans-serif;letter-spacing:-.02em;line-height:1.05;margin:0}
+button{font:inherit;color:inherit;cursor:pointer;border:1px solid var(--edge);background:var(--pan);border-radius:14px;min-height:44px;padding:8px 16px;font-weight:600}
+button:hover{border-color:var(--acc)}button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+button.pri{background:var(--acc);color:light-dark(#fff,#120f0d);border-color:transparent}
+button:disabled{opacity:.5;cursor:default}
+a{color:var(--acc)}
+.top{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.mark{font-family:Unbounded;font-weight:700;font-size:18px;margin-right:auto}.mark span{color:var(--acc)}
+.pill{display:inline-flex;align-items:center;gap:8px;font-size:14px;color:var(--mut);border:1px solid var(--edge);border-radius:99px;padding:6px 12px;white-space:nowrap}
+.dot{width:9px;height:9px;border-radius:50%;background:var(--mut)}.pill.on .dot{background:var(--bas);box-shadow:0 0 0 4px color-mix(in srgb,var(--bas) 25%,transparent)}
+.seg{display:inline-flex;border:1px solid var(--edge);border-radius:14px;overflow:hidden}.seg button{border:0;border-radius:0;background:transparent;min-height:40px}.seg button[aria-pressed=true]{background:var(--acc);color:light-dark(#fff,#120f0d)}
+.ask{margin:18px 0 12px;display:flex;gap:8px;background:var(--pan);border:1px solid var(--edge);border-radius:20px;padding:8px}
+.ask input{flex:1;border:0;background:transparent;color:var(--ink);font:16px Manrope;padding:8px 10px;min-height:44px}.ask input:focus{outline:none}
+.ask:focus-within{border-color:var(--acc);box-shadow:0 0 0 4px color-mix(in srgb,var(--acc) 18%,transparent)}
+.mic{width:44px;padding:0;border-radius:50%}.mic.live{background:var(--tom);color:#fff;border-color:transparent;animation:pulse 1.2s infinite}
+@keyframes pulse{50%{box-shadow:0 0 0 10px color-mix(in srgb,var(--tom) 0%,transparent),0 0 0 4px color-mix(in srgb,var(--tom) 40%,transparent)}}
+.say{margin:0 0 12px;padding:12px 16px;border-left:3px solid var(--acc);background:var(--pan);border-radius:0 14px 14px 0;font-size:15px}
+.rib{position:relative;margin:4px 0 6px}
+.rib .bands{display:flex;height:34px;border-radius:12px;overflow:hidden;border:1px solid var(--edge)}
+.rib .bands i{display:block;height:100%}
+.rib .days{display:flex;font-size:13px;color:var(--mut);margin-top:4px}.rib .days span{flex:1;padding-left:4px;border-left:1px solid var(--edge)}
+.rib input{position:absolute;left:0;top:0;width:100%;height:34px;margin:0;opacity:0;cursor:ew-resize}
+.rib .now{position:absolute;top:-6px;height:46px;width:3px;background:var(--ink);border-radius:3px;pointer-events:none;transition:left .25s}
+.rib .now b{position:absolute;top:-24px;left:50%;transform:translateX(-50%);white-space:nowrap;font-size:13px;background:var(--ink);color:var(--bg);padding:2px 8px;border-radius:8px}
+.rib .ev{position:absolute;top:12px;width:10px;height:10px;border-radius:50%;margin-left:-5px;border:2px solid var(--bg);pointer-events:none}
+.jumps{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0 22px}.jumps button{min-height:36px;padding:4px 12px;font-size:14px;border-radius:99px}
+.jumps button.cur{border-color:var(--acc);color:var(--acc)}
+.head{display:flex;align-items:end;gap:16px;flex-wrap:wrap;margin-bottom:18px}
+.head h1{font-size:clamp(30px,5vw,50px);text-wrap:balance;flex:1 1 420px}
+.head p{margin:6px 0 0;color:var(--mut)}
+.stage{view-transition-name:stage}
+.panel{background:var(--pan);border:1px solid var(--edge);border-radius:22px;padding:clamp(16px,2.4vw,28px)}
+.g{font-weight:800;color:var(--acc);white-space:nowrap}
+.mut{color:var(--mut)}.sm{font-size:14px}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+@media(max-width:900px){.grid3{grid-template-columns:minmax(0,1fr)}}
+/* shop */
+.ring{display:flex;gap:22px;align-items:center;flex-wrap:wrap;margin-bottom:16px}
+.ring svg{width:120px;height:120px;flex:none}
+.lane h3{font-size:20px;display:flex;justify-content:space-between;gap:8px}.lane h3 small{font:600 14px Manrope;color:var(--mut)}
+.bar{height:8px;background:var(--pan2);border-radius:8px;margin:10px 0 12px;overflow:hidden}.bar i{display:block;height:100%;background:var(--acc);transition:width .4s}
+.sec{font-size:13px;color:var(--mut);margin:12px 0 4px;font-weight:800}
+.it{display:flex;gap:12px;align-items:flex-start;width:100%;text-align:left;border:0;border-radius:12px;background:transparent;padding:8px;min-height:44px;font-weight:400}
+.it:hover{background:var(--pan2)}
+.box{flex:none;width:24px;height:24px;border-radius:8px;border:2px solid var(--edge);margin-top:2px;display:grid;place-items:center;font-size:15px;font-weight:800}
+.it.on .box{background:var(--bas);border-color:var(--bas);color:var(--bg)}.it.on .nm{text-decoration:line-through;color:var(--mut)}
+.it.wait{opacity:.55}
+.nm{font-weight:700}.it .sub{display:block;font-size:14px;color:var(--mut)}
+.by{font-size:12px;font-weight:800;color:var(--teal);margin-left:6px}
+/* prep */
+.track{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:6px;margin-bottom:18px}
+.stn{border:0;background:transparent;padding:0;text-align:left;font-weight:600;min-height:0}
+.stn i{display:block;height:10px;border-radius:6px;background:var(--pan2);overflow:hidden;margin-bottom:6px}.stn i b{display:block;height:100%;background:var(--bas)}
+.stn.raw i b{background:var(--tom)}.stn span{font-size:13px;color:var(--mut);display:block}
+.stn.cur span{color:var(--ink);font-weight:800}
+.big{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:16px}
+@media(max-width:760px){.big{grid-template-columns:minmax(0,1fr)}.track span{display:none}}
+.step h2{font-size:clamp(26px,3.6vw,40px);margin:8px 0 14px}
+.step .det{font-size:clamp(17px,1.6vw,20px);max-width:60ch}
+.note{padding:10px 14px;border-radius:12px;background:color-mix(in srgb,var(--acc) 14%,transparent);font-size:15px;margin-bottom:10px}
+.note.raw{background:color-mix(in srgb,var(--tom) 16%,transparent)}
+.ctl{display:flex;gap:8px;flex-wrap:wrap;margin-top:20px;align-items:center}
+.scrub{width:100%;accent-color:var(--acc);margin-top:18px;height:32px}
+.list{list-style:none;margin:0;padding:0}.list li{display:flex;gap:10px;padding:8px 0;border-bottom:1px solid var(--edge);font-size:15px}.list li:last-child{border:0}
+.list .k{flex:none;width:1.6em;color:var(--mut);font-variant-numeric:tabular-nums}
+.list li.dn{color:var(--mut);text-decoration:line-through}
+/* cook */
+.kit{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:18px}
+.bub{display:flex;gap:10px;align-items:center;padding:8px 14px 8px 8px;border-radius:99px;border:1px solid var(--edge);background:var(--pan);transition:transform .25s,border-color .25s,background .25s}
+.bub b{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:var(--pan2);font-family:Unbounded;font-size:15px;flex:none}
+.bub span{font-size:14px;line-height:1.25}.bub small{display:block;color:var(--mut);font-size:13px}
+.bub.hot{border-color:var(--tom);background:color-mix(in srgb,var(--tom) 14%,var(--pan));transform:translateY(-3px)}.bub.hot b{background:var(--tom);color:#fff}
+.cookstep{font-size:clamp(24px,3.4vw,38px);font-family:Unbounded;line-height:1.2;letter-spacing:-.01em;margin:6px 0 4px;text-wrap:pretty}
+.ref{display:inline-grid;place-items:center;width:1.25em;height:1.25em;border-radius:50%;background:var(--tom);color:#fff;font-size:.72em;vertical-align:.12em}
+.timer{display:flex;align-items:center;gap:14px}.timer svg{width:84px;height:84px;flex:none}
+.nut{display:flex;gap:22px;flex-wrap:wrap;font-size:15px;margin-top:16px}.nut b{font-family:Unbounded;font-size:22px;display:block}
+/* glance + done */
+.tile{border-radius:18px;padding:16px;border:1px solid var(--edge);background:var(--pan);display:flex;flex-direction:column;gap:6px}
+.tile.today{border-color:var(--acc);box-shadow:0 0 0 3px color-mix(in srgb,var(--acc) 22%,transparent)}
+.tile h3{font-size:17px;line-height:1.2}.tile .d{font-size:13px;font-weight:800;color:var(--acc)}
+.tiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:16px}
+@media(max-width:760px){.tiles{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.ok{color:var(--bas);font-weight:800}
+/* pull */
+.pull{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:16px;align-items:center}
+.fz{border-radius:22px;padding:22px;min-height:180px;display:flex;flex-direction:column;justify-content:space-between;border:2px solid var(--ice);background:color-mix(in srgb,var(--ice) 12%,var(--pan))}
+.fz.fr{border-color:var(--bas);background:color-mix(in srgb,var(--bas) 10%,var(--pan))}
+.fz h3{font-size:22px}
+.bag{align-self:flex-start;padding:10px 14px;border-radius:12px;background:var(--bg);border:1px dashed var(--ink);font-weight:800;font-size:15px}
+.arrow{font-family:Unbounded;font-size:40px;color:var(--ice)}
+@media(max-width:640px){.pull{grid-template-columns:minmax(0,1fr)}.arrow{transform:rotate(90deg);justify-self:center}}
+.fly{animation:fly 1.4s ease-out both}@keyframes fly{from{transform:translateX(-40px);opacity:0}to{transform:none;opacity:1}}
+/* changes */
+.meter{display:flex;height:44px;border-radius:14px;overflow:hidden;margin:12px 0 8px;background:var(--pan2)}
+.meter i{display:grid;place-items:center;font-size:14px;font-weight:800;color:var(--bg);transition:width .5s}
+.legend{display:flex;gap:16px;flex-wrap:wrap;font-size:14px}.legend span:before{content:"";display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;background:var(--c)}
+.feed li{align-items:baseline}.new{font-size:12px;font-weight:800;background:var(--teal);color:var(--bg);border-radius:6px;padding:1px 6px;margin-left:6px}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:14px;font-size:15px;max-width:90vw;z-index:5}
+.foot{margin-top:28px;font-size:13px;color:var(--mut)}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}::view-transition-group(*){animation:none!important}}
+::view-transition-old(stage){animation:.25s ease-in both vtout}::view-transition-new(stage){animation:.35s ease-out both vtin}
+@keyframes vtout{to{opacity:0;transform:scale(.98);filter:blur(4px)}}@keyframes vtin{from{opacity:0;transform:translateY(14px) scale(.985)}}
+dialog{border:1px solid var(--edge);border-radius:22px;background:var(--pan);color:var(--ink);max-width:560px;width:calc(100vw - 24px);padding:22px}
+dialog::backdrop{background:rgba(0,0,0,.55);backdrop-filter:blur(4px)}dialog label{display:block;font-size:14px;font-weight:600;margin:12px 0}
+dialog input{display:block;width:100%;margin-top:6px;font:16px Manrope,sans-serif;padding:10px 12px;border-radius:12px;border:1px solid var(--edge);background:var(--bg);color:var(--ink)}
+</style>
+</head>
+<body data-mode="shop">
+<div class="aura"></div>
+<div class="wrap">
+  <div class="top">
+    <a class="mark" href="../" style="text-decoration:none;color:inherit">Kitchen <span>Live</span></a>
+    <span class="pill" id="conn"><i class="dot"></i><span>Demo household</span></span>
+    <div class="seg" id="whoseg" role="group" aria-label="Who is using this">
+      
+    </div>
+  </div>
+  <form class="ask" id="askf">
+    <input id="ask" autocomplete="off" placeholder="Ask: “what did Theo change”, “what's left to buy”, “cook Wednesday”">
+    <button type="button" class="mic" id="askmic" aria-label="Speak your question" hidden>🎙</button>
+    <button class="pri" type="submit">Go</button>
+  </form>
+  <div id="say"></div>
+  <div class="rib" id="rib">
+    <div class="bands" id="bands"></div>
+    <input type="range" id="scrub" min="0" max="576" step="1" aria-label="Move through the week">
+    <div class="now" id="now"><b id="nowlbl"></b></div>
+    <div class="days" id="days"></div>
+  </div>
+  <div class="jumps" id="jumps"></div>
+  <div class="head"><div style="flex:1 1 420px"><h1 id="title"></h1><p id="sub"></p></div><div id="headx"></div></div>
+  <main class="stage" id="stage"></main>
+  <p class="foot" id="foot"></p>
+<dialog id="setup"><form method="dialog" id="setupf"><h2 style="font-size:22px">Connect your plan sheet</h2>
+<p class="sm mut">Paste the web app address and key from the setup steps on the <a href="../agents/#kitchen" target="_blank" rel="noopener">agents page</a>. They stay in this browser only.</p>
+<label>Web app address<input id="su-url" placeholder="https://script.google.com/macros/s/…/exec" autocomplete="off"></label>
+<label>Key<input id="su-key" autocomplete="off"></label>
+<label>Your names, as they should appear in the sheet (comma between)<input id="su-names" placeholder="Sam, Alex" autocomplete="off"></label>
+<p class="sm mut" id="su-msg"></p>
+<div class="ctl"><button type="button" class="pri" id="su-save">Connect</button><button type="button" id="su-demo">Use the demo instead</button><button type="button" id="su-link">Copy a link for another phone</button><button value="cancel">Close</button></div></form></dialog>
+</div>
+<script id="data" type="application/json">__DATA__</script>
+<script>
+{
+const PACK=JSON.parse(document.getElementById('data').textContent);const RECIPES=PACK.recipes,DEMO=PACK.demo;
+const DAY=86400000,DOWL=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'],MON3=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+const ymd=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+const label=d=>`${MON3[d.getMonth()]} ${d.getDate()}, ${d.getFullYear()}`,short=d=>`${DOW[d.getDay()]} ${MON3[d.getMonth()]} ${d.getDate()}`;
+let D={week:'',batch:'',dinners:[],snap:{}},MON=0,T0=0,MAXS=576;
+const $=s=>document.querySelector(s);
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const ls={get(k,d){try{const v=localStorage.getItem('wk_'+k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem('wk_'+k,JSON.stringify(v))}catch(e){}}};
+const STEP=15*60000;
+const DOW=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
+const CFG=ls.get('cfg',null);const NAMES=CFG?.names?.length?CFG.names:['Jules','Theo'];
+const S={tabs:{},live:false,err:'',at:null,who:NAMES.includes(ls.get('who',''))?ls.get('who'):NAMES[0],tset:null,view:null,prepIdx:null,cookStep:0,filter:'all',miss:false,timer:null,pending:new Set,say:''};
+let mcp=null,dict=null,tts=null,micFor=null,voiceOn=false;
+const isT=v=>v===true||String(v).toUpperCase()==='TRUE';
+const fmtT=t=>{const d=new Date(t);let h=d.getHours(),m=d.getMinutes();const ap=h<12?'AM':'PM';h=h%12||12;return `${DOW[d.getDay()]} ${h}${m?':'+String(m).padStart(2,'0'):''} ${ap}`};
+const hl=s=>esc(s).replace(/(\d+(?:\.\d+)?(?:\s\d\/\d)?\s?(?:g|kg|°C|minutes?))\b/g,'<span class="g">$1</span>');
+const now=()=>S.tset!=null?T0+S.tset*STEP:Date.now();
+const dinnerDate=d=>{const [y,m,dd]=d.date.split('-').map(Number);return new Date(y,m-1,dd)};
+const dayIdx=t=>{const d=new Date(t);return D.dinners.findIndex(x=>{const a=dinnerDate(x);return a.getFullYear()==d.getFullYear()&&a.getMonth()==d.getMonth()&&a.getDate()==d.getDate()})};
+/* ---------- sheet tables ---------- */
+function tbl(name){const v=S.tabs[name]||[[]];const head=v[0]||[];const rows=[];for(let i=1;i<v.length;i++){const c=v[i]||[];if(String(c[0]||'')!==D.week)continue;rows.push({r:i+1,c,g:h=>c[head.indexOf(h)]??''})}return{head,rows,ix:h=>head.indexOf(h)}}
+const dinRow=i=>tbl('Dinners').rows.find(r=>r.g('Dinner')===D.dinners[i].name)||tbl('Dinners').rows[i];
+const cooked=i=>{const r=dinRow(i);return r&&isT(r.g('Cooked'))};
+const moved=i=>{const r=dinRow(i);return r&&/meat (?:moved|in) (?:to )?(?:the )?fridge/i.test(r.g('Notes'))};
+/* ---------- mode from time + data ---------- */
+function autoMode(t){const d=new Date(t),h=d.getHours()+d.getMinutes()/60;const sun=MON-DAY,mon=MON;
+ if(t<sun+11*3600000)return{mode:'shop'};if(t<mon)return{mode:'prep'};
+ const i=dayIdx(t);if(i<0)return{mode:'done'};
+ if(h<15)return{mode:'glance',day:i};
+ const late=h>=19.5||(h>=17&&cooked(i));
+ if(!late)return{mode:'cook',day:i};
+ return i<D.dinners.length-1?{mode:'pull',day:i}:{mode:'done'}}
+const cur=()=>S.view||autoMode(now());
+/* ---------- writes ---------- */
+const q=n=>/\s/.test(n)?`'${n}'`:n,L=i=>String.fromCharCode(65+i);
+function payloadValues(p){if(p==null)return null;if(typeof p==='string'){try{return payloadValues(JSON.parse(p))}catch(e){return null}}if(Array.isArray(p))return null;if(Array.isArray(p.values))return p.values;for(const k of ['result','data','content','structuredContent'])if(p[k]){const v=payloadValues(p[k]);if(v)return v}if(Array.isArray(p.content))for(const b of p.content){const v=payloadValues(b.text);if(v)return v}return null}
+async function readRange(range){const r=await mcp.callTool('Google Sheets','get_values',{spreadsheetId:D.sheetId,range},{cache:false});return payloadValues(r.payload??r)||[]}
+async function load(manual){if(!mcp){render();return}
+ try{const out={};for(const n of ['Dinners','Prep day','Groceries'])out[n]=await readRange(`${q(n)}!A1:Z300`);
+  if(!out.Groceries.length)throw{code:'empty',message:'The sheet came back empty'};
+  S.tabs=out;S.live=true;S.err='';S.at=Date.now()}
+ catch(e){S.live=false;S.err=errText(e)}
+ if(manual)toast(S.live?'Sheet refreshed':S.err);render()}
+function errText(e){const c=e&&e.code;return({needs_reauth:'Reconnect Google Sheets in claude.ai Settings, Connectors',server_not_connected:'Add the Google Sheets connector in claude.ai Settings, Connectors',approval_required:'Allow this page to use Google Sheets (press Connect)',not_in_manifest:'Google Sheets is turned off for this page',selection_required:'Pick which Google Sheets connector to use',server_unavailable:'Google Sheets did not answer; try Refresh'})[c]||(e&&e.message)||'Could not read the sheet'}
+async function setCells(tab,row,keyCols,edits,label){
+ if(!S.live){toast('Read-only right now: connect the sheet to save ticks');return false}
+ const id=tab+row.r;if(S.pending.has(id))return false;S.pending.add(id);render();
+ try{const fresh=(await readRange(`${q(tab)}!A${row.r}:Z${row.r}`))[0]||[];
+  if(keyCols.some(k=>String(fresh[k]??'')!==String(row.c[k]??''))){toast('That row moved in the sheet. Refreshing first.');await load();return false}
+  for(const [col,val] of edits)await mcp.callTool('Google Sheets','update_values',{spreadsheetId:D.sheetId,range:`${q(tab)}!${L(col)}${row.r}`,values:[[val]]},{cache:false});
+  for(const [col,val] of edits)row.c[col]=val;
+  const h=ls.get('hist',[]);h.unshift({t:Date.now(),who:S.who,label});ls.set('hist',h.slice(0,60));
+  return true}
+ catch(e){toast('Not saved: '+errText(e));return false}
+ finally{S.pending.delete(id);render()}}
+async function tick(tab,row,tickH,byH,label){const t=tbl(tab),ti=t.ix(tickH),bi=t.ix(byH);if(ti<0)return;const on=!isT(row.c[ti]);
+ const edits=[[ti,on]];if(bi>=0)edits.push([bi,on?S.who:'']);
+ const keys=[0,1,2].filter(k=>k!==ti&&k!==bi);await setCells(tab,row,keys,edits,(on?'':'Unticked ')+label)}
+/* ---------- render ---------- */
+function setView(v,keepTime){S.view=v;if(!keepTime&&v&&v.t!=null)S.tset=v.t;morph()}
+function morph(){if(document.startViewTransition&&!matchMedia('(prefers-reduced-motion:reduce)').matches)document.startViewTransition(render);else render()}
+function render(){const m=cur();document.body.dataset.mode=m.mode;
+ const c=$('#conn');c.classList.toggle('on',S.live);c.querySelector('span').textContent=MODE==='demo'?'Demo household':S.live?`Live sheet · ${fmtT(S.at)}`:(S.err?S.err:'Connecting…');
+ $('#whoseg').innerHTML=NAMES.map((w,k)=>`<button data-who="${k}" aria-pressed="${S.who===w}">${esc(w)}</button>`).join('');
+ renderRibbon();$('#say').innerHTML=S.say?`<div class="say">${S.say}</div>`:'';
+ const v=VIEWS[m.mode](m);$('#title').textContent=v.title;$('#sub').textContent=v.sub||'';$('#headx').innerHTML=v.x||'';
+ const keep=document.activeElement&&document.activeElement.id==='pscrub'?document.activeElement:null;$('#stage').innerHTML=v.html;
+ if(keep){const nu=$('#pscrub');if(nu){keep.max=nu.max;keep.value=nu.value;nu.replaceWith(keep)}}
+ $('#foot').innerHTML=MODE==='demo'?`A made-up household on a sample week. <button id="connect" style="min-height:32px;padding:2px 10px">Connect your own sheet</button> <button id="reset" style="min-height:32px;padding:2px 10px">Reset the demo</button>`:`Ticks save to your sheet as ${esc(S.who)}. <button id="refresh" style="min-height:32px;padding:2px 10px">Refresh</button> <button id="connect" style="min-height:32px;padding:2px 10px">Sheet settings</button>`;
+ if(v.after)v.after()}
+function renderRibbon(){const t=now(),pos=Math.max(0,Math.min(MAXS,(t-T0)/STEP));
+ if(!$('#bands').childElementCount){let b='',last=null,start=0;for(let s=0;s<=MAXS;s++){const md=s<MAXS?autoMode(T0+s*STEP).mode:null;if(md!==last){if(last)b+=`<i style="width:${(s-start)/MAXS*100}%;background:color-mix(in srgb,var(--${({shop:'gold',prep:'bas',cook:'tom',glance:'gold',pull:'ice',done:'bas'})[last]}) ${last==='glance'?22:last==='done'?30:70}%,transparent)" title="${last}"></i>`;last=md;start=s}}
+  $('#bands').innerHTML=b;$('#days').innerHTML=Array.from({length:Math.round(MAXS*STEP/DAY)},(_,k)=>{const x=new Date(T0+k*DAY);return `<span>${DOW[x.getDay()]} ${x.getDate()}${k===1?' · prep':''}</span>`}).join('');
+  let ev='';D.dinners.forEach(x=>{const a=dinnerDate(x).getTime()+18*3600000;ev+=`<i class="ev" style="left:${(a-T0)/STEP/MAXS*100}%;background:var(--tom)"></i>`});$('#rib').insertAdjacentHTML('beforeend',ev)}
+ $('#scrub').value=Math.round(pos);$('#now').style.left=`calc(${pos/MAXS*100}% - 1px)`;$('#nowlbl').textContent=(S.tset==null?'Now · ':'')+fmtT(t);
+ const nD=D.dinners.length,J=[['Live',null],['Shopping',S6(9)],['Prep day',S6(13)]];if(nD){J.push([dname(0).slice(0,3)+' dinner',dD(0,17.75)]);if(nD>1)J.push([dname(0).slice(0,3)+' pull',dD(0,19.75)]);if(nD>2)J.push([dname(2).slice(0,3)+' dinner',dD(2,17.75)]);J.push(['Week done',dD(nD-1,20)])}
+ $('#jumps').innerHTML=J.map(([l,v],i)=>`<button data-jump="${i}" class="${(v===S.tset&&!S.view)?'cur':''}">${l}</button>`).join('')+`<button data-ch="1" class="${cur().mode==='changes'?'cur':''}">What changed</button>`;
+ $('#jumps').J=J}
+const dt=(i,h)=>Math.round((MON+i*DAY+h*3600000-T0)/STEP),S6=h=>dt(-1,h);
+const dD=(i,h)=>{const x=D.dinners[i];return x?Math.round((dinnerDate(x).getTime()+h*3600000-T0)/STEP):dt(i,h)};
+const dname=i=>D.dinners[i]?DOWL[dinnerDate(D.dinners[i]).getDay()]:'';
+/* ---------- views ---------- */
+const VIEWS={
+shop(){const t=tbl('Groceries'),ti=t.ix('Got it');const rows=t.rows;const got=rows.filter(r=>isT(r.c[ti])).length;
+ const sl=[...new Set(rows.map(r=>r.g('Store')||'Other'))].filter(s=>s!=='Other');const top=sl.slice(0,2);const stores=[...top.map(s=>[s,'']),['Other','']];
+ const laneOf=r=>{const s=r.g('Store')||'Other';return top.includes(s)?s:'Other'};
+ const lane=([s,why])=>{const rs=rows.filter(r=>laneOf(r)===s);const g=rs.filter(r=>isT(r.c[ti])).length;let sec='',h='';
+  for(const r of rs){if(S.miss&&isT(r.c[ti]))continue;const se=r.g('Section');if(se!==sec){sec=se;h+=`<div class="sec">${esc(se)}</div>`}h+=item('Groceries',r,'Got it','Got by',r.g('Item'),r.g('Amount'),r.g('Brand and product')||r.g('Used in'))}
+  return `<section class="panel lane"><h3>${esc(s)}<small>${g} of ${rs.length}</small></h3>${why?`<div class="sm mut">${why}</div>`:''}<div class="bar"><i style="width:${rs.length?g/rs.length*100:0}%"></i></div>${h||'<p class="mut">Everything here is in hand.</p>'}</section>`};
+ const p=rows.length?got/rows.length:0,C=2*Math.PI*50;
+ return{title:got===rows.length?'Every ingredient is in hand':`${rows.length-got} things still to get or check in`,sub:`${D.batch} · groceries for the week of ${D.week}`,
+ x:`<button id="miss" aria-pressed="${S.miss}">${S.miss?'Show everything':'Only what is missing'}</button>`,
+ html:`<div class="ring"><svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="50" fill="none" stroke="var(--pan2)" stroke-width="12"/><circle cx="60" cy="60" r="50" fill="none" stroke="var(--acc)" stroke-width="12" stroke-linecap="round" stroke-dasharray="${C*p} ${C}" transform="rotate(-90 60 60)"/><text x="60" y="68" text-anchor="middle" font-family="Unbounded" font-size="24" fill="currentColor">${Math.round(p*100)}%</text></svg><div><div class="disp" style="font-size:22px">${got} of ${rows.length} checked in</div><div class="mut sm">Tap an item as it lands on the counter. Each store lane fills on its own.</div></div></div><div class="grid3">${stores.map(lane).join('')}</div>`}},
+prep(){const t=tbl('Prep day'),di=t.ix('Done');const steps=t.rows.filter(r=>r.g('Step')!=='Note');const notes={};t.rows.filter(r=>r.g('Step')==='Note').forEach(r=>notes[r.g('Stage')]=r.g('Details'));
+ const done=steps.filter(r=>isT(r.c[di])).length;if(S.prepIdx==null||S.prepIdx>=steps.length){const f=steps.findIndex(r=>!isT(r.c[di]));S.prepIdx=f<0?steps.length-1:f}
+ const s=steps[S.prepIdx];if(!s)return{title:'No prep steps in the sheet',html:''};
+ const stages=[...new Set(steps.map(r=>r.g('Stage')))];
+ const track=stages.map(st=>{const ss=steps.filter(r=>r.g('Stage')===st),d=ss.filter(r=>isT(r.c[di])).length,first=steps.indexOf(ss[0]);return `<button class="stn ${st===s.g('Stage')?'cur':''} ${/raw/i.test(st)?'raw':''}" data-pi="${first}"><i><b style="width:${d/ss.length*100}%"></b></i><span>${esc(st)} ${d}/${ss.length}</span></button>`}).join('');
+ const miss=tbl('Groceries');const mi=miss.rows.filter(r=>!isT(r.g('Got it'))).length;
+ const on=isT(s.c[di]),raw=/raw/i.test(s.g('Stage'));
+ const up=steps.map((r,i)=>({r,i})).slice(Math.max(0,S.prepIdx-2),S.prepIdx+6).map(({r,i})=>`<li class="${isT(r.c[di])?'dn':''}"><span class="k">${i+1}</span><a href="#" data-pi="${i}" style="color:inherit;${i===S.prepIdx?'font-weight:800':''}">${esc(r.g('Step'))}</a></li>`).join('');
+ return{title:done===steps.length?`Prep is done. ${D.dinners.length} kits are packed.`:`Prep day: step ${S.prepIdx+1} of ${steps.length}`,sub:`${done} done${done&&steps.some(r=>r.g('Done by'))?' · '+[...new Set(steps.map(r=>r.g('Done by')).filter(Boolean))].join(' and '):''} · drag the bar or use arrow keys to move through the day`,
+ html:`${mi?`<div class="note">${mi} grocery items aren't checked in yet. <a href="#" data-go="shop">See them</a></div>`:''}<div class="track">${track}</div>
+ <div class="big"><section class="panel step">${notes[s.g('Stage')]?`<div class="note ${raw?'raw':''}">${esc(notes[s.g('Stage')])}</div>`:''}<div class="sm mut">${esc(s.g('Stage'))}</div><h2>${esc(s.g('Step'))}</h2><div class="det">${hl(s.g('Details'))||'<span class="mut">No details for this one.</span>'}</div>
+ <div class="ctl"><button data-pv="-1" aria-label="Previous step">←</button><button class="pri" data-pdone="1" ${S.pending.has('Prep day'+s.r)?'disabled':''}>${on?'Done ✓ (undo)':'Mark done'}</button><button data-pv="1" aria-label="Next step">→</button>${on&&s.g('Done by')?`<span class="by">by ${esc(s.g('Done by'))}</span>`:''}</div>
+ <input class="scrub" type="range" id="pscrub" min="0" max="${steps.length-1}" value="${S.prepIdx}" aria-label="Scrub through prep steps"></section>
+ <aside class="panel"><div class="sec" style="margin-top:0">Around this step</div><ul class="list">${up}</ul></aside></div>`,
+ after(){S._steps=steps}}},
+cook(m){const i=m.day??0,d=D.dinners[i];const steps=[...(d.steps.length?d.steps:['Open the full recipe for the steps.']),d.boost?'Plate it. Protein boost is optional: '+d.boost:'Plate it.'];const k=Math.min(S.cookStep,steps.length-1);
+ const txt=steps[k];const refs=new Set();const body=esc(txt).replace(/(?<![\/.\d(])\b([1-5])\b(?!\s*(?:g\b|to\b|minutes?|min\b|Tbsp|tsp|cups?|°|\/|lb|oz|per\b))/g,(a,n)=>{refs.add(+n);return `<span class="ref">${n}</span>`});
+ const mm=txt.match(/(\d+) to (\d+) minutes/)||txt.match(/(\d+) minutes/);const mins=mm?+(mm[2]||mm[1]):0;
+ const dr=dinRow(i),ck=cooked(i);const meatOk=!/freez/i.test(dr?.g('Meat is in')||'')||i===0||moved(i);
+ return{title:`${dname(i)}: ${d.name}`,sub:`Kit ${i+1} · step ${k+1} of ${steps.length}${ck?' · cooked'+(dr.g('Cooked by')?' by '+dr.g('Cooked by'):''):''}`,
+ x:/^https:\/\//.test(d.url)?`<a href="${esc(d.url)}" target="_blank" rel="noopener">Full recipe</a>`:'',
+ html:`${!meatOk?`<div class="note raw">Bag 1 should have moved to the fridge last night, and nothing here says it did. Check that it's thawed before you start.</div>`:''}<div class="kit">${d.parts.map((p,j)=>`<div class="bub ${refs.has(j+1)?'hot':''}"><b>${j+1}</b><span>${esc(p[0])}<small>${esc(p[1])}${j===0?', kept outside the kit':''}</small></span></div>`).join('')}</div>
+ <section class="panel"><div class="cookstep" id="cstep">${body}</div>
+ <div class="ctl"><button data-cv="-1">← Back</button><button class="pri" data-cv="1" ${k===steps.length-1?'disabled':''}>Next →</button>
+ ${tts?`<button id="read">🔊 Read it</button>`:''}${dict?`<button id="cmic" class="${micFor==='cook'?'mic live':''}" style="${micFor==='cook'?'width:auto;border-radius:14px;padding:8px 16px':''}">${micFor==='cook'?'Listening…':'🎙 Hands-free'}</button>`:''}
+ ${mins?`<button id="tmr" data-m="${mins}">Start ${mins}:00 timer</button>`:''}
+ ${k===steps.length-1?`<button class="pri" id="cooked" ${S.pending.has('Dinners'+dr?.r)?'disabled':''}>${ck?'Cooked ✓ (undo)':'Mark cooked'}</button>`:''}</div>
+ <div class="timer" id="tbox"></div>
+ ${micFor==='cook'?`<p class="sm mut">Say “next”, “back”, “read it”, “timer 6 minutes”, “stop timer” or “done”.</p>`:''}
+ ${d.kcal?`<div class="nut"><span><b>${d.kcal}</b>kcal a plate</span><span><b>${d.pro} g</b>protein a plate</span>${d.bpro?`<span><b>${d.bpro} g</b>with a boost pack (${d.bkcal} kcal)</span>`:''}</div>`:''}</section>`,after:drawTimer}},
+glance(m){const i=m.day,d=D.dinners[i];const ck=cooked(i);
+ return{title:ck?`${d.name} is already cooked`:`Tonight: ${d.name}`,sub:`Dinner at 6. Kit ${i+1} is in the fridge; bag 1 is the meat.`,x:`<button class="pri" data-cook="${i}">Start cooking</button>`,html:tiles(i)}},
+pull(m){const i=m.day,n=D.dinners[i+1];const done=moved(i+1);const bag=n.parts[0]?.[0]||'the meat';
+ return{title:done?`${n.name.split(' with ')[0]} meat is thawing`:`Move tomorrow's meat to the fridge`,sub:`So ${n.name} is thawed for ${dname(i+1)}. ${cooked(i)?'Tonight is marked cooked.':''}`,
+ html:`<div class="pull"><div class="fz"><h3>Freezer</h3>${done?'<span class="mut">Empty slot</span>':`<div class="bag">Bag 1 · ${esc(bag)}</div>`}</div><div class="arrow">→</div><div class="fz fr"><h3>Fridge</h3>${done?`<div class="bag fly">Bag 1 · ${esc(bag)}</div>`:'<span class="mut">Bottom shelf, on a plate</span>'}</div></div>
+ <div class="ctl"><button class="pri" id="moved" ${done?'disabled':''}>${done?'Moved ✓':'I moved it'}</button><span class="mut sm">Saves a line in that dinner's Notes in the sheet.</span></div>${tiles(i)}`}},
+done(){const n=D.dinners.filter((_,i)=>cooked(i)).length;const by={};D.dinners.forEach((_,i)=>{const w=dinRow(i)?.g('Cooked by');if(w&&cooked(i))by[w]=(by[w]||0)+1});
+ const next=(S.tabs.Dinners||[]).slice(1).some(r=>r[0]&&r[0]!==D.week&&r[0]!=='Week of');
+ const tot=D.dinners.length;return{title:n===tot&&tot?`All ${tot} dinners cooked. ${D.batch||'This week'} is a wrap.`:`${n} of ${tot} dinners cooked this week`,sub:Object.entries(by).map(([w,c])=>`${w} cooked ${c}`).join(' · ')||'Nobody has marked a dinner cooked yet.',
+ html:`${tiles(-1)}<section class="panel" style="margin-top:16px"><div class="disp" style="font-size:20px">${next?'The next week is already in the sheet.':'Nothing is planned for next week yet.'}</div><p class="mut">${next?'Scrub forward once its dates are set.':'Add next week\'s rows to the sheet and they show up here.'}</p></section>`}},
+changes(m){const all=diff();const f=S.filter;const show=all.filter(c=>f==='all'||(f==='none'?!c.who:c.who.toLowerCase()===f.toLowerCase()));
+ const cnt=w=>all.filter(c=>w==='none'?!c.who:c.who===w).length,P1=NAMES[0],P2=NAMES[1]||'',A=cnt(P1),M=P2?cnt(P2):0,N=all.length-A-M,T=all.length||1;
+ const seen=new Set(ls.get('seen',[]));
+ const groups={};show.forEach(c=>(groups[c.tab]=groups[c.tab]||[]).push(c));
+ return{title:f==='all'?(all.length?`${all.length} changes since the plan was made`:'Nothing has changed yet'):(show.length?`${f==='none'?'Unsigned':f} changed ${show.length} thing${show.length===1?'':'s'}`:`${f==='none'?'Nobody unsigned':f} hasn't changed anything yet`),
+ sub:MODE==='demo'?'Compared with the plan as it was made. Every tick shows who did it.':'Compared with the plan when this device first opened it this week.',
+ x:`<div class="seg">${[['all','Everyone'],...NAMES.slice(0,2).map(n=>[n,n]),['none','No name']].map(([k,l])=>`<button data-f="${k}" aria-pressed="${f===k}">${l}</button>`).join('')}</div>`,
+ html:`<section class="panel"><div class="meter"><i style="width:${A/T*100}%;background:var(--gold)">${A||''}</i><i style="width:${M/T*100}%;background:var(--teal)">${M||''}</i><i style="width:${N/T*100}%;background:var(--mut)">${N||''}</i></div>
+ <div class="legend"><span style="--c:var(--gold)">${esc(P1)} ${A}</span>${P2?`<span style="--c:var(--teal)">${esc(P2)} ${M}</span>`:''}<span style="--c:var(--mut)">No name ${N}</span></div></section>
+ <div class="grid3" style="margin-top:14px">${['Groceries','Prep day','Dinners'].map(tb=>`<section class="panel"><h3 style="font-size:18px">${tb}</h3><ul class="list feed">${(groups[tb]||[]).map(c=>`<li><span>${esc(c.text)}${c.who?` <span class="by">${esc(c.who)}</span>`:''}${seen.has(c.id)?'':'<span class="new">new</span>'}</span></li>`).join('')||'<li class="mut">No changes</li>'}</ul></section>`).join('')}</div>
+ <div class="ctl"><button id="seen">Mark all as seen</button><span class="sm mut">“New” means new since you last pressed this on this device.</span></div>`}}};
+function item(tab,r,tH,bH,name,amt,sub){const on=isT(r.g(tH)),w=S.pending.has(tab+r.r);return `<button class="it ${on?'on':''} ${w?'wait':''}" data-tick="${esc(tab)}|${r.r}" aria-pressed="${on}"><span class="box">${on?'✓':''}</span><span><span class="nm">${esc(name)}</span> <span class="g">${esc(amt)}</span>${on&&r.g(bH)?`<span class="by">${esc(r.g(bH))}</span>`:''}<span class="sub">${esc(sub)}</span></span></button>`}
+function tiles(today){return `<div class="tiles">${D.dinners.map((d,i)=>{const r=dinRow(i),ck=cooked(i);return `<div class="tile ${i===today?'today':''}"><span class="d">${dname(i).slice(0,3)} · Kit ${i+1}</span><h3>${esc(d.name)}</h3><span class="sm">${ck?`<span class="ok">Cooked${r.g('Cooked by')?' by '+esc(r.g('Cooked by')):''}</span>`:`<span class="mut">${!/freez/i.test(r?.g('Meat is in')||'')?'Meat in fridge':moved(i)?'<span class="ok">Meat in fridge</span>':'Meat in freezer until '+esc(r?.g('Move meat to fridge')||'the night before')}</span>`}</span><button data-cook="${i}" style="margin-top:auto">Cook view</button></div>`}).join('')}</div>`}
+function diff(){const out=[];const spec={Groceries:{k:['Item'],t:'Got it',b:'Got by',lab:r=>r.g('Item'),verb:'got'},'Prep day':{k:['Stage','Step'],t:'Done',b:'Done by',lab:r=>r.g('Step'),verb:'did'},Dinners:{k:['Date'],t:'Cooked',b:'Cooked by',lab:r=>r.g('Dinner'),verb:'cooked'}};
+ for(const tb in spec){const sp=spec[tb],live=tbl(tb);const base=D.snap[tb],bh=base[0];const key=c=>sp.k.map(h=>c[bh.indexOf(h)]).join('|');const bmap=new Map(base.slice(1).map(c=>[key(c),c]));
+  for(const r of live.rows){const kk=sp.k.map(h=>r.g(h)).join('|'),b=bmap.get(kk);if(sp.lab(r)==='Note')continue;
+   if(!b){out.push({tab:tb,id:tb+'+'+kk,who:'',text:`Added: ${sp.lab(r)}`});continue}bmap.delete(kk);
+   if(isT(r.g(sp.t)))out.push({tab:tb,id:tb+'✓'+kk,who:String(r.g(sp.b)||''),text:`${sp.verb==='did'?'Done':sp.verb==='got'?'Got':'Cooked'}: ${sp.lab(r)}`});
+   live.head.forEach((h,ci)=>{if([sp.t,sp.b,'Week of'].includes(h))return;const bv=String(b[bh.indexOf(h)]??''),lv=String(r.c[ci]??'');if(bh.indexOf(h)>=0&&bv!==lv&&!(bv===''&&lv===''))out.push({tab:tb,id:tb+'~'+kk+h+lv,who:'',text:h==='Notes'?`Note on ${sp.lab(r)}: “${lv}”`:`${sp.lab(r)}: ${h} changed from “${bv||'blank'}” to “${lv||'blank'}”`})})}
+  for(const [kk,c] of bmap)if(c[bh.indexOf('Step')]!=='Note')out.push({tab:tb,id:tb+'-'+kk,who:'',text:`Removed: ${kk.split('|').pop()}`})}
+ return out}
+/* ---------- timer ---------- */
+function drawTimer(){const b=$('#tbox');if(!b||!S.timer)return;const left=Math.max(0,S.timer.end-Date.now()),p=left/S.timer.total,C=2*Math.PI*34;const s=Math.ceil(left/1000);
+ b.innerHTML=`<svg viewBox="0 0 84 84"><circle cx="42" cy="42" r="34" fill="none" stroke="var(--pan2)" stroke-width="8"/><circle cx="42" cy="42" r="34" fill="none" stroke="var(--tom)" stroke-width="8" stroke-dasharray="${C*p} ${C}" transform="rotate(-90 42 42)"/></svg><div><div class="disp" style="font-size:30px">${Math.floor(s/60)}:${String(s%60).padStart(2,'0')}</div><button id="tstop" style="min-height:34px;padding:2px 12px">${left?'Stop':'Clear'}</button></div>`}
+function startTimer(m){S.timer={end:Date.now()+m*60000,total:m*60000,done:false};drawTimer()}
+setInterval(()=>{if(!S.timer)return;drawTimer();if(!S.timer.done&&Date.now()>=S.timer.end){S.timer.done=true;toast('Timer done');if(tts&&voiceOn)tts.speak('Timer done.').catch(()=>{})}},1000);
+/* ---------- ask ---------- */
+const dayOfName=k=>D.dinners.findIndex(x=>DOWL[dinnerDate(x).getDay()].toLowerCase().startsWith(k));const DAYS={monday:'mon',mon:'mon',tuesday:'tue',tue:'tue',wednesday:'wed',wed:'wed',thursday:'thu',thu:'thu',friday:'fri',fri:'fri',saturday:'sat',sunday:'sun'};
+function route(raw){const s=raw.toLowerCase().trim();const who=NAMES.find(n=>s.includes(n.toLowerCase()))||(/\b(me|i|my)\b/.test(s)?S.who:null);
+ let day=null;for(const k in DAYS)if(new RegExp('\\b'+k+'\\b').test(s)){const x=dayOfName(DAYS[k]);if(x>=0)day=x}
+ const ti=dayIdx(now());if(/tomorrow/.test(s))day=ti>=0?ti+1:0;if(/tonight|today/.test(s))day=ti>=0?ti:0;const LD=Math.max(0,D.dinners.length-1);if(day!=null&&day>LD)day=LD;
+ if(/chang|what('s| is) new|did|updated|ticked|who /.test(s)&&!/what('s| is) for/.test(s))return{mode:'changes',person:who};
+ if(/\b(live|now|reset|back to now)\b/.test(s))return{live:true};
+ if(/shop|buy|grocer|store|cart|missing|left to get|need to get|store|market/.test(s))return{mode:'shop',miss:/missing|left|need/.test(s)};
+ if(/prep|sunday|kits?\b|batch/.test(s))return{mode:'prep'};
+ if(/thaw|freezer|pull|move .*meat/.test(s)){const pd=/tomorrow|tonight|today/.test(s)||day==null?ti:day-1;return{mode:'pull',day:Math.max(0,Math.min(LD-1,pd))}}
+ if(/cook|dinner|recipe|make|eat|supper|what('s| is) for/.test(s)||day!=null)return{mode:'cook',day:day??Math.max(0,ti)};
+ if(/done|recap|week/.test(s))return{mode:'done'};return null}
+function apply(r){S.say='';if(r.live){S.view=null;S.tset=null;morph();return}
+ const t={shop:S6(9),prep:S6(13),done:dD(D.dinners.length-1,20)}[r.mode];
+ if(r.mode==='cook'){S.cookStep=0;S.tset=dD(r.day,17.75)}else if(r.mode==='pull')S.tset=dD(r.day,19.75);else if(t!=null)S.tset=t;
+ if(r.mode==='changes')S.filter=r.person||'all';if(r.miss!=null)S.miss=r.miss;
+ S.view=r.mode==='changes'?{mode:'changes'}:null;if(r.answer)S.say=esc(r.answer);morph()}
+async function ask(text){if(!text.trim())return;const r=route(text);if(r){apply(r);return}
+ S.say=`Try “what's left to buy”, “prep day”, “cook ${esc(dname(Math.min(2,D.dinners.length-1))||'Wednesday')}”, “move the meat” or “what did ${esc(NAMES[1]||NAMES[0])} change”.`;render()}
+/* ---------- voice ---------- */
+function cookCmd(s){s=s.toLowerCase();const m=cur();if(m.mode!=='cook')return ask(s);
+ if(/next|continue|go on/.test(s))return cstep(1,true);if(/back|previous|last step/.test(s))return cstep(-1,true);
+ if(/read|repeat|again|what/.test(s))return readStep();const t=s.match(/timer.*?(\d+)|(\d+)\s*minute/);if(t)return startTimer(+(t[1]||t[2]));
+ if(/stop.*timer|cancel/.test(s)){S.timer=null;render();return}if(/done|finished|cooked/.test(s))return $('#cooked')?.click();ask(s)}
+function readStep(){const e=$('#cstep');if(micFor){toast('Tap Listening to stop the mic, then I can read it out');return}if(tts&&e)tts.speak(e.textContent.replace(/\((\d+) °C \/ (\d+) °F\)/,'($2 degrees)')).catch(()=>{})}
+function cstep(dlt,speak){const m=cur(),n=D.dinners[m.day??0].steps.length+1;S.cookStep=Math.max(0,Math.min(n-1,S.cookStep+dlt));render();if(speak&&voiceOn&&!micFor)readStep()}
+/* ---------- events ---------- */
+document.addEventListener('click',async e=>{const b=e.target.closest('button,a[data-pi],a[data-go]');if(!b)return;
+ if(b.dataset.who!=null){S.who=NAMES[+b.dataset.who];ls.set('who',S.who);render();return}
+ if(b.dataset.jump!=null){const v=$('#jumps').J[+b.dataset.jump][1];S.view=null;S.say='';S.tset=v;S.cookStep=0;morph();return}
+ if(b.dataset.ch){S.view={mode:'changes'};S.say='';morph();return}
+ if(b.dataset.go){e.preventDefault();apply({mode:b.dataset.go,miss:true});return}
+ if(b.dataset.tick){const [tab,r]=b.dataset.tick.split('|');const row=tbl(tab).rows.find(x=>x.r==r);if(row)await tick(tab,row,'Got it','Got by',row.g('Item'));return}
+ if(b.dataset.pi!=null){e.preventDefault();S.prepIdx=+b.dataset.pi;render();return}
+ if(b.dataset.pv){S.prepIdx=Math.max(0,Math.min((S._steps?.length||1)-1,S.prepIdx+ +b.dataset.pv));render();return}
+ if(b.dataset.pdone){const s=S._steps[S.prepIdx];const ok=s&&!isT(s.g('Done'));await tick('Prep day',s,'Done','Done by','Prep: '+s.g('Step'));if(ok&&isT(s.g('Done'))&&S.prepIdx<S._steps.length-1){S.prepIdx++;render()}return}
+ if(b.dataset.cv){cstep(+b.dataset.cv,false);return}
+ if(b.dataset.cook!=null){apply({mode:'cook',day:+b.dataset.cook});return}
+ if(b.dataset.f){S.filter=b.dataset.f;render();return}
+ switch(b.id){case 'miss':S.miss=!S.miss;render();break;case 'refresh':load(true);break;case 'connect':openSetup();break;
+  case 'read':voiceOn=true;readStep();break;case 'tmr':startTimer(+b.dataset.m);break;case 'tstop':S.timer=null;$('#tbox').innerHTML='';break;
+  case 'cooked':{const i=cur().day??0;const r=dinRow(i);if(r)await tick('Dinners',r,'Cooked','Cooked by','Cooked '+D.dinners[i].name);break}
+  case 'moved':{const i=cur().day,r=dinRow(i+1),t=tbl('Dinners'),ni=t.ix('Notes');if(!r||ni<0)break;const old=String(r.c[ni]||'');const d=new Date();await setCells('Dinners',r,[t.ix('Date'),t.ix('Dinner')],[[ni,(old?old+' · ':'')+`Meat moved to fridge (${S.who}, ${fmtT(d.getTime())})`]],'Moved meat for '+D.dinners[i+1].name);break}
+  case 'seen':ls.set('seen',diff().map(c=>c.id));render();break;
+  case 'askmic':case 'cmic':{if(!dict)break;if(micFor){dict.stop().catch(()=>{});micFor=null;render();break}micFor=b.id==='cmic'?'cook':'ask';dict.start().catch(err=>{micFor=null;toast(err&&err.code==='not_granted'?'Microphone is off for this page':'Could not start listening');render()});render();break}}});
+$('#askf').addEventListener('submit',e=>{e.preventDefault();const v=$('#ask').value;$('#ask').value='';ask(v)});
+$('#scrub').addEventListener('input',e=>{S.tset=+e.target.value;S.view=null;S.say='';const m=autoMode(now()).mode;if(m!==document.body.dataset.mode)morph();else render()});
+document.addEventListener('keydown',e=>{if(e.target.tagName==='INPUT'&&e.target.id!=='pscrub')return;const m=cur().mode;const d=e.key==='ArrowRight'?1:e.key==='ArrowLeft'?-1:0;if(!d)return;
+ if(m==='prep'){e.preventDefault();S.prepIdx=Math.max(0,Math.min(S._steps.length-1,S.prepIdx+d));render();$('#pscrub')?.focus()}else if(m==='cook'){e.preventDefault();cstep(d,false)}});
+document.addEventListener('input',e=>{if(e.target.id==='pscrub'){S.prepIdx=+e.target.value;render()}});
+let tt;function toast(m){clearTimeout(tt);let t=$('.toast');if(!t){t=document.createElement('div');t.className='toast';t.setAttribute('role','status');document.body.append(t)}t.textContent=m;tt=setTimeout(()=>t.remove(),3200)}
+/* ---------- boot ---------- */
+render();
+if(window.claude?.use){
+ claude.use('mcp').then(m=>{mcp=m;if(m)load()});
+ claude.use('sample').then(s=>{sample=s});
+ claude.use('tts').then(t=>{tts=t;render()});
+ claude.use('dictation').then(d=>{dict=d;if(!d)return;$('#askmic').hidden=false;
+  d.onPartial(({text})=>{if(micFor==='ask')$('#ask').value=text});
+  d.onFinal(({text})=>{if(micFor==='ask'){$('#ask').value='';micFor=null;d.stop().catch(()=>{});ask(text)}else if(micFor==='cook')cookCmd(text)});
+  d.onState(({state})=>{$('#askmic').classList.toggle('live',state==='listening'&&micFor==='ask');if(state==='idle'&&micFor){micFor=null;render()}})});
+ setInterval(()=>{if(mcp&&S.live&&!document.hidden&&!S.pending.size)load()},60000);
+ setInterval(()=>{if(S.tset==null&&!S.view)render()},60000)}
+}
+</script>
+</body>
+</html>

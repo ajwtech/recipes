@@ -3,37 +3,39 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Ashgrove Kitchen · Demo</title>
+<title>Kitchen Live</title>
+<meta name="description" content="A meal-prep screen that reshapes itself around the week: shopping, prep day, cook night and what changed.">
+<meta name="color-scheme" content="light dark">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700&family=Manrope:wght@400;600;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
 /* VOICE everyday, playful-serious: a kitchen that rearranges itself around the hour
    IDEA a pass-through kitchen display: the week is a heat ribbon, the screen becomes whatever station is live
    PICTURE the live station drawn large: store lanes, prep track, cook step with kit bubbles, freezer-to-fridge, a who-did-what meter
    COLOUR cast-iron night or white day; parmesan gold, tomato, basil for done, freezer ice, change teal
-   TYPE Unbounded display + Manrope text
+   TYPE 'Instrument Serif' display + Inter text
    LAYOUT top: ask bar + week ribbon; below: one station filling the width; phones stack */
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#120f0d);--ink:light-dark(#1b1512,#f6efe6);--mut:light-dark(#6b6058,#b3a698);--pan:light-dark(#f4f1ec,#1d1916);--pan2:light-dark(#ebe6de,#2a241f);--edge:light-dark(#ddd5ca,#3a322b);--gold:light-dark(#b7791f,#f4b942);--tom:light-dark(#d9381c,#ff5a36);--bas:light-dark(#1f8a4c,#5ccf8a);--ice:light-dark(#1f78b8,#7cc8ff);--teal:light-dark(#0d7680,#4fc3cf);--acc:var(--gold)}
+:root{color-scheme:light dark;--bg:light-dark(#fbfaf7,#0e0d0c);--ink:light-dark(#1b1512,#f6efe6);--mut:light-dark(#6b6058,#b3a698);--pan:light-dark(#f4f1ec,#1d1916);--pan2:light-dark(#ebe6de,#2a241f);--edge:light-dark(#ddd5ca,#3a322b);--gold:light-dark(#8a6a2f,#d8b878);--tom:light-dark(#9a4a36,#d99a84);--bas:light-dark(#4d6b55,#a9c4ae);--ice:light-dark(#4a6680,#a8c0d6);--teal:light-dark(#3f6b6e,#9cc3c4);--acc:var(--gold)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0}
-body{background:var(--bg);color:var(--ink);font:16px/1.5 Manrope,system-ui,sans-serif;overflow-x:clip;min-height:100%}
+body{background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;overflow-x:clip;min-height:100%}
 body[data-mode=shop]{--acc:var(--gold)}body[data-mode=prep]{--acc:var(--bas)}body[data-mode=cook]{--acc:var(--tom)}body[data-mode=glance]{--acc:var(--gold)}body[data-mode=pull]{--acc:var(--ice)}body[data-mode=changes]{--acc:var(--teal)}body[data-mode=done]{--acc:var(--bas)}
 .aura{position:fixed;inset:-20vmax;z-index:-1;pointer-events:none;background:radial-gradient(40vmax 30vmax at 78% 8%,color-mix(in srgb,var(--acc) 26%,transparent),transparent 70%),radial-gradient(36vmax 28vmax at 8% 92%,color-mix(in srgb,var(--acc) 14%,transparent),transparent 70%);transition:background .8s}
 .wrap{max-width:1240px;margin:0 auto;padding:16px max(4vw,16px) 48px}
-h1,h2,h3,.disp{font-family:Unbounded,Manrope,sans-serif;letter-spacing:-.02em;line-height:1.05;margin:0}
+h1,h2,h3,.disp{font-family:'Instrument Serif',Inter,sans-serif;letter-spacing:-.02em;line-height:1.05;margin:0}
 button{font:inherit;color:inherit;cursor:pointer;border:1px solid var(--edge);background:var(--pan);border-radius:14px;min-height:44px;padding:8px 16px;font-weight:600}
 button:hover{border-color:var(--acc)}button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
 button.pri{background:var(--acc);color:light-dark(#fff,#120f0d);border-color:transparent}
 button:disabled{opacity:.5;cursor:default}
 a{color:var(--acc)}
 .top{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
-.mark{font-family:Unbounded;font-weight:700;font-size:18px;margin-right:auto}.mark span{color:var(--acc)}
+.mark{font-family:'Instrument Serif';font-weight:700;font-size:18px;margin-right:auto}.mark span{color:var(--acc)}
 .pill{display:inline-flex;align-items:center;gap:8px;font-size:14px;color:var(--mut);border:1px solid var(--edge);border-radius:99px;padding:6px 12px;white-space:nowrap}
 .dot{width:9px;height:9px;border-radius:50%;background:var(--mut)}.pill.on .dot{background:var(--bas);box-shadow:0 0 0 4px color-mix(in srgb,var(--bas) 25%,transparent)}
 .seg{display:inline-flex;border:1px solid var(--edge);border-radius:14px;overflow:hidden}.seg button{border:0;border-radius:0;background:transparent;min-height:40px}.seg button[aria-pressed=true]{background:var(--acc);color:light-dark(#fff,#120f0d)}
 .ask{margin:18px 0 12px;display:flex;gap:8px;background:var(--pan);border:1px solid var(--edge);border-radius:20px;padding:8px}
-.ask input{flex:1;border:0;background:transparent;color:var(--ink);font:16px Manrope;padding:8px 10px;min-height:44px}.ask input:focus{outline:none}
+.ask input{flex:1;border:0;background:transparent;color:var(--ink);font:16px Inter;padding:8px 10px;min-height:44px}.ask input:focus{outline:none}
 .ask:focus-within{border-color:var(--acc);box-shadow:0 0 0 4px color-mix(in srgb,var(--acc) 18%,transparent)}
 .mic{width:44px;padding:0;border-radius:50%}.mic.live{background:var(--tom);color:#fff;border-color:transparent;animation:pulse 1.2s infinite}
 @keyframes pulse{50%{box-shadow:0 0 0 10px color-mix(in srgb,var(--tom) 0%,transparent),0 0 0 4px color-mix(in srgb,var(--tom) 40%,transparent)}}
@@ -60,7 +62,7 @@ a{color:var(--acc)}
 /* shop */
 .ring{display:flex;gap:22px;align-items:center;flex-wrap:wrap;margin-bottom:16px}
 .ring svg{width:120px;height:120px;flex:none}
-.lane h3{font-size:20px;display:flex;justify-content:space-between;gap:8px}.lane h3 small{font:600 14px Manrope;color:var(--mut)}
+.lane h3{font-size:20px;display:flex;justify-content:space-between;gap:8px}.lane h3 small{font:600 14px Inter;color:var(--mut)}
 .bar{height:8px;background:var(--pan2);border-radius:8px;margin:10px 0 12px;overflow:hidden}.bar i{display:block;height:100%;background:var(--acc);transition:width .4s}
 .sec{font-size:13px;color:var(--mut);margin:12px 0 4px;font-weight:800}
 .it{display:flex;gap:12px;align-items:flex-start;width:100%;text-align:left;border:0;border-radius:12px;background:transparent;padding:8px;min-height:44px;font-weight:400}
@@ -90,13 +92,13 @@ a{color:var(--acc)}
 /* cook */
 .kit{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:18px}
 .bub{display:flex;gap:10px;align-items:center;padding:8px 14px 8px 8px;border-radius:99px;border:1px solid var(--edge);background:var(--pan);transition:transform .25s,border-color .25s,background .25s}
-.bub b{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:var(--pan2);font-family:Unbounded;font-size:15px;flex:none}
+.bub b{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:var(--pan2);font-family:'Instrument Serif';font-size:15px;flex:none}
 .bub span{font-size:14px;line-height:1.25}.bub small{display:block;color:var(--mut);font-size:13px}
 .bub.hot{border-color:var(--tom);background:color-mix(in srgb,var(--tom) 14%,var(--pan));transform:translateY(-3px)}.bub.hot b{background:var(--tom);color:#fff}
-.cookstep{font-size:clamp(24px,3.4vw,38px);font-family:Unbounded;line-height:1.2;letter-spacing:-.01em;margin:6px 0 4px;text-wrap:pretty}
+.cookstep{font-size:clamp(24px,3.4vw,38px);font-family:'Instrument Serif';line-height:1.2;letter-spacing:-.01em;margin:6px 0 4px;text-wrap:pretty}
 .ref{display:inline-grid;place-items:center;width:1.25em;height:1.25em;border-radius:50%;background:var(--tom);color:#fff;font-size:.72em;vertical-align:.12em}
 .timer{display:flex;align-items:center;gap:14px}.timer svg{width:84px;height:84px;flex:none}
-.nut{display:flex;gap:22px;flex-wrap:wrap;font-size:15px;margin-top:16px}.nut b{font-family:Unbounded;font-size:22px;display:block}
+.nut{display:flex;gap:22px;flex-wrap:wrap;font-size:15px;margin-top:16px}.nut b{font-family:'Instrument Serif';font-size:22px;display:block}
 /* glance + done */
 .tile{border-radius:18px;padding:16px;border:1px solid var(--edge);background:var(--pan);display:flex;flex-direction:column;gap:6px}
 .tile.today{border-color:var(--acc);box-shadow:0 0 0 3px color-mix(in srgb,var(--acc) 22%,transparent)}
@@ -110,7 +112,7 @@ a{color:var(--acc)}
 .fz.fr{border-color:var(--bas);background:color-mix(in srgb,var(--bas) 10%,var(--pan))}
 .fz h3{font-size:22px}
 .bag{align-self:flex-start;padding:10px 14px;border-radius:12px;background:var(--bg);border:1px dashed var(--ink);font-weight:800;font-size:15px}
-.arrow{font-family:Unbounded;font-size:40px;color:var(--ice)}
+.arrow{font-family:'Instrument Serif';font-size:40px;color:var(--ice)}
 @media(max-width:640px){.pull{grid-template-columns:minmax(0,1fr)}.arrow{transform:rotate(90deg);justify-self:center}}
 .fly{animation:fly 1.4s ease-out both}@keyframes fly{from{transform:translateX(-40px);opacity:0}to{transform:none;opacity:1}}
 /* changes */
@@ -123,8 +125,11 @@ a{color:var(--acc)}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}::view-transition-group(*){animation:none!important}}
 ::view-transition-old(stage){animation:.25s ease-in both vtout}::view-transition-new(stage){animation:.35s ease-out both vtin}
 @keyframes vtout{to{opacity:0;transform:scale(.98);filter:blur(4px)}}@keyframes vtin{from{opacity:0;transform:translateY(14px) scale(.985)}}
+dialog{border:1px solid var(--edge);border-radius:22px;background:var(--pan);color:var(--ink);max-width:560px;width:calc(100vw - 24px);padding:22px}
+dialog::backdrop{background:rgba(0,0,0,.55);backdrop-filter:blur(4px)}dialog label{display:block;font-size:14px;font-weight:600;margin:12px 0}
+dialog input{display:block;width:100%;margin-top:6px;font:16px Inter,sans-serif;padding:10px 12px;border-radius:12px;border:1px solid var(--edge);background:var(--bg);color:var(--ink)}
 .demo-tag{font-style:normal;font-size:11px;letter-spacing:.12em;text-transform:uppercase;border:1px solid currentColor;border-radius:6px;padding:1px 6px;margin-left:6px;vertical-align:middle;opacity:.7}
-.wrap{padding-bottom:150px}
+body.demo .wrap{padding-bottom:150px}
 .tour{position:fixed;left:50%;bottom:14px;transform:translateX(-50%);width:min(760px,calc(100vw - 20px));z-index:4;background:color-mix(in srgb,var(--pan,var(--bg)) 86%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid color-mix(in srgb,var(--ink) 16%,transparent);border-radius:20px;padding:12px 14px 10px;box-shadow:0 18px 50px rgba(0,0,0,.35)}
 .tcap{font-size:16px;line-height:1.4;margin-bottom:8px}
 .tbar{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.tbar button{min-height:38px}
@@ -133,21 +138,34 @@ a{color:var(--acc)}
 @keyframes tp{to{width:100%}}
 .flash{animation:fl 1.2s ease-out}@keyframes fl{0%{box-shadow:0 0 0 0 var(--teal)}100%{box-shadow:0 0 0 16px transparent}}
 
+/* refined: restrained colour, serif display, quiet motion */
+h1,h2,h3,.disp{font-weight:400;letter-spacing:-.01em;line-height:1.08}
+h1{font-size:clamp(34px,5vw,56px)}
+button{font-weight:500;border-radius:999px;transition:border-color .5s,background .5s,color .5s}
+button.pri{color:light-dark(#fbfaf7,#0e0d0c)}
+.panel{border-radius:18px}
+.nm{font-weight:500}.g{font-weight:600}
+.aura{opacity:.55;transition:background 1.6s ease}
+.order dl{margin:6px 0 4px;display:grid;gap:8px}.order dl div{display:flex;gap:12px;align-items:baseline}
+.order dt{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--mut);width:84px;flex:none}.order dd{margin:0}
+.order dd span{display:block;font-size:14px;color:var(--mut)}
+.it.ro{cursor:default;opacity:.8}
+.lede{color:var(--mut);max-width:62ch;margin:0 0 18px}
 </style>
 </head>
 <body data-mode="shop">
 <div class="aura"></div>
 <div class="wrap">
   <div class="top">
-    <div class="mark">Ashgrove <span>Kitchen</span> <em class="demo-tag">demo</em></div>
-    <span class="pill" id="conn"><i class="dot"></i><span>Plan snapshot, read-only</span></span>
-    <div class="seg" role="group" aria-label="Who is using this">
-      <button id="who-Jules" aria-pressed="true">Jules</button><button id="who-Theo" aria-pressed="false">Theo</button>
+    <a class="mark" href="../" style="text-decoration:none;color:inherit">Kitchen <span>Live</span></a>
+    <span class="pill" id="conn"><i class="dot"></i><span>Demo household</span></span>
+    <div class="seg" id="whoseg" role="group" aria-label="Who is using this">
+      
     </div>
   </div>
   <form class="ask" id="askf">
-    <input id="ask" autocomplete="off" placeholder="Ask or say anything: “show me what Theo changed”, “what's left to buy”, “cook Wednesday”">
-    <button type="button" class="mic" id="askmic" aria-label="Speak your question" hidden>🎙</button>
+    <input id="ask" autocomplete="off" placeholder="Ask: “what's left to unpack”, “prep day”, “cook Wednesday”">
+    <button type="button" class="mic" id="askmic" aria-label="Speak your question" hidden>Speak</button>
     <button class="pri" type="submit">Go</button>
   </form>
   <div id="say"></div>
@@ -161,99 +179,224 @@ a{color:var(--acc)}
   <div class="head"><div style="flex:1 1 420px"><h1 id="title"></h1><p id="sub"></p></div><div id="headx"></div></div>
   <main class="stage" id="stage"></main>
   <p class="foot" id="foot"></p>
+<div class="tour" id="tour" role="region" aria-label="Guided tour" hidden></div>
+<dialog id="setup"><form method="dialog" id="setupf"><h2 style="font-size:22px">Connect your plan sheet</h2>
+<p class="sm mut">Paste the web app address and key from the setup steps on the <a href="../agents/#kitchen" target="_blank" rel="noopener">agents page</a>. They stay in this browser only.</p>
+<label>Web app address<input id="su-url" placeholder="https://script.google.com/macros/s/…/exec" autocomplete="off"></label>
+<label>Key<input id="su-key" autocomplete="off"></label>
+<label>Your names, as they should appear in the sheet (comma between)<input id="su-names" placeholder="Sam, Alex" autocomplete="off"></label>
+<p class="sm mut" id="su-msg"></p>
+<div class="ctl"><button type="button" class="pri" id="su-save">Connect</button><button type="button" id="su-demo">Use the demo instead</button><button type="button" id="su-link">Copy a link for another phone</button><button value="cancel">Close</button></div></form></dialog>
 </div>
-<div class="tour" id="tour" role="region" aria-label="Guided tour"></div>
-<div hidden>
-</div>
-<script id="data" type="application/json">{"sheetId": "demo", "week": "Dec 7, 2026", "batch": "Smoky Skillet Week", "tagline": "Four smoky, high-protein skillet dinners, prepped in one afternoon.", "storage": [], "dinners": [{"date": "2026-12-07", "slug": "honey-chipotle-chicken-bowls", "name": "Honey Chipotle Chicken Bowls", "url": "", "desc": "Charred honey-chipotle chicken over cilantro-lime rice with black beans and corn. Rice and beans are made ahead; the chicken is seared at dinner.", "parts": [["Diced chicken thighs, 450 g raw", "gallon bag"], ["Cilantro-lime rice", "large container"], ["Black beans and corn, 300 g", "quart bag"], ["Honey-chipotle sauce, 90 g", "small cup"], ["Pickled onions and cotija, 60 g", "sandwich bag"]], "steps": ["Heat 9 g (2 tsp) oil in the skillet on medium-high. Add 1 and sear 6 to 8 minutes, turning once, until cooked through (74 \u00b0C / 165 \u00b0F).", "Pour 4 over the chicken and toss 1 minute until sticky. Microwave 2 and 3 for 3 minutes, plate, and top with the chicken and 5."], "kcal": 690, "pro": 52, "bkcal": 840, "bpro": 74, "boost": "A pack of extra shredded chicken, made on prep day. Microwave 60 seconds and add to one bowl.", "equip": ["Large skillet, 30 cm (12 in)", "Tongs", "Instant-read thermometer", "Microwave"]}, {"date": "2026-12-08", "slug": "turkey-taco-skillet", "name": "Turkey Taco Skillet", "url": "", "desc": "Ground turkey, peppers and taco-spiced tomatoes simmered with rice, finished with melted cheddar.", "parts": [["Ground turkey, 450 g raw", "gallon bag"], ["Peppers and onion, 250 g", "quart bag"], ["Taco tomato base, 400 g", "large container"], ["Cooked rice, 300 g", "quart bag"], ["Cheddar, 85 g", "sandwich bag"]], "steps": ["Heat 9 g (2 tsp) oil in the skillet on medium-high. Add 1 and 2, breaking up the turkey, 7 to 9 minutes until browned and cooked through (74 \u00b0C / 165 \u00b0F).", "Stir in 3 and 4 and simmer 4 to 5 minutes. Scatter 5 over the top, cover 1 minute to melt."], "kcal": 640, "pro": 48, "bkcal": 790, "bpro": 70, "boost": "A cup of Greek yogurt crema, mixed on prep day. Spoon over one plate.", "equip": ["Large skillet with lid, 30 cm (12 in)", "Wooden spoon", "Instant-read thermometer"]}, {"date": "2026-12-09", "slug": "smoked-sausage-pepper-rice", "name": "Smoked Sausage and Pepper Rice", "url": "", "desc": "Sliced smoked sausage crisped with peppers, then folded into garlicky rice with a smoky paprika butter.", "parts": [["Smoked sausage, 400 g sliced", "gallon bag"], ["Peppers, 250 g", "quart bag"], ["Garlic rice, 450 g", "large container"], ["Paprika butter, 40 g", "small cup"], ["Parsley, 5 g", "sandwich bag"]], "steps": ["Heat the skillet on medium-high. Add 1 and 2 and cook 6 to 8 minutes until the sausage is browned.", "Add 3 and 4 with 60 g (1/4 cup) water; stir 3 to 4 minutes until hot. Finish with 5."], "kcal": 760, "pro": 34, "bkcal": 910, "bpro": 56, "boost": "A pack of chopped grilled chicken, made on prep day. Microwave 60 seconds and fold into one plate.", "equip": ["Large skillet, 30 cm (12 in)", "Spatula", "Measuring cup or kitchen scale, for the water"]}, {"date": "2026-12-10", "slug": "beef-black-bean-chili-mac", "name": "Beef and Black Bean Chili Mac", "url": "", "desc": "Lean beef chili with black beans simmered with elbow pasta and finished with sharp cheddar.", "parts": [["Lean ground beef, 450 g raw", "gallon bag"], ["Chili base with beans, 500 g", "large container"], ["Cooked elbows, 340 g", "quart bag"], ["Sharp cheddar, 85 g", "sandwich bag"], ["Green onions, 10 g", "sandwich bag"]], "steps": ["Heat 5 g (1 tsp) oil in the skillet on medium-high. Add 1 and brown 7 to 9 minutes until cooked through (71 \u00b0C / 160 \u00b0F).", "Add 2 and 3 with 120 g (1/2 cup) water; simmer 5 minutes. Top with 4 and 5."], "kcal": 820, "pro": 46, "bkcal": 970, "bpro": 68, "boost": "A cup of cottage cheese, stirred into one bowl right before eating.", "equip": ["Large skillet, 30 cm (12 in)", "Wooden spoon", "Instant-read thermometer"]}], "snap": {"Dinners": [["Week of", "Batch", "Date", "Dinner", "Recipe page", "Cook with", "Meat is in", "Move meat to fridge", "Cooked", "Cooked by", "Notes"], ["Dec 7, 2026", "Batch 3: Smoky Skillet Week", "Mon Dec 7", "Honey Chipotle Chicken Bowls", "", "Skillet", "Fridge", "Already in the fridge", false, "", ""], ["Dec 7, 2026", "Batch 3: Smoky Skillet Week", "Tue Dec 8", "Turkey Taco Skillet", "", "Skillet", "Freezer", "Mon Dec 7", false, "", ""], ["Dec 7, 2026", "Batch 3: Smoky Skillet Week", "Wed Dec 9", "Smoked Sausage and Pepper Rice", "", "Skillet", "Freezer", "Tue Dec 8", false, "", ""], ["Dec 7, 2026", "Batch 3: Smoky Skillet Week", "Thu Dec 10", "Beef and Black Bean Chili Mac", "", "Skillet", "Freezer", "Wed Dec 9", false, "", ""]], "Prep day": [["Week of", "Stage", "Step", "Details", "Done", "Done by"], ["Dec 7, 2026", "Set up", "Note", "Clear the counter and get everything out before you start.", false, ""], ["Dec 7, 2026", "Set up", "Lay out the supplies", "Four gallon kit bags, four meat bags, small bags, tape, a marker, the scale and two sheet pans.", false, ""], ["Dec 7, 2026", "Set up", "Label the kit bags", "Write the dinner and its night on tape for each large bag.", false, ""], ["Dec 7, 2026", "Rice and beans", "Cook the rice", "Rinse 600 g (3 cups) long-grain rice and cook with 1.2 kg (5 cups) water. Spread on a sheet pan to cool.", false, ""], ["Dec 7, 2026", "Rice and beans", "Season and split the rice", "Cilantro-lime: 450 g (3 cups) rice with 15 g (1 Tbsp) lime juice and 5 g (2 Tbsp) chopped cilantro. Garlic: 450 g (3 cups) rice with 10 g (2 tsp) minced garlic. Plain: 300 g (2 cups) for the taco skillet.", false, ""], ["Dec 7, 2026", "Rice and beans", "Mix the beans and corn", "One 425 g (15 oz) can black beans, drained, with 150 g (1 cup) frozen corn into a quart bag.", false, ""], ["Dec 7, 2026", "Rice and beans", "Boil the elbows", "340 g (12 oz) cooked weight, from 170 g (6 oz) dry, 2 minutes short of the box. Toss with 5 g (1 tsp) oil.", false, ""], ["Dec 7, 2026", "Sauces", "Note", "Small cups go in the kit bag, lids pressed on.", false, ""], ["Dec 7, 2026", "Sauces", "Honey-chipotle sauce", "60 g (3 Tbsp) honey, 20 g (1 Tbsp) adobo from the chipotle can, 10 g (2 tsp) lime juice.", false, ""], ["Dec 7, 2026", "Sauces", "Paprika butter", "40 g (3 Tbsp) soft butter with 3 g (1 tsp) smoked paprika and 5 g (1 tsp) garlic.", false, ""], ["Dec 7, 2026", "Sauces", "Taco tomato base", "One 400 g (14 oz) can fire-roasted tomatoes with 8 g (1 Tbsp) taco seasoning.", false, ""], ["Dec 7, 2026", "Vegetables", "Slice the peppers and onion", "500 g (about 4 cups) sliced peppers: half for the taco skillet with 1 onion, half for the sausage rice.", false, ""], ["Dec 7, 2026", "Vegetables", "Pickle the onions", "1 red onion, sliced thin, in 120 g (1/2 cup) vinegar with 5 g (1 tsp) sugar.", false, ""], ["Dec 7, 2026", "Meat last", "Note", "Raw meat goes last so the counter only needs one wipe.", false, ""], ["Dec 7, 2026", "Meat last", "Dice the chicken thighs", "450 g (1 lb) into 2.5 cm (1 in) pieces, into Monday's meat bag. Fridge.", false, ""], ["Dec 7, 2026", "Meat last", "Bag the turkey and beef", "450 g (1 lb) each, flattened in gallon bags. Freezer, labeled with pull night.", false, ""], ["Dec 7, 2026", "Meat last", "Slice the sausage", "400 g (14 oz) into coins. Freezer, labeled Tuesday night.", false, ""], ["Dec 7, 2026", "Clean up", "Wipe down and fill the kits", "Each kit bag gets its numbered bags. Monday's goes front of the fridge.", false, ""]], "Groceries": [["Week of", "Section", "Item", "Amount", "Used in", "Brand and product", "Store", "Got it", "Got by"], ["Dec 7, 2026", "Meat", "Boneless chicken thighs", "450 g (1 lb)", "Chipotle bowls", "Family pack thighs", "Warehouse club", false, ""], ["Dec 7, 2026", "Meat", "Ground turkey 93%", "450 g (1 lb)", "Taco skillet", "1 lb roll", "Warehouse club", false, ""], ["Dec 7, 2026", "Meat", "Smoked sausage", "400 g (14 oz)", "Sausage rice", "Hardwood smoked rope", "Warehouse club", false, ""], ["Dec 7, 2026", "Meat", "Lean ground beef 90%", "450 g (1 lb)", "Chili mac", "1 lb tray", "Warehouse club", false, ""], ["Dec 7, 2026", "Dairy", "Sharp cheddar", "170 g (6 oz)", "Taco skillet, chili mac", "Block, shred at home", "Warehouse club", false, ""], ["Dec 7, 2026", "Dairy", "Cotija", "30 g (1/4 cup)", "Chipotle bowls", "Crumbled", "Grocery store", false, ""], ["Dec 7, 2026", "Dairy", "Butter", "40 g (3 Tbsp)", "Sausage rice", "Salted sticks", "Grocery store", false, ""], ["Dec 7, 2026", "Pantry", "Long-grain rice", "600 g (3 cups) dry", "Bowls, taco skillet, sausage rice", "2 lb bag", "Grocery store", false, ""], ["Dec 7, 2026", "Pantry", "Elbow pasta", "170 g (6 oz) dry", "Chili mac", "Bronze-cut elbows", "Grocery store", false, ""], ["Dec 7, 2026", "Pantry", "Black beans", "425 g (15 oz) can", "Chipotle bowls", "Low-sodium", "Grocery store", false, ""], ["Dec 7, 2026", "Pantry", "Chili base with beans", "500 g (18 oz)", "Chili mac", "Jarred, mild", "Grocery store", false, ""], ["Dec 7, 2026", "Pantry", "Fire-roasted tomatoes", "400 g (14 oz) can", "Taco skillet", "Diced", "Grocery store", false, ""], ["Dec 7, 2026", "Pantry", "Chipotles in adobo", "200 g (7 oz) can", "Chipotle bowls", "Small can", "Grocery store", false, ""], ["Dec 7, 2026", "Pantry", "Honey", "60 g (3 Tbsp)", "Chipotle bowls", "Clover honey", "Other", false, ""], ["Dec 7, 2026", "Produce", "Bell peppers", "500 g (about 4)", "Taco skillet, sausage rice", "Mixed colors", "Grocery store", false, ""], ["Dec 7, 2026", "Produce", "Onions", "2 (1 yellow, 1 red)", "Taco skillet, pickles", "Loose", "Other", false, ""], ["Dec 7, 2026", "Produce", "Limes", "3", "Rice, sauce", "Loose", "Other", false, ""], ["Dec 7, 2026", "Produce", "Cilantro and parsley", "1 bunch each", "Rice, sausage rice", "Bunches", "Grocery store", false, ""], ["Dec 7, 2026", "Frozen", "Sweet corn", "150 g (1 cup)", "Chipotle bowls", "Bagged", "Grocery store", false, ""], ["Dec 7, 2026", "Spices", "Smoked paprika and taco seasoning", "3 g + 8 g", "Sausage rice, taco skillet", "Check the cupboard", "Other", false, ""]]}}</script>
+<script id="data" type="application/json">{"recipes":{"chicken-carbonara-orzo":{"name":"Chicken Carbonara Orzo","url":"https://ajwtech.github.io/recipes/chicken-carbonara-orzo/","desc":"Seared lemon-pepper chicken with creamy orzo, peas, Parmesan and a bacon cracker crunch. Made as a meal-prep kit: the orzo and crunch are made ahead, the chicken is seared at dinner.","parts":[["Diced chicken, 425 g raw","gallon bag"],["Orzo","large container"],["Peas, 140 g","quart bag"],["Parmesan, 30 g","sandwich bag"],["Bacon crunch","quart bag"]],"steps":["Heat 9 g (2 tsp) oil in the skillet on medium-high. Tip in 1 and sear 5 to 7 minutes, stirring once golden, until cooked through (74 °C / 165 °F).","Add 2, 3 and 120 g (1/2 cup) water; stir 4 to 5 minutes until hot. Top with 4 and 5."],"boost":"Made on prep day and frozen in single packs. Microwave a pack from frozen 60 to 90 seconds, stirring once, and stir it into one plate.","kcal":710,"pro":61,"bkcal":860,"bpro":83},"balsamic-chicken-brussels-orzo":{"name":"Balsamic Chicken with Brussels Sprout Orzo","url":"https://ajwtech.github.io/recipes/balsamic-chicken-brussels-orzo/","desc":"Seared chicken breasts over creamy orzo with Brussels sprouts and Parmesan, finished with balsamic glaze and chives. The orzo is made ahead; the chicken is seared at dinner.","parts":[["Chicken breasts, 510 g raw","gallon bag"],["Brussels sprout orzo","large container"],["Balsamic glaze, 60 g","small container"],["Chives, 5 g","sandwich bag"]],"steps":["Heat 5 g (1 tsp) oil on medium-high. Lay in 1 with tongs; sear 5 to 7 minutes per side until cooked through (74 °C / 165 °F). Move to a plate.","Same pan: add 2 and 30 g (2 Tbsp) water; stir 4 to 5 minutes until hot. Plate with 3 and 4."],"boost":"Made on prep day and frozen in single packs. Microwave a pack from frozen 60 to 90 seconds, stirring once, and stir it into one plate.","kcal":680,"pro":54,"bkcal":830,"bpro":76},"sausage-broccoli-pasta":{"name":"Sausage & Broccoli Pasta","url":"https://ajwtech.github.io/recipes/sausage-broccoli-pasta/","desc":"Italian sausage browned with broccoli, tossed with penne in a lemony Parmesan cream sauce and topped with a crispy onion panko crunch.","parts":[["Sausage, 340 g raw","gallon bag"],["Broccoli, 280 g","quart bag"],["Penne","large container"],["Sauce","medium container"],["Onion and panko crunch","sandwich bag"]],"steps":["Heat the skillet on medium-high. Brown 1 in its own fat 6 to 8 minutes, breaking it up, until no pink is left (71 °C / 160 °F). Add 2 and 30 g (2 Tbsp) water; cover 4 minutes.","Add 3 and 4; stir 3 minutes until hot. Top with 5."],"boost":"Made on prep day and frozen in single packs. Microwave a pack from frozen 60 to 90 seconds, stirring once, and stir it into one plate.","kcal":840,"pro":35,"bkcal":990,"bpro":57},"sausage-artichoke-cavatappi":{"name":"Sausage & Artichoke Cavatappi","url":"https://ajwtech.github.io/recipes/sausage-artichoke-cavatappi/","desc":"Seared Italian sausage with pasta and artichokes in a creamy Parmesan sauce, topped with Parmesan panko crumbs. A skillet version of a baked dish, so the sausage gets a proper sear.","parts":[["Sausage, 340 g raw","gallon bag"],["Pasta and artichokes","large container"],["Sauce","medium container"],["Parmesan panko topping","sandwich bag"]],"steps":["Heat the skillet on medium-high. Brown 1 hard in its own fat 6 to 8 minutes, breaking it up, until no pink is left (71 °C / 160 °F).","Add 2, 3 and 60 g (1/4 cup) water; stir 3 to 4 minutes until hot. Top with 4."],"boost":"Made on prep day and frozen in single packs. Microwave a pack from frozen 60 to 90 seconds, stirring once, and stir it into one plate.","kcal":870,"pro":37,"bkcal":1020,"bpro":59}},"demo":{"sheetId":"demo","week":"Dec 7, 2026","batch":"Smoky Skillet Week","tagline":"Four smoky, high-protein skillet dinners, prepped in one afternoon.","storage":[],"dinners":[{"date":"2026-12-07","slug":"honey-chipotle-chicken-bowls","name":"Honey Chipotle Chicken Bowls","url":"","desc":"Charred honey-chipotle chicken over cilantro-lime rice with black beans and corn. Rice and beans are made ahead; the chicken is seared at dinner.","parts":[["Diced chicken thighs, 450 g raw","gallon bag"],["Cilantro-lime rice","large container"],["Black beans and corn, 300 g","quart bag"],["Honey-chipotle sauce, 90 g","small cup"],["Pickled onions and cotija, 60 g","sandwich bag"]],"steps":["Heat 9 g (2 tsp) oil in the skillet on medium-high. Add 1 and sear 6 to 8 minutes, turning once, until cooked through (74 °C / 165 °F).","Pour 4 over the chicken and toss 1 minute until sticky. Microwave 2 and 3 for 3 minutes, plate, and top with the chicken and 5."],"kcal":690,"pro":52,"bkcal":840,"bpro":74,"boost":"A pack of extra shredded chicken, made on prep day. Microwave 60 seconds and add to one bowl.","equip":["Large skillet, 30 cm (12 in)","Tongs","Instant-read thermometer","Microwave"]},{"date":"2026-12-08","slug":"turkey-taco-skillet","name":"Turkey Taco Skillet","url":"","desc":"Ground turkey, peppers and taco-spiced tomatoes simmered with rice, finished with melted cheddar.","parts":[["Ground turkey, 450 g raw","gallon bag"],["Peppers and onion, 250 g","quart bag"],["Taco tomato base, 400 g","large container"],["Cooked rice, 300 g","quart bag"],["Cheddar, 85 g","sandwich bag"]],"steps":["Heat 9 g (2 tsp) oil in the skillet on medium-high. Add 1 and 2, breaking up the turkey, 7 to 9 minutes until browned and cooked through (74 °C / 165 °F).","Stir in 3 and 4 and simmer 4 to 5 minutes. Scatter 5 over the top, cover 1 minute to melt."],"kcal":640,"pro":48,"bkcal":790,"bpro":70,"boost":"A cup of Greek yogurt crema, mixed on prep day. Spoon over one plate.","equip":["Large skillet with lid, 30 cm (12 in)","Wooden spoon","Instant-read thermometer"]},{"date":"2026-12-09","slug":"smoked-sausage-pepper-rice","name":"Smoked Sausage and Pepper Rice","url":"","desc":"Sliced smoked sausage crisped with peppers, then folded into garlicky rice with a smoky paprika butter.","parts":[["Smoked sausage, 400 g sliced","gallon bag"],["Peppers, 250 g","quart bag"],["Garlic rice, 450 g","large container"],["Paprika butter, 40 g","small cup"],["Parsley, 5 g","sandwich bag"]],"steps":["Heat the skillet on medium-high. Add 1 and 2 and cook 6 to 8 minutes until the sausage is browned.","Add 3 and 4 with 60 g (1/4 cup) water; stir 3 to 4 minutes until hot. Finish with 5."],"kcal":760,"pro":34,"bkcal":910,"bpro":56,"boost":"A pack of chopped grilled chicken, made on prep day. Microwave 60 seconds and fold into one plate.","equip":["Large skillet, 30 cm (12 in)","Spatula","Measuring cup or kitchen scale, for the water"]},{"date":"2026-12-10","slug":"beef-black-bean-chili-mac","name":"Beef and Black Bean Chili Mac","url":"","desc":"Lean beef chili with black beans simmered with elbow pasta and finished with sharp cheddar.","parts":[["Lean ground beef, 450 g raw","gallon bag"],["Chili base with beans, 500 g","large container"],["Cooked elbows, 340 g","quart bag"],["Sharp cheddar, 85 g","sandwich bag"],["Green onions, 10 g","sandwich bag"]],"steps":["Heat 5 g (1 tsp) oil in the skillet on medium-high. Add 1 and brown 7 to 9 minutes until cooked through (71 °C / 160 °F).","Add 2 and 3 with 120 g (1/2 cup) water; simmer 5 minutes. Top with 4 and 5."],"kcal":820,"pro":46,"bkcal":970,"bpro":68,"boost":"A cup of cottage cheese, stirred into one bowl right before eating.","equip":["Large skillet, 30 cm (12 in)","Wooden spoon","Instant-read thermometer"]}],"snap":{"Dinners":[["Week of","Batch","Date","Dinner","Recipe page","Cook with","Meat is in","Move meat to fridge","Cooked","Cooked by","Notes"],["Dec 7, 2026","Batch 3: Smoky Skillet Week","Mon Dec 7","Honey Chipotle Chicken Bowls","","Skillet","Fridge","Already in the fridge",false,"",""],["Dec 7, 2026","Batch 3: Smoky Skillet Week","Tue Dec 8","Turkey Taco Skillet","","Skillet","Freezer","Mon Dec 7",false,"",""],["Dec 7, 2026","Batch 3: Smoky Skillet Week","Wed Dec 9","Smoked Sausage and Pepper Rice","","Skillet","Freezer","Tue Dec 8",false,"",""],["Dec 7, 2026","Batch 3: Smoky Skillet Week","Thu Dec 10","Beef and Black Bean Chili Mac","","Skillet","Freezer","Wed Dec 9",false,"",""]],"Prep day":[["Week of","Stage","Step","Details","Done","Done by"],["Dec 7, 2026","Set up","Note","Clear the counter and get everything out before you start.",false,""],["Dec 7, 2026","Set up","Lay out the supplies","Four gallon kit bags, four meat bags, small bags, tape, a marker, the scale and two sheet pans.",false,""],["Dec 7, 2026","Set up","Label the kit bags","Write the dinner and its night on tape for each large bag.",false,""],["Dec 7, 2026","Rice and beans","Cook the rice","Rinse 600 g (3 cups) long-grain rice and cook with 1.2 kg (5 cups) water. Spread on a sheet pan to cool.",false,""],["Dec 7, 2026","Rice and beans","Season and split the rice","Cilantro-lime: 450 g (3 cups) rice with 15 g (1 Tbsp) lime juice and 5 g (2 Tbsp) chopped cilantro. Garlic: 450 g (3 cups) rice with 10 g (2 tsp) minced garlic. Plain: 300 g (2 cups) for the taco skillet.",false,""],["Dec 7, 2026","Rice and beans","Mix the beans and corn","One 425 g (15 oz) can black beans, drained, with 150 g (1 cup) frozen corn into a quart bag.",false,""],["Dec 7, 2026","Rice and beans","Boil the elbows","340 g (12 oz) cooked weight, from 170 g (6 oz) dry, 2 minutes short of the box. Toss with 5 g (1 tsp) oil.",false,""],["Dec 7, 2026","Sauces","Note","Small cups go in the kit bag, lids pressed on.",false,""],["Dec 7, 2026","Sauces","Honey-chipotle sauce","60 g (3 Tbsp) honey, 20 g (1 Tbsp) adobo from the chipotle can, 10 g (2 tsp) lime juice.",false,""],["Dec 7, 2026","Sauces","Paprika butter","40 g (3 Tbsp) soft butter with 3 g (1 tsp) smoked paprika and 5 g (1 tsp) garlic.",false,""],["Dec 7, 2026","Sauces","Taco tomato base","One 400 g (14 oz) can fire-roasted tomatoes with 8 g (1 Tbsp) taco seasoning.",false,""],["Dec 7, 2026","Vegetables","Slice the peppers and onion","500 g (about 4 cups) sliced peppers: half for the taco skillet with 1 onion, half for the sausage rice.",false,""],["Dec 7, 2026","Vegetables","Pickle the onions","1 red onion, sliced thin, in 120 g (1/2 cup) vinegar with 5 g (1 tsp) sugar.",false,""],["Dec 7, 2026","Meat last","Note","Raw meat goes last so the counter only needs one wipe.",false,""],["Dec 7, 2026","Meat last","Dice the chicken thighs","450 g (1 lb) into 2.5 cm (1 in) pieces, into Monday's meat bag. Fridge.",false,""],["Dec 7, 2026","Meat last","Bag the turkey and beef","450 g (1 lb) each, flattened in gallon bags. Freezer, labeled with pull night.",false,""],["Dec 7, 2026","Meat last","Slice the sausage","400 g (14 oz) into coins. Freezer, labeled Tuesday night.",false,""],["Dec 7, 2026","Clean up","Wipe down and fill the kits","Each kit bag gets its numbered bags. Monday's goes front of the fridge.",false,""]],"Groceries":[["Week of","Section","Item","Amount","Used in","Brand and product","Store","Got it","Got by"],["Dec 7, 2026","Meat","Boneless chicken thighs","450 g (1 lb)","Chipotle bowls","Family pack thighs","Warehouse club",false,""],["Dec 7, 2026","Meat","Ground turkey 93%","450 g (1 lb)","Taco skillet","1 lb roll","Warehouse club",false,""],["Dec 7, 2026","Meat","Smoked sausage","400 g (14 oz)","Sausage rice","Hardwood smoked rope","Warehouse club",false,""],["Dec 7, 2026","Meat","Lean ground beef 90%","450 g (1 lb)","Chili mac","1 lb tray","Warehouse club",false,""],["Dec 7, 2026","Dairy","Sharp cheddar","170 g (6 oz)","Taco skillet, chili mac","Block, shred at home","Warehouse club",false,""],["Dec 7, 2026","Dairy","Cotija","30 g (1/4 cup)","Chipotle bowls","Crumbled","Grocery store",false,""],["Dec 7, 2026","Dairy","Butter","40 g (3 Tbsp)","Sausage rice","Salted sticks","Grocery store",false,""],["Dec 7, 2026","Pantry","Long-grain rice","600 g (3 cups) dry","Bowls, taco skillet, sausage rice","2 lb bag","Grocery store",false,""],["Dec 7, 2026","Pantry","Elbow pasta","170 g (6 oz) dry","Chili mac","Bronze-cut elbows","Grocery store",false,""],["Dec 7, 2026","Pantry","Black beans","425 g (15 oz) can","Chipotle bowls","Low-sodium","Grocery store",false,""],["Dec 7, 2026","Pantry","Chili base with beans","500 g (18 oz)","Chili mac","Jarred, mild","Grocery store",false,""],["Dec 7, 2026","Pantry","Fire-roasted tomatoes","400 g (14 oz) can","Taco skillet","Diced","Grocery store",false,""],["Dec 7, 2026","Pantry","Chipotles in adobo","200 g (7 oz) can","Chipotle bowls","Small can","Grocery store",false,""],["Dec 7, 2026","Pantry","Honey","60 g (3 Tbsp)","Chipotle bowls","Clover honey","Other",false,""],["Dec 7, 2026","Produce","Bell peppers","500 g (about 4)","Taco skillet, sausage rice","Mixed colors","Grocery store",false,""],["Dec 7, 2026","Produce","Onions","2 (1 yellow, 1 red)","Taco skillet, pickles","Loose","Other",false,""],["Dec 7, 2026","Produce","Limes","3","Rice, sauce","Loose","Other",false,""],["Dec 7, 2026","Produce","Cilantro and parsley","1 bunch each","Rice, sausage rice","Bunches","Grocery store",false,""],["Dec 7, 2026","Frozen","Sweet corn","150 g (1 cup)","Chipotle bowls","Bagged","Grocery store",false,""],["Dec 7, 2026","Spices","Smoked paprika and taco seasoning","3 g + 8 g","Sausage rice, taco skillet","Check the cupboard","Other",false,""]],"Orders":[["Week of","Store","Total","Pay with","Why this card","Delivery","Cart link","Checked out","Checked out by","Notes"],["Dec 7, 2026","Warehouse club","$58.40","Club Mastercard","5% back at the club","Sun 8–10 AM","",false,"",""],["Dec 7, 2026","Grocery store","$47.15","Cash-back Visa","3% on groceries this quarter","Sun 9–11 AM","",false,"",""]],"Inventory":[["Item","Amount","Where","Since","Source","Notes"],["Honey","60 g (3 Tbsp)","Pantry","Dec 6, 2026","On hand before this week",""],["Onions","2 (1 yellow, 1 red)","Pantry","Dec 6, 2026","On hand before this week",""],["Limes","3","Pantry","Dec 6, 2026","On hand before this week",""],["Smoked paprika and taco seasoning","3 g + 8 g","Pantry","Dec 6, 2026","On hand before this week",""]]}}}</script>
 <script>
-{
-const D=JSON.parse(document.getElementById('data').textContent);
+/* Kitchen Live core: data, time, demo store, sheet bridge, ticks, routing, speech. Shared by the 3D and flat views. */
+(()=>{const m=location.hash.match(/^#k=([A-Za-z0-9_\-]+)/);if(!m)return;
+ try{const o=JSON.parse(decodeURIComponent(escape(atob(m[1].replace(/-/g,'+').replace(/_/g,'/')))));
+  if(/^https:\/\/script\.google(usercontent)?\.com\//.test(o.url)&&o.key)localStorage.setItem('wk_cfg',JSON.stringify({url:String(o.url),key:String(o.key),names:(o.names||[]).map(String).slice(0,6)}))}catch(e){}
+ history.replaceState(null,'',location.pathname+location.search)})();
+const CFG=(()=>{try{return JSON.parse(localStorage.getItem('wk_cfg'))}catch(e){return null}})();
+const MODE=CFG&&CFG.url&&CFG.key?'sheet':'demo';
+const PFX=MODE==='demo'?'wk_demo_':'wk_';
+const ls={get(k,d){try{const v=localStorage.getItem(PFX+k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem(PFX+k,JSON.stringify(v))}catch(e){}}};
+const NAMES=MODE==='sheet'&&CFG.names&&CFG.names.length?CFG.names:['Jules','Theo'];
+const PACK=JSON.parse(document.getElementById('data').textContent);const RECIPES=PACK.recipes||{},DEMO=PACK.demo;
+const DAY=86400000,STEP=15*60000;
+const DOW=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'],DOWL=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'],MON3=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+const ymd=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+const label=d=>`${MON3[d.getMonth()]} ${d.getDate()}, ${d.getFullYear()}`,short=d=>`${DOW[d.getDay()]} ${MON3[d.getMonth()]} ${d.getDate()}`;
+const cap3=s=>s.slice(0,1).toUpperCase()+s.slice(1,3).toLowerCase();
+const parseWeek=s=>{const m=String(s||'').match(/([A-Za-z]{3})[a-z]*\.?\s+(\d{1,2}),?\s+(\d{4})/);if(!m)return null;const mi=MON3.indexOf(cap3(m[1]));return mi<0?null:new Date(+m[3],mi,+m[2])};
 const $=s=>document.querySelector(s);
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const ls={get(k,d){try{const v=localStorage.getItem('wkdemo_'+k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem('wkdemo_'+k,JSON.stringify(v))}catch(e){}}};
-const T0=new Date(2026,11,5,0,0).getTime(),STEP=15*60000,MAXS=576;
-const DOW=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
-const S={tabs:JSON.parse(JSON.stringify(D.snap)),live:false,err:'',at:null,who:ls.get('who','Jules'),tset:null,view:null,prepIdx:null,cookStep:0,filter:'all',miss:false,timer:null,pending:new Set,say:''};
-let mcp=null,sample=null,dict=null,tts=null,micFor=null,voiceOn=false;
 const isT=v=>v===true||String(v).toUpperCase()==='TRUE';
+const nap=ms=>new Promise(r=>setTimeout(r,ms));
 const fmtT=t=>{const d=new Date(t);let h=d.getHours(),m=d.getMinutes();const ap=h<12?'AM':'PM';h=h%12||12;return `${DOW[d.getDay()]} ${h}${m?':'+String(m).padStart(2,'0'):''} ${ap}`};
-const hl=s=>esc(s).replace(/(\d+(?:\.\d+)?(?:\s\d\/\d)?\s?(?:g|kg|°C|minutes?))\b/g,'<span class="g">$1</span>');
-const CLK0=Date.now(),CLKT=new Date(2026,11,6,9,0).getTime();const liveT=()=>CLKT+(Date.now()-CLK0);
-const now=()=>S.tset!=null?T0+S.tset*STEP:liveT();
+const HOOK={render(){},toast(){},onPartner(){},onWeek(){},onTick(){}};
+let D={week:'',batch:'',dinners:[],snap:{}},MON=0,T0=0,MAXS=576;
+const S={tabs:{},live:false,err:'',at:null,who:NAMES.includes(ls.get('who',''))?ls.get('who'):NAMES[0],tset:null,view:null,prepIdx:null,cookStep:0,filter:'all',timer:null,pending:new Set,say:'',focus:null};
+let dict=null,tts=null,micFor=null,voiceOn=false;
+function setWeek(mon){const y=mon.getFullYear(),mo=mon.getMonth(),d=mon.getDate();MON=new Date(y,mo,d).getTime();T0=new Date(y,mo,d-2).getTime();MAXS=Math.round((new Date(y,mo,d+4).getTime()-T0)/STEP);HOOK.onWeek()}
+const now=()=>S.tset!=null?T0+S.tset*STEP:Date.now();
 const dinnerDate=d=>{const [y,m,dd]=d.date.split('-').map(Number);return new Date(y,m-1,dd)};
 const dayIdx=t=>{const d=new Date(t);return D.dinners.findIndex(x=>{const a=dinnerDate(x);return a.getFullYear()==d.getFullYear()&&a.getMonth()==d.getMonth()&&a.getDate()==d.getDate()})};
+const dt=(i,h)=>Math.round((MON+i*DAY+h*3600000-T0)/STEP),S6=h=>dt(-1,h);
+const dD=(i,h)=>{const x=D.dinners[i];return x?Math.round((dinnerDate(x).getTime()+h*3600000-T0)/STEP):dt(i,h)};
+const dname=i=>D.dinners[i]?DOWL[dinnerDate(D.dinners[i]).getDay()]:'';
 /* ---------- sheet tables ---------- */
 function tbl(name){const v=S.tabs[name]||[[]];const head=v[0]||[];const rows=[];for(let i=1;i<v.length;i++){const c=v[i]||[];if(String(c[0]||'')!==D.week)continue;rows.push({r:i+1,c,g:h=>c[head.indexOf(h)]??''})}return{head,rows,ix:h=>head.indexOf(h)}}
-const dinRow=i=>tbl('Dinners').rows.find(r=>r.g('Dinner')===D.dinners[i].name)||tbl('Dinners').rows[i];
-const cooked=i=>{const r=dinRow(i);return r&&isT(r.g('Cooked'))};
-const moved=i=>{const r=dinRow(i);return r&&/meat (?:moved|in) (?:to )?(?:the )?fridge/i.test(r.g('Notes'))};
+const dinRow=i=>{const t=tbl('Dinners');return t.rows.find(r=>r.g('Dinner')===D.dinners[i]?.name)||t.rows[i]};
+const cooked=i=>{const r=dinRow(i);return !!r&&isT(r.g('Cooked'))};
+const moved=i=>{const r=dinRow(i);return !!r&&/meat (?:moved|in) (?:to )?(?:the )?fridge/i.test(r.g('Notes'))};
+const frozen=i=>{const r=dinRow(i);return !!r&&/freez/i.test(r.g('Meat is in'))&&!moved(i)};
+/* ---------- orders: the household's AI fills carts; people check out and unpack ---------- */
+function orders(){const g=tbl('Groceries'),o=tbl('Orders');const stores=[];
+ for(const r of g.rows){const s=r.g('Store')||'Other';if(!stores.includes(s))stores.push(s)}
+ const list=stores.filter(s=>!/^other$/i.test(s)).map(s=>{const row=o.rows.find(r=>r.g('Store')===s)||null;
+  return{store:s,row,items:g.rows.filter(r=>(r.g('Store')||'Other')===s),total:row?row.g('Total'):'',pay:row?row.g('Pay with'):'',why:row?row.g('Why this card'):'',
+   delivery:row?row.g('Delivery'):'',link:row&&/^https:\/\//.test(row.g('Cart link'))?row.g('Cart link'):'',tracked:!!row&&o.ix('Checked out')>=0,
+   done:row?isT(row.g('Checked out')):true,by:row?row.g('Checked out by'):''}});
+ return{list,pantry:g.rows.filter(r=>/^other$/i.test(r.g('Store')||'Other'))}}
+const gotIt=r=>isT(r.g('Got it'));
 /* ---------- mode from time + data ---------- */
-function autoMode(t){const d=new Date(t),h=d.getHours()+d.getMinutes()/60;const sun=new Date(2026,11,6).getTime(),mon=new Date(2026,11,7).getTime();
- if(t<sun+11*3600000)return{mode:'shop'};if(t<mon)return{mode:'prep'};
+function autoMode(t){const d=new Date(t),h=d.getHours()+d.getMinutes()/60;const sun=MON-DAY;
+ if(t<sun+11*3600000)return{mode:'shop'};if(t<MON)return{mode:'prep'};
  const i=dayIdx(t);if(i<0)return{mode:'done'};
  if(h<15)return{mode:'glance',day:i};
  const late=h>=19.5||(h>=17&&cooked(i));
  if(!late)return{mode:'cook',day:i};
- return i<3?{mode:'pull',day:i}:{mode:'done'}}
+ return i<D.dinners.length-1?{mode:'pull',day:i}:{mode:'done'}}
 const cur=()=>S.view||autoMode(now());
-/* ---------- writes ---------- */
-const q=n=>/\s/.test(n)?`'${n}'`:n,L=i=>String.fromCharCode(65+i);
-function payloadValues(p){if(p==null)return null;if(typeof p==='string'){try{return payloadValues(JSON.parse(p))}catch(e){return null}}if(Array.isArray(p))return null;if(Array.isArray(p.values))return p.values;for(const k of ['result','data','content','structuredContent'])if(p[k]){const v=payloadValues(p[k]);if(v)return v}if(Array.isArray(p.content))for(const b of p.content){const v=payloadValues(b.text);if(v)return v}return null}
-async function readRange(range){const r=await mcp.callTool('Google Sheets','get_values',{spreadsheetId:D.sheetId,range},{cache:false});return payloadValues(r.payload??r)||[]}
-async function load(manual){if(!mcp){render();return}
- try{const out={};for(const n of ['Dinners','Prep day','Groceries'])out[n]=await readRange(`${q(n)}!A1:Z300`);
-  if(!out.Groceries.length)throw{code:'empty',message:'The sheet came back empty'};
-  S.tabs=out;S.live=true;S.err='';S.at=Date.now()}
+function jumps(){const n=D.dinners.length,J=[['Now',null],['Orders',S6(9)],['Prep day',S6(13)]];
+ if(n){J.push([dname(0).slice(0,3)+' dinner',dD(0,17.75)]);if(n>1)J.push([dname(0).slice(0,3)+' night',dD(0,19.75)]);if(n>2)J.push([dname(2).slice(0,3)+' dinner',dD(2,17.75)]);J.push(['Week done',dD(n-1,20)])}
+ return J}
+/* ---------- demo household: an in-page store ---------- */
+let STORE=null;const saveStore=()=>ls.set('store',{week:D.week,tabs:STORE});
+function demoMonday(){const d=new Date(),w=d.getDay();const m=new Date(d.getFullYear(),d.getMonth(),d.getDate()-((w+6)%7));return w>=1&&w<=4?m:new Date(m.getFullYear(),m.getMonth(),m.getDate()+7)}
+function demoBoot(){const om=parseWeek(DEMO.week),nm=demoMonday(),wk=label(nm);
+ const shift=s=>{const [y,mo,dd]=s.split('-').map(Number);const off=Math.round((new Date(y,mo-1,dd)-om)/DAY);return new Date(nm.getFullYear(),nm.getMonth(),nm.getDate()+off)};
+ const dinners=DEMO.dinners.map(x=>({...x,date:ymd(shift(x.date))}));
+ const snap=JSON.parse(JSON.stringify(DEMO.snap));for(const t in snap)snap[t].forEach((r,i)=>{if(i&&r[0]===DEMO.week)r[0]=wk});
+ const dh=snap.Dinners[0],di=dh.indexOf('Date'),ni=dh.indexOf('Dinner');snap.Dinners.slice(1).forEach(r=>{const x=dinners.find(z=>z.name===r[ni]);if(x)r[di]=short(dinnerDate(x))});
+ D={week:wk,batch:DEMO.batch,dinners,snap};setWeek(nm);
+ const st=ls.get('store',null);STORE=st&&st.week===wk?st.tabs:JSON.parse(JSON.stringify(snap));saveStore()}
+function demoReset(){try{Object.keys(localStorage).filter(k=>k.startsWith('wk_demo_')).forEach(k=>localStorage.removeItem(k))}catch(e){}location.reload()}
+/* ---------- the household's own sheet, through its Apps Script web app ---------- */
+async function api(body){let r;
+ if(body)r=await fetch(CFG.url,{method:'POST',body:JSON.stringify({...body,key:CFG.key}),redirect:'follow'});
+ else r=await fetch(CFG.url+(CFG.url.includes('?')?'&':'?')+'action=read&key='+encodeURIComponent(CFG.key),{redirect:'follow'});
+ if(!r.ok)throw{code:'http',message:`The sheet did not answer (${r.status})`};
+ let j;try{j=await r.json()}catch(e){throw{code:'notjson',message:'That address did not answer like the kitchen script. Check it ends in /exec and is deployed for Anyone.'}}
+ if(!j.ok)throw{code:j.error||'error',message:j.message||''};return j}
+function buildFromSheet(){const din=S.tabs.Dinners||[];const h=din[0]||[];const ci=h.indexOf('Date'),ni=h.indexOf('Dinner'),ui=h.indexOf('Recipe page'),bi=h.indexOf('Batch');
+ const weeks=[...new Set(din.slice(1).map(r=>r[0]).filter(Boolean))].map(w=>[w,parseWeek(w)]).filter(x=>x[1]);
+ if(!weeks.length)throw{code:'empty',message:'No weeks found in the Dinners tab yet'};
+ const lim=Date.now()+2*DAY;const pick=weeks.filter(x=>x[1].getTime()<=lim).sort((a,b)=>b[1]-a[1])[0]||weeks.sort((a,b)=>a[1]-b[1])[0];
+ const [wk,mon]=pick;const rows=din.slice(1).filter(r=>r[0]===wk);
+ const dinners=rows.map(r=>{const url=String(r[ui]||'');const slug=(url.match(/([^\/?#]+)\/?(?:[?#].*)?$/)||[])[1]||'';const R=RECIPES[slug]||{};
+  const dm=String(r[ci]||'').match(/([A-Za-z]{3})[a-z]*\.?\s+(\d{1,2})\s*$/);let dd=null;
+  if(dm){dd=new Date(mon.getFullYear(),MON3.indexOf(cap3(dm[1])),+dm[2]);if(dd<new Date(mon.getFullYear(),mon.getMonth(),mon.getDate()-14))dd.setFullYear(dd.getFullYear()+1)}
+  return{date:dd?ymd(dd):'',slug,name:String(r[ni]||R.name||''),url:/^https:\/\//.test(url)?url:(R.url||''),desc:R.desc||'',parts:R.parts||[],steps:R.steps||[],kcal:R.kcal,pro:R.pro,bkcal:R.bkcal,bpro:R.bpro,boost:R.boost||''}}).filter(x=>x.date);
+ const changed=wk!==D.week;D.week=wk;D.batch=String((rows[0]||[])[bi]||'').replace(/^Batch\s*\d+\s*[:·-]\s*/,'')||'This week';D.dinners=dinners;
+ const bk='base_'+wk;let base=ls.get(bk,null);
+ if(!base){base={};for(const t of ['Dinners','Prep day','Groceries','Orders']){const v=S.tabs[t]||[[]];const hh=v[0]||[];const clr=hh.map((x,i)=>/^(Got it|Done|Cooked|Checked out)$/.test(x)?i:-1).filter(i=>i>=0),clb=hh.map((x,i)=>/ by$/.test(x)?i:-1).filter(i=>i>=0);
+  base[t]=[hh,...v.slice(1).filter(r=>r[0]===wk).map(r=>r.map((c,i)=>clr.includes(i)?'FALSE':clb.includes(i)?'':c))]}ls.set(bk,base)}
+ D.snap=base;if(changed)setWeek(mon)}
+async function load(manual){
+ try{if(MODE==='demo'){S.tabs=JSON.parse(JSON.stringify(STORE))}
+  else{const j=await api();S.tabs=j.tabs||{};buildFromSheet()}
+  S.live=true;S.err='';S.at=Date.now()}
  catch(e){S.live=false;S.err=errText(e)}
- if(manual)toast(S.live?'Sheet refreshed':S.err);render()}
-function errText(e){const c=e&&e.code;return({needs_reauth:'Reconnect Google Sheets in claude.ai Settings, Connectors',server_not_connected:'Add the Google Sheets connector in claude.ai Settings, Connectors',approval_required:'Allow this page to use Google Sheets (press Connect)',not_in_manifest:'Google Sheets is turned off for this page',selection_required:'Pick which Google Sheets connector to use',server_unavailable:'Google Sheets did not answer; try Refresh'})[c]||(e&&e.message)||'Could not read the sheet'}
+ if(manual)HOOK.toast(S.live?'Sheet refreshed':S.err);HOOK.render()}
+function errText(e){const c=e&&e.code;const m={bad_key:'The key does not match. Open Sheet settings and paste it again.',no_key:'Run setKey in the sheet’s Apps Script, then paste the key here.',not_allowed:'That column is not one this page may change.',bad_tab:'That tab is not in the sheet.',bad_row:'That row is not in the sheet any more.'}[c];
+ if(m)return m;if(e&&e.message)return e.message;if(e instanceof TypeError)return 'Could not reach the sheet. Check the web app address and that it is deployed for Anyone.';return 'Could not read the sheet'}
 async function setCells(tab,row,keyCols,edits,label){
- if(!S.live){toast('Read-only right now: connect the sheet to save ticks');return false}
- const id=tab+row.r;if(S.pending.has(id))return false;S.pending.add(id);render();
- try{const fresh=(await readRange(`${q(tab)}!A${row.r}:Z${row.r}`))[0]||[];
-  if(keyCols.some(k=>String(fresh[k]??'')!==String(row.c[k]??''))){toast('That row moved in the sheet. Refreshing first.');await load();return false}
-  for(const [col,val] of edits)await mcp.callTool('Google Sheets','update_values',{spreadsheetId:D.sheetId,range:`${q(tab)}!${L(col)}${row.r}`,values:[[val]]},{cache:false});
+ if(!S.live){HOOK.toast(MODE==='demo'?'One moment':'Read-only right now: the sheet is not reachable');return false}
+ const id=tab+row.r;if(S.pending.has(id))return false;S.pending.add(id);HOOK.render();
+ try{if(MODE==='demo'){await nap(80);const tr=STORE[tab][row.r-1];if(!tr||keyCols.some(k=>String(tr[k]??'')!==String(row.c[k]??''))){HOOK.toast('That row moved. Refreshing first.');await load();return false}for(const [c,v] of edits){while(tr.length<=c)tr.push('');tr[c]=v}saveStore()}
+  else await api({action:'write',tab,row:row.r,check:keyCols.map(k=>[k,String(row.c[k]??'')]),edits});
   for(const [col,val] of edits)row.c[col]=val;
-  const h=ls.get('hist',[]);h.unshift({t:Date.now(),who:S.who,label});ls.set('hist',h.slice(0,60));
+  const h=ls.get('hist',[]);h.unshift({t:Date.now(),who:S.who,label});ls.set('hist',h.slice(0,60));HOOK.onTick({tab,row,label,who:S.who});
   return true}
- catch(e){toast('Not saved: '+errText(e));return false}
- finally{S.pending.delete(id);render()}}
-async function tick(tab,row,tickH,byH,label){const t=tbl(tab),ti=t.ix(tickH),bi=t.ix(byH);if(ti<0)return;const on=!isT(row.c[ti]);
- const edits=[[ti,on]];if(bi>=0)edits.push([bi,on?S.who:'']);
- const keys=[0,1,2].filter(k=>k!==ti&&k!==bi);await setCells(tab,row,keys,edits,(on?'':'Unticked ')+label)}
+ catch(e){if(e&&e.code==='moved'){HOOK.toast('That row moved in the sheet. Refreshing first.');await load()}else HOOK.toast('Not saved: '+errText(e));return false}
+ finally{S.pending.delete(id);HOOK.render()}}
+async function tick(tab,row,tickH,byH,label){const t=tbl(tab),ti=t.ix(tickH),bi=t.ix(byH);if(ti<0)return false;const on=!isT(row.c[ti]);
+ const edits=[[ti,MODE==='demo'?on:on]];if(bi>=0)edits.push([bi,on?S.who:'']);
+ const keys=[0,1,2,3].filter(k=>k<t.head.length&&k!==ti&&k!==bi);return setCells(tab,row,keys,edits,(on?'':'Unticked ')+label)}
+async function markMoved(i){const r=dinRow(i),t=tbl('Dinners'),ni=t.ix('Notes');if(!r||ni<0)return false;const old=String(r.c[ni]||'');
+ return setCells('Dinners',r,[t.ix('Date'),t.ix('Dinner')].filter(x=>x>=0),[[ni,(old?old+' · ':'')+`Meat moved to fridge (${S.who}, ${fmtT(Date.now())})`]],'Moved meat for '+D.dinners[i].name)}
+/* ---------- what changed ---------- */
+function diff(){const out=[];const spec={Orders:{k:['Store'],t:'Checked out',b:'Checked out by',lab:r=>r.g('Store'),verb:'Checked out'},Groceries:{k:['Item'],t:'Got it',b:'Got by',lab:r=>r.g('Item'),verb:'Unpacked'},'Prep day':{k:['Stage','Step'],t:'Done',b:'Done by',lab:r=>r.g('Step'),verb:'Done'},Dinners:{k:['Date'],t:'Cooked',b:'Cooked by',lab:r=>r.g('Dinner'),verb:'Cooked'}};
+ for(const tb in spec){const sp=spec[tb],live=tbl(tb);const base=D.snap[tb];if(!base||!base[0])continue;const bh=base[0];const key=c=>sp.k.map(h=>c[bh.indexOf(h)]).join('|');const bmap=new Map(base.slice(1).map(c=>[key(c),c]));
+  for(const r of live.rows){const kk=sp.k.map(h=>r.g(h)).join('|'),b=bmap.get(kk);if(sp.lab(r)==='Note')continue;
+   if(!b){out.push({tab:tb,id:tb+'+'+kk,who:'',text:`Added: ${sp.lab(r)}`});continue}bmap.delete(kk);
+   if(isT(r.g(sp.t)))out.push({tab:tb,id:tb+'✓'+kk,who:String(r.g(sp.b)||''),text:`${sp.verb}: ${sp.lab(r)}`});
+   live.head.forEach((h,ci)=>{if([sp.t,sp.b,'Week of'].includes(h))return;const bi2=bh.indexOf(h);if(bi2<0)return;const bv=String(b[bi2]??''),lv=String(r.c[ci]??'');if(bv!==lv)out.push({tab:tb,id:tb+'~'+kk+h+lv,who:'',text:h==='Notes'?`Note on ${sp.lab(r)}: “${lv}”`:`${sp.lab(r)}: ${h} changed from “${bv||'blank'}” to “${lv||'blank'}”`})})}
+  for(const [kk,c] of bmap)if(c[bh.indexOf('Step')]!=='Note')out.push({tab:tb,id:tb+'-'+kk,who:'',text:`Removed: ${kk.split('|').pop()}`})}
+ return out}
+/* ---------- asking ---------- */
+const DAYS={monday:'mon',mon:'mon',tuesday:'tue',tue:'tue',wednesday:'wed',wed:'wed',thursday:'thu',thu:'thu',friday:'fri',fri:'fri',saturday:'sat',sunday:'sun'};
+const dayOfName=k=>D.dinners.findIndex(x=>DOWL[dinnerDate(x).getDay()].toLowerCase().startsWith(k));
+function route(raw){const s=raw.toLowerCase().trim();const who=NAMES.find(n=>s.includes(n.toLowerCase()))||(/\b(me|i|my)\b/.test(s)?S.who:null);
+ let day=null;for(const k in DAYS)if(new RegExp('\\b'+k+'\\b').test(s)){const x=dayOfName(DAYS[k]);if(x>=0)day=x}
+ const ti=dayIdx(now());if(/tomorrow/.test(s))day=ti>=0?ti+1:0;if(/tonight|today/.test(s))day=ti>=0?ti:0;const LD=Math.max(0,D.dinners.length-1);if(day!=null&&day>LD)day=LD;
+ if(/chang|what('s| is) new|did|updated|ticked|who /.test(s)&&!/what('s| is) for/.test(s))return{mode:'changes',person:who};
+ if(/\b(live|now|reset|back to now)\b/.test(s))return{live:true};
+ if(/order|cart|check ?out|deliver|shop|buy|grocer|store|unpack|missing|left to get/.test(s))return{mode:'shop'};
+ if(/prep|sunday|kits?\b|batch/.test(s))return{mode:'prep'};
+ if(/thaw|freezer|pull|move .*meat/.test(s)){const pd=/tomorrow|tonight|today/.test(s)||day==null?ti:day-1;return{mode:'pull',day:Math.max(0,Math.min(Math.max(0,LD-1),pd))}}
+ if(/cook|dinner|recipe|make|eat|supper|what('s| is) for/.test(s)||day!=null)return{mode:'cook',day:day??Math.max(0,ti)};
+ if(/done|recap|week/.test(s))return{mode:'done'};return null}
+function apply(r){S.say='';if(r.live){S.view=null;S.tset=null;HOOK.render();return}
+ const t={shop:S6(9),prep:S6(13),done:dD(D.dinners.length-1,20)}[r.mode];
+ if(r.mode==='cook'){S.cookStep=0;S.tset=dD(r.day,17.75)}else if(r.mode==='pull')S.tset=dD(r.day,19.75);else if(t!=null)S.tset=t;
+ if(r.mode==='changes')S.filter=r.person||'all';
+ S.view=r.mode==='changes'?{mode:'changes'}:null;HOOK.render()}
+function ask(text){if(!text.trim())return;const r=route(text);if(r){apply(r);return}
+ S.say=`Try “what's left to unpack”, “prep day”, “cook ${dname(Math.min(2,D.dinners.length-1))||'Wednesday'}”, “move the meat” or “what did ${NAMES[1]||NAMES[0]} change”.`;HOOK.render()}
+/* ---------- timer ---------- */
+function startTimer(m){S.timer={end:Date.now()+m*60000,total:m*60000,done:false};HOOK.render()}
+setInterval(()=>{if(!S.timer||S.timer.done)return;if(Date.now()>=S.timer.end){S.timer.done=true;HOOK.toast('Timer done');if(tts&&voiceOn)tts.speak('Timer done.')}},1000);
+/* ---------- voice, from the browser itself ---------- */
+(()=>{const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+ if(SR){const rec=new SR();rec.lang=navigator.language||'en-US';rec.interimResults=true;const h={p(){},f(){},s(){}};
+  rec.onresult=e=>{let t='',fin=false;for(let i=e.resultIndex;i<e.results.length;i++){t+=e.results[i][0].transcript;if(e.results[i].isFinal)fin=true}(fin?h.f:h.p)({text:t.trim()})};
+  rec.onstart=()=>h.s({state:'listening'});rec.onend=()=>h.s({state:'idle'});rec.onerror=e=>{if(e.error==='not-allowed'||e.error==='service-not-allowed')HOOK.toast('The microphone is off for this page')};
+  dict={start(){rec.continuous=micFor==='cook';try{rec.start()}catch(e){}return Promise.resolve()},stop(){try{rec.stop()}catch(e){}return Promise.resolve()},onPartial:f=>h.p=f,onFinal:f=>h.f=f,onState:f=>h.s=f}}
+ if('speechSynthesis' in window)tts={speak:t=>new Promise(res=>{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.onend=u.onerror=()=>res();speechSynthesis.speak(u)})}})();
+/* ---------- demo partner: ticks arrive on their own ---------- */
+const OTHER=()=>NAMES.find(n=>n!==S.who)||NAMES[0];
+const PART={on:true,last:Date.now()};
+async function partnerTick(force){if(MODE!=='demo'||(!PART.on&&!force)||S.pending.size)return null;const m=cur().mode,who=OTHER();
+ const pick=(tab,tickH,byH,skip)=>{const t=STORE[tab];if(!t)return null;const h=t[0],ti=h.indexOf(tickH),bi=h.indexOf(byH);const rows=t.map((c,i)=>[c,i]).slice(1).filter(([c])=>c[0]===D.week&&!isT(c[ti])&&!(skip&&skip(c,h)));if(!rows.length)return null;const [c,i]=rows[Math.floor(Math.random()*rows.length)];c[ti]=true;c[bi]=who;return{c,h,r:i+1,tab}};
+ let p=null,msg='';
+ if(m==='prep'){p=pick('Prep day','Done','Done by',(c,h)=>c[h.indexOf('Step')]==='Note');if(p)msg=`${who} finished “${p.c[p.h.indexOf('Step')]}”`}
+ if(!p&&(m==='shop'||m==='changes'||force)){p=pick('Groceries','Got it','Got by',(c,h)=>{const o=STORE.Orders,s=c[h.indexOf('Store')];const or=o&&o.find(x=>x[0]===D.week&&x[1]===s);return !!or&&!isT(or[o[0].indexOf('Checked out')])});if(p)msg=`${who} unpacked the ${String(p.c[p.h.indexOf('Item')]).toLowerCase()}`}
+ if(!p)return null;saveStore();await load();HOOK.onPartner({who,msg,tab:p.tab,r:p.r});return p}
+setInterval(()=>{if(MODE==='demo'&&!window.TOUR_ON&&Date.now()-PART.last>16000){PART.last=Date.now();partnerTick()}},2000);
+/* ---------- settings ---------- */
+function cfgLink(){if(!CFG)return '';const s=btoa(unescape(encodeURIComponent(JSON.stringify(CFG)))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');return location.origin+location.pathname+'#k='+s}
+function saveCfg(url,key,names){url=url.trim();key=key.trim();if(!/^https:\/\/script\.google\.com\/macros\/s\/[\w-]+\/exec$/.test(url))return 'The address should look like https://script.google.com/macros/s/…/exec';if(!key)return 'Paste the key from setKey';
+ const n=names.split(',').map(x=>x.trim()).filter(Boolean).slice(0,6);localStorage.setItem('wk_cfg',JSON.stringify({url,key,names:n.length?n:['Me']}));location.reload();return ''}
+function useDemo(){localStorage.removeItem('wk_cfg');location.reload()}
+async function bootData(){if(MODE==='demo'){demoBoot();await load()}else{await load();if(MODE==='sheet')setInterval(()=>{if(!document.hidden&&!S.pending.size)load()},60000)}}
+
+const hl=s=>esc(s).replace(/(\d+(?:\.\d+)?(?:\s\d\/\d)?\s?(?:g|kg|°C|minutes?))\b/g,'<span class="g">$1</span>');
 /* ---------- render ---------- */
 function setView(v,keepTime){S.view=v;if(!keepTime&&v&&v.t!=null)S.tset=v.t;morph()}
 function morph(){if(document.startViewTransition&&!matchMedia('(prefers-reduced-motion:reduce)').matches)document.startViewTransition(render);else render()}
-function render(){const m=cur();document.body.dataset.mode=m.mode;
- const c=$('#conn');c.classList.toggle('on',S.live);c.querySelector('span').textContent=S.live?`Demo kitchen · live`:(S.err?S.err:'Plan snapshot, read-only');
- for(const w of ['Jules','Theo'])$('#who-'+w).setAttribute('aria-pressed',S.who===w);
+function render(){if(!D.dinners.length)return renderEmpty();const m=cur();document.body.dataset.mode=m.mode;
+ const c=$('#conn');c.classList.toggle('on',S.live);c.querySelector('span').textContent=MODE==='demo'?'Demo household':S.live?`Your sheet · ${fmtT(S.at)}`:(S.err?'Sheet not reachable':'Connecting…');
+ $('#whoseg').innerHTML=NAMES.map((w,k)=>`<button data-who="${k}" aria-pressed="${S.who===w}">${esc(w)}</button>`).join('');
  renderRibbon();$('#say').innerHTML=S.say?`<div class="say">${S.say}</div>`:'';
  const v=VIEWS[m.mode](m);$('#title').textContent=v.title;$('#sub').textContent=v.sub||'';$('#headx').innerHTML=v.x||'';
  const keep=document.activeElement&&document.activeElement.id==='pscrub'?document.activeElement:null;$('#stage').innerHTML=v.html;
  if(keep){const nu=$('#pscrub');if(nu){keep.max=nu.max;keep.value=nu.value;nu.replaceWith(keep)}}
- $('#foot').innerHTML=`A made-up household with sample data. Nothing here is saved anywhere but this page. <button id="reset" style="min-height:32px;padding:2px 10px">Reset the demo</button>`;
+ $('#foot').innerHTML=MODE==='demo'?`A made-up household on a sample week. <button id="connect" style="min-height:32px;padding:2px 10px">Connect your own sheet</button> <button id="reset" style="min-height:32px;padding:2px 10px">Reset the demo</button>`:`Ticks save to your sheet as ${esc(S.who)}. <button id="refresh" style="min-height:32px;padding:2px 10px">Refresh</button> <button id="connect" style="min-height:32px;padding:2px 10px">Sheet settings</button>`;
  if(v.after)v.after()}
 function renderRibbon(){const t=now(),pos=Math.max(0,Math.min(MAXS,(t-T0)/STEP));
  if(!$('#bands').childElementCount){let b='',last=null,start=0;for(let s=0;s<=MAXS;s++){const md=s<MAXS?autoMode(T0+s*STEP).mode:null;if(md!==last){if(last)b+=`<i style="width:${(s-start)/MAXS*100}%;background:color-mix(in srgb,var(--${({shop:'gold',prep:'bas',cook:'tom',glance:'gold',pull:'ice',done:'bas'})[last]}) ${last==='glance'?22:last==='done'?30:70}%,transparent)" title="${last}"></i>`;last=md;start=s}}
-  $('#bands').innerHTML=b;$('#days').innerHTML=['Sat 5','Sun 6 · prep','Mon 7','Tue 8','Wed 9','Thu 10'].map(d=>`<span>${d}</span>`).join('');
+  $('#bands').innerHTML=b;$('#days').innerHTML=Array.from({length:Math.round(MAXS*STEP/DAY)},(_,k)=>{const x=new Date(T0+k*DAY);return `<span>${DOW[x.getDay()]} ${x.getDate()}${k===1?' · prep':''}</span>`}).join('');
   let ev='';D.dinners.forEach(x=>{const a=dinnerDate(x).getTime()+18*3600000;ev+=`<i class="ev" style="left:${(a-T0)/STEP/MAXS*100}%;background:var(--tom)"></i>`});$('#rib').insertAdjacentHTML('beforeend',ev)}
  $('#scrub').value=Math.round(pos);$('#now').style.left=`calc(${pos/MAXS*100}% - 1px)`;$('#nowlbl').textContent=(S.tset==null?'Now · ':'')+fmtT(t);
- const J=[['Live',null],['Shopping',S6(9)],['Prep day',S6(13)],['Mon dinner',dt(7,17.75)],['Mon pull',dt(7,19.75)],['Wed dinner',dt(9,17.75)],['Week done',dt(10,20)]];
+ const J=jumps();
  $('#jumps').innerHTML=J.map(([l,v],i)=>`<button data-jump="${i}" class="${(v===S.tset&&!S.view)?'cur':''}">${l}</button>`).join('')+`<button data-ch="1" class="${cur().mode==='changes'?'cur':''}">What changed</button>`;
  $('#jumps').J=J}
-const dt=(day,h)=>Math.round((new Date(2026,11,day).getTime()+h*3600000-T0)/STEP),S6=h=>dt(6,h);
 /* ---------- views ---------- */
 const VIEWS={
-shop(){const t=tbl('Groceries'),ti=t.ix('Got it');const rows=t.rows;const got=rows.filter(r=>isT(r.c[ti])).length;
- const stores=[['Warehouse club','Bulk meat and cheese'],['Grocery store','Pantry, rice and produce'],['Other','Staples you may already have']];
- const lane=([s,why])=>{const rs=rows.filter(r=>(r.g('Store')||'Other')===s);const g=rs.filter(r=>isT(r.c[ti])).length;let sec='',h='';
-  for(const r of rs){if(S.miss&&isT(r.c[ti]))continue;const se=r.g('Section');if(se!==sec){sec=se;h+=`<div class="sec">${esc(se)}</div>`}h+=item('Groceries',r,'Got it','Got by',r.g('Item'),r.g('Amount'),r.g('Brand and product')||r.g('Used in'))}
-  return `<section class="panel lane"><h3>${esc(s)}<small>${g} of ${rs.length}</small></h3><div class="sm mut">${why}</div><div class="bar"><i style="width:${rs.length?g/rs.length*100:0}%"></i></div>${h||'<p class="mut">Everything here is in hand.</p>'}</section>`};
- const p=rows.length?got/rows.length:0,C=2*Math.PI*50;
- return{title:got===rows.length?'Every ingredient is in hand':`${rows.length-got} things still to get or check in`,sub:`${D.batch} · groceries for the week of ${D.week}`,
- x:`<button id="miss" aria-pressed="${S.miss}">${S.miss?'Show everything':'Only what is missing'}</button>`,
- html:`<div class="ring"><svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="50" fill="none" stroke="var(--pan2)" stroke-width="12"/><circle cx="60" cy="60" r="50" fill="none" stroke="var(--acc)" stroke-width="12" stroke-linecap="round" stroke-dasharray="${C*p} ${C}" transform="rotate(-90 60 60)"/><text x="60" y="68" text-anchor="middle" font-family="Unbounded" font-size="24" fill="currentColor">${Math.round(p*100)}%</text></svg><div><div class="disp" style="font-size:22px">${got} of ${rows.length} checked in</div><div class="mut sm">Tap an item as it lands on the counter. Each store lane fills on its own.</div></div></div><div class="grid3">${stores.map(lane).join('')}</div>`}},
+shop(){const O=orders(),L=O.list;const open=L.filter(o=>!o.done),items=L.filter(o=>o.done).flatMap(o=>o.items),un=items.filter(r=>!gotIt(r)).length;
+ const ro=r=>`<div class="it ro"><span><span class="nm">${esc(r.g('Item'))}</span> <span class="g">${esc(r.g('Amount'))}</span><span class="sub">${esc(r.g('Brand and product')||r.g('Used in'))}</span></span></div>`;
+ const card=o=>{const n=o.items.length,u=o.items.filter(gotIt).length,w=o.row&&S.pending.has('Orders'+o.row.r);
+  return `<section class="panel lane order"><h3>${esc(o.store)}<small>${n} item${n===1?'':'s'}${o.total?' · '+esc(o.total):''}</small></h3>
+  <dl>${o.pay?`<div><dt>Card</dt><dd>${esc(o.pay)}${o.why?`<span>${esc(o.why)}</span>`:''}</dd></div>`:''}${o.delivery?`<div><dt>Delivery</dt><dd>${esc(o.delivery)}</dd></div>`:''}</dl>
+  ${o.tracked?`<div class="ctl"><button class="${o.done?'':'pri'}" data-order="${o.row.r}" ${w?'disabled':''} aria-pressed="${o.done}">${o.done?`Checked out${o.by?' by '+esc(o.by):''} ✓`:'I checked out'}</button>${o.link&&!o.done?`<a href="${esc(o.link)}" target="_blank" rel="noopener">Open the cart</a>`:''}</div>`:''}
+  <div class="sec">${o.done?`Unpack · ${u} of ${n}`:'In the cart'}</div><div class="bar"><i style="width:${n?u/n*100:0}%"></i></div>
+  ${o.items.filter(r=>!(S.miss&&gotIt(r))).map(r=>o.done?item('Groceries',r,'Got it','Got by',r.g('Item'),r.g('Amount'),r.g('Brand and product')||r.g('Used in')):ro(r)).join('')}</section>`};
+ const pan=O.pantry.length?`<section class="panel lane"><h3>Already on hand<small>${O.pantry.length}</small></h3><div class="sm mut">Not ordered. Tick each one once you've checked it's in the kitchen.</div>${O.pantry.filter(r=>!(S.miss&&gotIt(r))).map(r=>item('Groceries',r,'Got it','Got by',r.g('Item'),r.g('Amount'),r.g('Used in'))).join('')}</section>`:'';
+ const title=open.length?(open.length===1?`The ${open[0].store} cart is ready to check out`:`${open.length} carts are ready to check out`):un?`${un} thing${un===1?'':'s'} still to unpack`:'Everything is unpacked';
+ return{title,sub:`${D.batch} · groceries for the week of ${D.week}`,
+ x:`<button id="miss" aria-pressed="${S.miss}">${S.miss?'Show everything':'Only what is left'}</button>`,
+ html:`<p class="lede">${open.length?'The carts are filled and the card for each store is picked. Check out each one, then tick it here.':'The orders are placed. As each delivery arrives, tick items as you put them away.'}</p><div class="grid3">${L.map(card).join('')}${pan}</div>`}},
 prep(){const t=tbl('Prep day'),di=t.ix('Done');const steps=t.rows.filter(r=>r.g('Step')!=='Note');const notes={};t.rows.filter(r=>r.g('Step')==='Note').forEach(r=>notes[r.g('Stage')]=r.g('Details'));
  const done=steps.filter(r=>isT(r.c[di])).length;if(S.prepIdx==null||S.prepIdx>=steps.length){const f=steps.findIndex(r=>!isT(r.c[di]));S.prepIdx=f<0?steps.length-1:f}
  const s=steps[S.prepIdx];if(!s)return{title:'No prep steps in the sheet',html:''};
@@ -262,88 +405,54 @@ prep(){const t=tbl('Prep day'),di=t.ix('Done');const steps=t.rows.filter(r=>r.g(
  const miss=tbl('Groceries');const mi=miss.rows.filter(r=>!isT(r.g('Got it'))).length;
  const on=isT(s.c[di]),raw=/raw/i.test(s.g('Stage'));
  const up=steps.map((r,i)=>({r,i})).slice(Math.max(0,S.prepIdx-2),S.prepIdx+6).map(({r,i})=>`<li class="${isT(r.c[di])?'dn':''}"><span class="k">${i+1}</span><a href="#" data-pi="${i}" style="color:inherit;${i===S.prepIdx?'font-weight:800':''}">${esc(r.g('Step'))}</a></li>`).join('');
- return{title:done===steps.length?'Prep is done. Four kits are packed.':`Prep day: step ${S.prepIdx+1} of ${steps.length}`,sub:`${done} done${done&&steps.some(r=>r.g('Done by'))?' · '+[...new Set(steps.map(r=>r.g('Done by')).filter(Boolean))].join(' and '):''} · drag the bar or use arrow keys to move through the day`,
- html:`${mi?`<div class="note">${mi} grocery items aren't checked in yet. <a href="#" data-go="shop">See them</a></div>`:''}<div class="track">${track}</div>
+ return{title:done===steps.length?`Prep is done. ${D.dinners.length} kits are packed.`:`Prep day: step ${S.prepIdx+1} of ${steps.length}`,sub:`${done} done${done&&steps.some(r=>r.g('Done by'))?' · '+[...new Set(steps.map(r=>r.g('Done by')).filter(Boolean))].join(' and '):''} · drag the bar or use arrow keys to move through the day`,
+ html:`${mi?`<div class="note">${mi} grocery items aren't unpacked yet. <a href="#" data-go="shop">See them</a></div>`:''}<div class="track">${track}</div>
  <div class="big"><section class="panel step">${notes[s.g('Stage')]?`<div class="note ${raw?'raw':''}">${esc(notes[s.g('Stage')])}</div>`:''}<div class="sm mut">${esc(s.g('Stage'))}</div><h2>${esc(s.g('Step'))}</h2><div class="det">${hl(s.g('Details'))||'<span class="mut">No details for this one.</span>'}</div>
  <div class="ctl"><button data-pv="-1" aria-label="Previous step">←</button><button class="pri" data-pdone="1" ${S.pending.has('Prep day'+s.r)?'disabled':''}>${on?'Done ✓ (undo)':'Mark done'}</button><button data-pv="1" aria-label="Next step">→</button>${on&&s.g('Done by')?`<span class="by">by ${esc(s.g('Done by'))}</span>`:''}</div>
  <input class="scrub" type="range" id="pscrub" min="0" max="${steps.length-1}" value="${S.prepIdx}" aria-label="Scrub through prep steps"></section>
  <aside class="panel"><div class="sec" style="margin-top:0">Around this step</div><ul class="list">${up}</ul></aside></div>`,
  after(){S._steps=steps}}},
-cook(m){const i=m.day??0,d=D.dinners[i];const steps=[...d.steps,'Plate it. Protein boost is optional: '+d.boost];const k=Math.min(S.cookStep,steps.length-1);
+cook(m){const i=m.day??0,d=D.dinners[i];const steps=[...(d.steps.length?d.steps:['Open the full recipe for the steps.']),d.boost?'Plate it. Protein boost is optional: '+d.boost:'Plate it.'];const k=Math.min(S.cookStep,steps.length-1);
  const txt=steps[k];const refs=new Set();const body=esc(txt).replace(/(?<![\/.\d(])\b([1-5])\b(?!\s*(?:g\b|to\b|minutes?|min\b|Tbsp|tsp|cups?|°|\/|lb|oz|per\b))/g,(a,n)=>{refs.add(+n);return `<span class="ref">${n}</span>`});
  const mm=txt.match(/(\d+) to (\d+) minutes/)||txt.match(/(\d+) minutes/);const mins=mm?+(mm[2]||mm[1]):0;
- const dr=dinRow(i),ck=cooked(i);const meatOk=i===0||moved(i);
- return{title:`${['Monday','Tuesday','Wednesday','Thursday'][i]}: ${d.name}`,sub:`Kit ${i+1} · one skillet · step ${k+1} of ${steps.length}${ck?' · cooked'+(dr.g('Cooked by')?' by '+dr.g('Cooked by'):''):''}`,
- x:'',
+ const dr=dinRow(i),ck=cooked(i);const meatOk=!/freez/i.test(dr?.g('Meat is in')||'')||i===0||moved(i);
+ return{title:`${dname(i)}: ${d.name}`,sub:`Kit ${i+1} · step ${k+1} of ${steps.length}${ck?' · cooked'+(dr.g('Cooked by')?' by '+dr.g('Cooked by'):''):''}`,
+ x:/^https:\/\//.test(d.url)?`<a href="${esc(d.url)}" target="_blank" rel="noopener">Full recipe</a>`:'',
  html:`${!meatOk?`<div class="note raw">Bag 1 should have moved to the fridge last night, and nothing here says it did. Check that it's thawed before you start.</div>`:''}<div class="kit">${d.parts.map((p,j)=>`<div class="bub ${refs.has(j+1)?'hot':''}"><b>${j+1}</b><span>${esc(p[0])}<small>${esc(p[1])}${j===0?', kept outside the kit':''}</small></span></div>`).join('')}</div>
  <section class="panel"><div class="cookstep" id="cstep">${body}</div>
  <div class="ctl"><button data-cv="-1">← Back</button><button class="pri" data-cv="1" ${k===steps.length-1?'disabled':''}>Next →</button>
- ${tts?`<button id="read">🔊 Read it</button>`:''}${dict?`<button id="cmic" class="${micFor==='cook'?'mic live':''}" style="${micFor==='cook'?'width:auto;border-radius:14px;padding:8px 16px':''}">${micFor==='cook'?'Listening…':'🎙 Hands-free'}</button>`:''}
+ ${tts?`<button id="read">Read aloud</button>`:''}${dict?`<button id="cmic" class="${micFor==='cook'?'mic live':''}" style="${micFor==='cook'?'width:auto;border-radius:14px;padding:8px 16px':''}">${micFor==='cook'?'Listening…':'Hands-free'}</button>`:''}
  ${mins?`<button id="tmr" data-m="${mins}">Start ${mins}:00 timer</button>`:''}
  ${k===steps.length-1?`<button class="pri" id="cooked" ${S.pending.has('Dinners'+dr?.r)?'disabled':''}>${ck?'Cooked ✓ (undo)':'Mark cooked'}</button>`:''}</div>
  <div class="timer" id="tbox"></div>
  ${micFor==='cook'?`<p class="sm mut">Say “next”, “back”, “read it”, “timer 6 minutes”, “stop timer” or “done”.</p>`:''}
- <div class="nut"><span><b>${d.kcal}</b>kcal a plate</span><span><b>${d.pro} g</b>protein a plate</span><span><b>${d.bpro} g</b>with a boost pack (${d.bkcal} kcal)</span></div></section>`,after:drawTimer}},
+ ${d.kcal?`<div class="nut"><span><b>${d.kcal}</b>kcal a plate</span><span><b>${d.pro} g</b>protein a plate</span>${d.bpro?`<span><b>${d.bpro} g</b>with a boost pack (${d.bkcal} kcal)</span>`:''}</div>`:''}</section>`,after:drawTimer}},
 glance(m){const i=m.day,d=D.dinners[i];const ck=cooked(i);
  return{title:ck?`${d.name} is already cooked`:`Tonight: ${d.name}`,sub:`Dinner at 6. Kit ${i+1} is in the fridge; bag 1 is the meat.`,x:`<button class="pri" data-cook="${i}">Start cooking</button>`,html:tiles(i)}},
-pull(m){const i=m.day,n=D.dinners[i+1];const done=moved(i+1);const bag=n.parts[0][0];
- return{title:done?`${n.name.split(' with ')[0]} meat is thawing`:`Move tomorrow's meat to the fridge`,sub:`So ${n.name} is thawed for ${['Tuesday','Wednesday','Thursday'][i]}. ${cooked(i)?'Tonight is marked cooked.':''}`,
+pull(m){const i=m.day,n=D.dinners[i+1];const done=moved(i+1);const bag=n.parts[0]?.[0]||'the meat';
+ return{title:done?`${n.name.split(' with ')[0]} meat is thawing`:`Move tomorrow's meat to the fridge`,sub:`So ${n.name} is thawed for ${dname(i+1)}. ${cooked(i)?'Tonight is marked cooked.':''}`,
  html:`<div class="pull"><div class="fz"><h3>Freezer</h3>${done?'<span class="mut">Empty slot</span>':`<div class="bag">Bag 1 · ${esc(bag)}</div>`}</div><div class="arrow">→</div><div class="fz fr"><h3>Fridge</h3>${done?`<div class="bag fly">Bag 1 · ${esc(bag)}</div>`:'<span class="mut">Bottom shelf, on a plate</span>'}</div></div>
  <div class="ctl"><button class="pri" id="moved" ${done?'disabled':''}>${done?'Moved ✓':'I moved it'}</button><span class="mut sm">Saves a line in that dinner's Notes in the sheet.</span></div>${tiles(i)}`}},
 done(){const n=D.dinners.filter((_,i)=>cooked(i)).length;const by={};D.dinners.forEach((_,i)=>{const w=dinRow(i)?.g('Cooked by');if(w&&cooked(i))by[w]=(by[w]||0)+1});
  const next=(S.tabs.Dinners||[]).slice(1).some(r=>r[0]&&r[0]!==D.week&&r[0]!=='Week of');
- return{title:n===4?'All four dinners cooked. Batch 1 is a wrap.':`${n} of 4 dinners cooked this week`,sub:Object.entries(by).map(([w,c])=>`${w} cooked ${c}`).join(' · ')||'Nobody has marked a dinner cooked yet.',
- html:`${tiles(-1)}<section class="panel" style="margin-top:16px"><div class="disp" style="font-size:20px">${next?'The next week is already in the sheet.':'Nothing is planned for next week yet.'}</div><p class="mut">${next?'Scrub forward once its dates are set.':'Ask for batch 2 in the meal plan chat and it lands here.'}</p></section>`}},
+ const tot=D.dinners.length;return{title:n===tot&&tot?`All ${tot} dinners cooked. ${D.batch||'This week'} is a wrap.`:`${n} of ${tot} dinners cooked this week`,sub:Object.entries(by).map(([w,c])=>`${w} cooked ${c}`).join(' · ')||'Nobody has marked a dinner cooked yet.',
+ html:`${tiles(-1)}<section class="panel" style="margin-top:16px"><div class="disp" style="font-size:20px">${next?'The next week is already in the sheet.':'Nothing is planned for next week yet.'}</div><p class="mut">${next?'Scrub forward once its dates are set.':'Add next week\'s rows to the sheet and they show up here.'}</p></section>`}},
 changes(m){const all=diff();const f=S.filter;const show=all.filter(c=>f==='all'||(f==='none'?!c.who:c.who.toLowerCase()===f.toLowerCase()));
- const cnt=w=>all.filter(c=>w==='none'?!c.who:c.who===w).length,A=cnt('Jules'),M=cnt('Theo'),N=cnt('none'),T=A+M+N||1;
+ const cnt=w=>all.filter(c=>w==='none'?!c.who:c.who===w).length,P1=NAMES[0],P2=NAMES[1]||'',A=cnt(P1),M=P2?cnt(P2):0,N=all.length-A-M,T=all.length||1;
  const seen=new Set(ls.get('seen',[]));
  const groups={};show.forEach(c=>(groups[c.tab]=groups[c.tab]||[]).push(c));
  return{title:f==='all'?(all.length?`${all.length} changes since the plan was made`:'Nothing has changed yet'):(show.length?`${f==='none'?'Unsigned':f} changed ${show.length} thing${show.length===1?'':'s'}`:`${f==='none'?'Nobody unsigned':f} hasn't changed anything yet`),
- sub:S.live?'Compared with the plan as it was made. Every tick shows who did it.':'Connect the sheet to see live changes; this is the plan as built.',
- x:`<div class="seg">${[['all','Everyone'],['Jules','Jules'],['Theo','Theo'],['none','No name']].map(([k,l])=>`<button data-f="${k}" aria-pressed="${f===k}">${l}</button>`).join('')}</div>`,
+ sub:MODE==='demo'?'Compared with the plan as it was made. Every tick shows who did it.':'Compared with the plan when this device first opened it this week.',
+ x:`<div class="seg">${[['all','Everyone'],...NAMES.slice(0,2).map(n=>[n,n]),['none','No name']].map(([k,l])=>`<button data-f="${k}" aria-pressed="${f===k}">${l}</button>`).join('')}</div>`,
  html:`<section class="panel"><div class="meter"><i style="width:${A/T*100}%;background:var(--gold)">${A||''}</i><i style="width:${M/T*100}%;background:var(--teal)">${M||''}</i><i style="width:${N/T*100}%;background:var(--mut)">${N||''}</i></div>
- <div class="legend"><span style="--c:var(--gold)">Jules ${A}</span><span style="--c:var(--teal)">Theo ${M}</span><span style="--c:var(--mut)">No name ${N}</span></div></section>
- <div class="grid3" style="margin-top:14px">${['Groceries','Prep day','Dinners'].map(tb=>`<section class="panel"><h3 style="font-size:18px">${tb}</h3><ul class="list feed">${(groups[tb]||[]).map(c=>`<li><span>${esc(c.text)}${c.who?` <span class="by">${esc(c.who)}</span>`:''}${seen.has(c.id)?'':'<span class="new">new</span>'}</span></li>`).join('')||'<li class="mut">No changes</li>'}</ul></section>`).join('')}</div>
+ <div class="legend"><span style="--c:var(--gold)">${esc(P1)} ${A}</span>${P2?`<span style="--c:var(--teal)">${esc(P2)} ${M}</span>`:''}<span style="--c:var(--mut)">No name ${N}</span></div></section>
+ <div class="grid3" style="margin-top:14px">${['Orders','Groceries','Prep day','Dinners'].filter(tb=>S.tabs[tb]).map(tb=>`<section class="panel"><h3 style="font-size:18px">${tb}</h3><ul class="list feed">${(groups[tb]||[]).map(c=>`<li><span>${esc(c.text)}${c.who?` <span class="by">${esc(c.who)}</span>`:''}${seen.has(c.id)?'':'<span class="new">new</span>'}</span></li>`).join('')||'<li class="mut">No changes</li>'}</ul></section>`).join('')}</div>
  <div class="ctl"><button id="seen">Mark all as seen</button><span class="sm mut">“New” means new since you last pressed this on this device.</span></div>`}}};
 function item(tab,r,tH,bH,name,amt,sub){const on=isT(r.g(tH)),w=S.pending.has(tab+r.r);return `<button class="it ${on?'on':''} ${w?'wait':''}" data-tick="${esc(tab)}|${r.r}" aria-pressed="${on}"><span class="box">${on?'✓':''}</span><span><span class="nm">${esc(name)}</span> <span class="g">${esc(amt)}</span>${on&&r.g(bH)?`<span class="by">${esc(r.g(bH))}</span>`:''}<span class="sub">${esc(sub)}</span></span></button>`}
-function tiles(today){return `<div class="tiles">${D.dinners.map((d,i)=>{const r=dinRow(i),ck=cooked(i);return `<div class="tile ${i===today?'today':''}"><span class="d">${['Mon','Tue','Wed','Thu'][i]} · Kit ${i+1}</span><h3>${esc(d.name)}</h3><span class="sm">${ck?`<span class="ok">Cooked${r.g('Cooked by')?' by '+esc(r.g('Cooked by')):''}</span>`:`<span class="mut">${i===0?'Meat in fridge':moved(i)?'<span class="ok">Meat in fridge</span>':'Meat in freezer until '+esc(r?.g('Move meat to fridge')||'the night before')}</span>`}</span><button data-cook="${i}" style="margin-top:auto">Cook view</button></div>`}).join('')}</div>`}
-function diff(){const out=[];const spec={Groceries:{k:['Item'],t:'Got it',b:'Got by',lab:r=>r.g('Item'),verb:'got'},'Prep day':{k:['Stage','Step'],t:'Done',b:'Done by',lab:r=>r.g('Step'),verb:'did'},Dinners:{k:['Date'],t:'Cooked',b:'Cooked by',lab:r=>r.g('Dinner'),verb:'cooked'}};
- for(const tb in spec){const sp=spec[tb],live=tbl(tb);const base=D.snap[tb],bh=base[0];const key=c=>sp.k.map(h=>c[bh.indexOf(h)]).join('|');const bmap=new Map(base.slice(1).map(c=>[key(c),c]));
-  for(const r of live.rows){const kk=sp.k.map(h=>r.g(h)).join('|'),b=bmap.get(kk);if(sp.lab(r)==='Note')continue;
-   if(!b){out.push({tab:tb,id:tb+'+'+kk,who:'',text:`Added: ${sp.lab(r)}`});continue}bmap.delete(kk);
-   if(isT(r.g(sp.t)))out.push({tab:tb,id:tb+'✓'+kk,who:String(r.g(sp.b)||''),text:`${sp.verb==='did'?'Done':sp.verb==='got'?'Got':'Cooked'}: ${sp.lab(r)}`});
-   live.head.forEach((h,ci)=>{if([sp.t,sp.b,'Week of'].includes(h))return;const bv=String(b[bh.indexOf(h)]??''),lv=String(r.c[ci]??'');if(bh.indexOf(h)>=0&&bv!==lv&&!(bv===''&&lv===''))out.push({tab:tb,id:tb+'~'+kk+h+lv,who:'',text:h==='Notes'?`Note on ${sp.lab(r)}: “${lv}”`:`${sp.lab(r)}: ${h} changed from “${bv||'blank'}” to “${lv||'blank'}”`})})}
-  for(const [kk,c] of bmap)if(c[bh.indexOf('Step')]!=='Note')out.push({tab:tb,id:tb+'-'+kk,who:'',text:`Removed: ${kk.split('|').pop()}`})}
- return out}
+function tiles(today){return `<div class="tiles">${D.dinners.map((d,i)=>{const r=dinRow(i),ck=cooked(i);return `<div class="tile ${i===today?'today':''}"><span class="d">${dname(i).slice(0,3)} · Kit ${i+1}</span><h3>${esc(d.name)}</h3><span class="sm">${ck?`<span class="ok">Cooked${r.g('Cooked by')?' by '+esc(r.g('Cooked by')):''}</span>`:`<span class="mut">${!/freez/i.test(r?.g('Meat is in')||'')?'Meat in fridge':moved(i)?'<span class="ok">Meat in fridge</span>':'Meat in freezer until '+esc(r?.g('Move meat to fridge')||'the night before')}</span>`}</span><button data-cook="${i}" style="margin-top:auto">Cook view</button></div>`}).join('')}</div>`}
 /* ---------- timer ---------- */
 function drawTimer(){const b=$('#tbox');if(!b||!S.timer)return;const left=Math.max(0,S.timer.end-Date.now()),p=left/S.timer.total,C=2*Math.PI*34;const s=Math.ceil(left/1000);
  b.innerHTML=`<svg viewBox="0 0 84 84"><circle cx="42" cy="42" r="34" fill="none" stroke="var(--pan2)" stroke-width="8"/><circle cx="42" cy="42" r="34" fill="none" stroke="var(--tom)" stroke-width="8" stroke-dasharray="${C*p} ${C}" transform="rotate(-90 42 42)"/></svg><div><div class="disp" style="font-size:30px">${Math.floor(s/60)}:${String(s%60).padStart(2,'0')}</div><button id="tstop" style="min-height:34px;padding:2px 12px">${left?'Stop':'Clear'}</button></div>`}
-function startTimer(m){S.timer={end:Date.now()+m*60000,total:m*60000,done:false};drawTimer()}
-setInterval(()=>{if(!S.timer)return;drawTimer();if(!S.timer.done&&Date.now()>=S.timer.end){S.timer.done=true;toast('Timer done');if(tts&&voiceOn)tts.speak('Timer done.').catch(()=>{})}},1000);
-/* ---------- ask ---------- */
-const DAYS={monday:0,mon:0,tuesday:1,tue:1,wednesday:2,wed:2,thursday:3,thu:3};
-function route(raw){const s=raw.toLowerCase().trim();const who=/theo/.test(s)?'Theo':/\bjules\b/.test(s)?'Jules':/\b(me|i|my)\b/.test(s)?S.who:null;
- let day=null;for(const k in DAYS)if(new RegExp('\\b'+k+'\\b').test(s))day=DAYS[k];
- const ti=dayIdx(now());if(/tomorrow/.test(s))day=ti>=0?ti+1:0;if(/tonight|today/.test(s))day=ti>=0?ti:0;if(day!=null&&day>3)day=3;
- if(/chang|what('s| is) new|did|updated|ticked|who /.test(s)&&!/what('s| is) for/.test(s))return{mode:'changes',person:who};
- if(/\b(live|now|reset|back to now)\b/.test(s))return{live:true};
- if(/shop|buy|grocer|store|cart|missing|left to get|need to get|club|market/.test(s))return{mode:'shop',miss:/missing|left|need/.test(s)};
- if(/prep|sunday|kits?\b|batch/.test(s))return{mode:'prep'};
- if(/thaw|freezer|pull|move .*meat/.test(s)){const pd=/tomorrow|tonight|today/.test(s)||day==null?ti:day-1;return{mode:'pull',day:Math.max(0,Math.min(2,pd))}}
- if(/cook|dinner|recipe|make|eat|supper|what('s| is) for/.test(s)||day!=null)return{mode:'cook',day:day??Math.max(0,ti)};
- if(/done|recap|week/.test(s))return{mode:'done'};return null}
-function apply(r){S.say='';if(r.live){S.view=null;S.tset=null;morph();return}
- const t={shop:S6(9),prep:S6(13),done:dt(10,20)}[r.mode];
- if(r.mode==='cook'){S.cookStep=0;S.tset=dt(7+r.day,17.75)}else if(r.mode==='pull')S.tset=dt(7+r.day,19.75);else if(t!=null)S.tset=t;
- if(r.mode==='changes')S.filter=r.person||'all';if(r.miss!=null)S.miss=r.miss;
- S.view=r.mode==='changes'?{mode:'changes'}:null;if(r.answer)S.say=esc(r.answer);morph()}
-async function ask(text){if(!text.trim())return;const r=route(text);if(r){apply(r);return}
- if(!sample){S.say=`Try “what's left to buy”, “prep day”, “cook Wednesday”, “move the meat” or “what did Theo change”.`;render();return}
- S.say='Thinking…';render();
- const g=tbl('Groceries'),p=tbl('Prep day');const ctx={now:fmtT(now()),dinners:D.dinners.map((d,i)=>({day:['Mon Dec 7','Tue Dec 8','Wed Dec 9','Thu Dec 10'][i],name:d.name,kit:d.parts.map(x=>x[0]),steps:d.steps,kcal:d.kcal,protein_g:d.pro,cooked:cooked(i)})),missing_groceries:g.rows.filter(r=>!isT(r.g('Got it'))).map(r=>r.g('Item')+' '+r.g('Amount')),prep_done:p.rows.filter(r=>isT(r.g('Done'))).length,prep_total:p.rows.filter(r=>r.g('Step')!=='Note').length,changes:diff().slice(0,30).map(c=>c.text+(c.who?' ('+c.who+')':''))};
- try{const out=await sample.json([{role:'user',content:`You drive a kitchen meal-plan screen for a household. Pick the view that best answers the question and give a one or two sentence answer from the data only. Weights in grams with volume beside if you give amounts. Reply as JSON: {"mode":"shop|prep|cook|pull|done|changes","day":0-3 or null (0=Mon Dec 7),"person":"Jules"|"Theo"|null,"answer":"..."}.\nDATA: ${JSON.stringify(ctx)}\nQUESTION: ${text}`}],{modelTier:'quick'});
-  const m=['shop','prep','cook','pull','done','changes'].includes(out?.mode)?out.mode:'shop';apply({mode:m,day:Number.isInteger(out?.day)?Math.max(0,Math.min(3,out.day)):0,person:['Jules','Theo'].includes(out?.person)?out.person:null,answer:String(out?.answer||'').slice(0,400)})}
- catch(e){S.say=e&&e.code==='not_granted'?'Asking Claude is off for this page. The quick words still work.':'Claude didn\'t answer just now. Try “prep day” or “cook Tuesday”.';sample=e&&e.code==='not_granted'?null:sample;render()}}
 /* ---------- voice ---------- */
 function cookCmd(s){s=s.toLowerCase();const m=cur();if(m.mode!=='cook')return ask(s);
  if(/next|continue|go on/.test(s))return cstep(1,true);if(/back|previous|last step/.test(s))return cstep(-1,true);
@@ -353,10 +462,11 @@ function readStep(){const e=$('#cstep');if(micFor){toast('Tap Listening to stop 
 function cstep(dlt,speak){const m=cur(),n=D.dinners[m.day??0].steps.length+1;S.cookStep=Math.max(0,Math.min(n-1,S.cookStep+dlt));render();if(speak&&voiceOn&&!micFor)readStep()}
 /* ---------- events ---------- */
 document.addEventListener('click',async e=>{const b=e.target.closest('button,a[data-pi],a[data-go]');if(!b)return;
- if(b.id==='who-Jules'||b.id==='who-Theo'){S.who=b.id.slice(4);ls.set('who',S.who);render();return}
+ if(b.dataset.who!=null){S.who=NAMES[+b.dataset.who];ls.set('who',S.who);render();return}
  if(b.dataset.jump!=null){const v=$('#jumps').J[+b.dataset.jump][1];S.view=null;S.say='';S.tset=v;S.cookStep=0;morph();return}
  if(b.dataset.ch){S.view={mode:'changes'};S.say='';morph();return}
- if(b.dataset.go){e.preventDefault();apply({mode:b.dataset.go,miss:true});return}
+ if(b.dataset.go){e.preventDefault();S.miss=true;apply({mode:b.dataset.go});return}
+ if(b.dataset.order){const row=tbl('Orders').rows.find(x=>x.r==b.dataset.order);if(row)await tick('Orders',row,'Checked out','Checked out by','Checked out '+row.g('Store'));return}
  if(b.dataset.tick){const [tab,r]=b.dataset.tick.split('|');const row=tbl(tab).rows.find(x=>x.r==r);if(row)await tick(tab,row,'Got it','Got by',row.g('Item'));return}
  if(b.dataset.pi!=null){e.preventDefault();S.prepIdx=+b.dataset.pi;render();return}
  if(b.dataset.pv){S.prepIdx=Math.max(0,Math.min((S._steps?.length||1)-1,S.prepIdx+ +b.dataset.pv));render();return}
@@ -364,13 +474,14 @@ document.addEventListener('click',async e=>{const b=e.target.closest('button,a[d
  if(b.dataset.cv){cstep(+b.dataset.cv,false);return}
  if(b.dataset.cook!=null){apply({mode:'cook',day:+b.dataset.cook});return}
  if(b.dataset.f){S.filter=b.dataset.f;render();return}
- switch(b.id){case 'miss':S.miss=!S.miss;render();break;case 'refresh':load(true);break;case 'connect':load(true);break;
-  case 'read':voiceOn=true;readStep();break;case 'tmr':startTimer(+b.dataset.m);break;case 'tstop':S.timer=null;$('#tbox').innerHTML='';break;
+ switch(b.id){case 'miss':S.miss=!S.miss;render();break;case 'refresh':load(true);break;case 'connect':openSetup();break;
+  case 'read':voiceOn=true;readStep();break;case 'tmr':startTimer(+b.dataset.m);break;case 'tstop':S.timer=null;{const tb=$('#tbox');if(tb)tb.innerHTML=''};break;
   case 'cooked':{const i=cur().day??0;const r=dinRow(i);if(r)await tick('Dinners',r,'Cooked','Cooked by','Cooked '+D.dinners[i].name);break}
-  case 'moved':{const i=cur().day,r=dinRow(i+1),t=tbl('Dinners'),ni=t.ix('Notes');if(!r||ni<0)break;const old=String(r.c[ni]||'');const d=new Date();await setCells('Dinners',r,[t.ix('Date'),t.ix('Dinner')],[[ni,(old?old+' · ':'')+`Meat moved to fridge (${S.who}, ${fmtT(d.getTime())})`]],'Moved meat for '+D.dinners[i+1].name);break}
-  case 'reset':localStorage.clear();location.reload();break;
-  case 'tourbtn':TOUR.on?tourStop():tourStart();break;case 'tnext':tourGo(TOUR.i+1);break;case 'tprev':tourGo(TOUR.i-1);break;
-  case 'partner':PART.on=!PART.on;drawTour();toast(PART.on?OTHER()+'\'s ticks will arrive live':'Partner ticks paused');break;
+  case 'moved':await markMoved(cur().day+1);break;
+  case 'reset':demoReset();break;case 'tourbtn':TOUR.on?tourStop():tourStart();break;case 'tnext':tourGo(TOUR.i+1);break;case 'tprev':tourGo(TOUR.i-1);break;
+  case 'partner':PART.on=!PART.on;drawTour();toast(PART.on?OTHER()+'’s ticks will arrive live':'Partner ticks paused');break;
+  case 'su-save':{const m=saveCfg($('#su-url').value,$('#su-key').value,$('#su-names').value);$('#su-msg').textContent=m;break}
+  case 'su-demo':useDemo();break;case 'su-link':{const l=cfgLink();if(!l){$('#su-msg').textContent='Connect first, then copy the link.';break}try{await navigator.clipboard.writeText(l);$('#su-msg').textContent='Link copied. Open it on the other phone once; it remembers.'}catch(err){$('#su-msg').textContent=l}break}
   case 'seen':ls.set('seen',diff().map(c=>c.id));render();break;
   case 'askmic':case 'cmic':{if(!dict)break;if(micFor){dict.stop().catch(()=>{});micFor=null;render();break}micFor=b.id==='cmic'?'cook':'ask';dict.start().catch(err=>{micFor=null;toast(err&&err.code==='not_granted'?'Microphone is off for this page':'Could not start listening');render()});render();break}}});
 $('#askf').addEventListener('submit',e=>{e.preventDefault();const v=$('#ask').value;$('#ask').value='';ask(v)});
@@ -379,68 +490,54 @@ document.addEventListener('keydown',e=>{if(e.target.tagName==='INPUT'&&e.target.
  if(m==='prep'){e.preventDefault();S.prepIdx=Math.max(0,Math.min(S._steps.length-1,S.prepIdx+d));render();$('#pscrub')?.focus()}else if(m==='cook'){e.preventDefault();cstep(d,false)}});
 document.addEventListener('input',e=>{if(e.target.id==='pscrub'){S.prepIdx=+e.target.value;render()}});
 let tt;function toast(m){clearTimeout(tt);let t=$('.toast');if(!t){t=document.createElement('div');t.className='toast';t.setAttribute('role','status');document.body.append(t)}t.textContent=m;tt=setTimeout(()=>t.remove(),3200)}
-/* ---------- boot ---------- */
-/* ---------- demo: in-page store instead of a sheet ---------- */
-const STORE=ls.get('store',null)||JSON.parse(JSON.stringify(D.snap));
-const saveStore=()=>ls.set('store',STORE);
-const A1=r=>{const m=r.match(/^'?(.+?)'?!([A-Z])(\d+)(?::([A-Z])(\d+))?$/);return{tab:m[1],c:m[2].charCodeAt(0)-65,r:+m[3]}};
-const nap=ms=>new Promise(r=>setTimeout(r,ms));
-mcp={async callTool(srv,tool,inp){await nap(90);const a=A1(inp.range),tb=STORE[a.tab];
- if(tool==='get_values')return{payload:{values:a.r===1?JSON.parse(JSON.stringify(tb)):[tb[a.r-1].slice()]}};
- const row=tb[a.r-1];while(row.length<=a.c)row.push('');row[a.c]=inp.values[0][0];saveStore();return{payload:{updatedCells:1}}}};
-const OTHER=()=>S.who==='Jules'?'Theo':'Jules';
-/* partner ticks arrive on their own */
-const PART={on:true,last:0};
-function flash(sel){const e=document.querySelector(sel);if(!e)return;e.classList.remove('flash');void e.offsetWidth;e.classList.add('flash')}
-async function partnerTick(force){if(!PART.on&&!force)return;if(S.pending.size)return;const m=cur().mode,who=OTHER();
- const pick=(tab,tickH,byH,skip)=>{const t=STORE[tab],h=t[0],ti=h.indexOf(tickH),bi=h.indexOf(byH);const rows=t.map((c,i)=>[c,i]).slice(1).filter(([c])=>!isT(c[ti])&&!(skip&&skip(c,h)));if(!rows.length)return null;const [c,i]=rows[Math.floor(Math.random()*rows.length)];c[ti]=true;c[bi]=who;return{c,h,i}};
- let msg=null;
- if(m==='prep'){const r=pick('Prep day','Done','Done by',(c,h)=>c[h.indexOf('Step')]==='Note');if(r)msg=`${who} finished “${r.c[r.h.indexOf('Step')]}”`}
- if(!msg&&(m==='shop'||m==='changes'||force)){const r=pick('Groceries','Got it','Got by');if(r)msg=`${who} got ${r.c[r.h.indexOf('Item')].toLowerCase()}`}
- if(!msg)return;saveStore();await load();toast(msg);flash('#conn')}
-setInterval(()=>{if(!TOUR.on&&Date.now()-PART.last>14000){PART.last=Date.now();partnerTick()}},2000);
+
 /* ---------- guided tour ---------- */
-const TOUR={on:false,i:0,tm:null};
+const TOUR={on:false,i:0,tm:null};function flash(sel){const e=document.querySelector(sel);if(!e)return;e.classList.remove('flash');void e.offsetWidth;e.classList.add('flash')}
 const J=i=>()=>document.querySelector(`[data-jump="${i}"]`)?.click();
 const clickSel=s=>()=>document.querySelector(s)?.click();
 const typeAsk=q=>async()=>{const a=$('#ask');a.value='';for(const ch of q){a.value+=ch;await nap(45)}await nap(350);$('#askf').requestSubmit()};
 const STEPS=[
- {cap:'One screen that changes shape with the week. Nothing to navigate: it shows what matters right now.',d:5200,go:async()=>{J(0)();}},
- {cap:'Sunday morning it is the shopping trip, sorted by store, with a ring for how much is in hand.',d:5600,go:async()=>{J(1)();await nap(1600);await partnerTick(true)}},
- {cap:'Tap what is in the cart. Theo is shopping too, and those ticks land here live.',d:6200,go:async()=>{await nap(500);clickSel('[data-tick]:not(.on)')();await nap(1800);await partnerTick(true)}},
- {cap:'One tap hides everything already in hand.',d:4200,go:async()=>{clickSel('#miss')()}},
- {cap:'Sunday afternoon it becomes a prep line. Scrub through the stations, mark each step done.',d:6800,go:async()=>{J(2)();await nap(1500);clickSel('[data-pdone]')();await nap(1600);await partnerTick(true)}},
- {cap:'Monday at dinner it is a hands-free cook view: numbered bags light up for each step, with a timer and read-aloud.',d:7200,go:async()=>{J(3)();await nap(2600);clickSel('[data-cv="1"]')()}},
- {cap:'After dinner it reminds you which frozen bag moves to the fridge for tomorrow.',d:5200,go:async()=>{J(4)()}},
+ {cap:'One screen that changes with the week. It shows what matters now, and nothing else.',d:5200,go:async()=>{J(0)();}},
+ {cap:'Saturday night the household’s assistant has filled a cart at each store and picked the card that pays best there.',d:6400,go:async()=>{J(1)();}},
+ {cap:'Check out each cart and tick it here. The other person sees it at once.',d:5600,go:async()=>{clickSel('[data-order]:not([aria-pressed=true])')()}},
+ {cap:'Sunday morning the deliveries arrive. Tick things as they go into the fridge. Theo is unpacking too.',d:6400,go:async()=>{clickSel('[data-order]:not([aria-pressed=true])')();await nap(1400);clickSel('[data-tick]:not(.on)')();await nap(1600);await partnerTick(true)}},
+ {cap:'Sunday afternoon it becomes the prep line. Each step, one at a time, ticked as it is done.',d:6800,go:async()=>{J(2)();await nap(1500);clickSel('[data-pdone]')();await nap(1600);await partnerTick(true)}},
+ {cap:'At dinner it is a hands-free cook view: the numbered bags for each step, a timer and read-aloud.',d:7200,go:async()=>{J(3)();await nap(2600);clickSel('[data-cv="1"]')()}},
+ {cap:'After dinner it says which frozen bag moves to the fridge for tomorrow.',d:5200,go:async()=>{J(4)()}},
  {cap:'Ask it anything. “What did Theo change?” builds that view from every tick.',d:7400,go:typeAsk('what did Theo change')},
- {cap:'By Thursday night it is a recap of the week. That is the tour. Everything is yours to tap.',d:5600,go:async()=>{J(6)()}}];
-function drawTour(){const b=$('#tour');if(!b)return;const n=STEPS.length;
- b.innerHTML=`<div class="tcap">${TOUR.on?esc(STEPS[TOUR.i].cap):'A made-up household, Jules and Theo, on a sample week. Play the tour, or tap around.'}</div>
- <div class="tbar"><button id="tourbtn" class="pri">${TOUR.on?'Pause tour':'▶ Play the tour'}</button>${TOUR.on?`<button id="tprev" aria-label="Back">←</button><button id="tnext" aria-label="Next">→</button>`:''}
+ {cap:'By Thursday night it is a quiet recap of the week. That is the tour.',d:5600,go:async()=>{J(6)()}}];
+function drawTour(){const b=$('#tour');if(!b)return;b.hidden=MODE!=='demo';if(b.hidden)return;const n=STEPS.length;
+ b.innerHTML=`<div class="tcap">${TOUR.on?esc(STEPS[TOUR.i].cap):'A made-up household, on a sample week. Play the tour, or tap around.'}</div>
+ <div class="tbar"><button id="tourbtn" class="pri">${TOUR.on?'Pause tour':'Play the tour'}</button>${TOUR.on?`<button id="tprev" aria-label="Back">←</button><button id="tnext" aria-label="Next">→</button>`:''}
  <span class="tdots">${STEPS.map((_,i)=>`<i class="${TOUR.on&&i<=TOUR.i?'on':''}"></i>`).join('')}</span>
  <button id="partner" aria-pressed="${PART.on}">${PART.on?OTHER()+' live: on':OTHER()+' live: off'}</button></div>
  <div class="tprog"><i style="animation-duration:${TOUR.on?STEPS[TOUR.i].d:0}ms" class="${TOUR.on?'run':''}"></i></div>`}
 async function tourGo(i){clearTimeout(TOUR.tm);if(i<0)i=0;if(i>=STEPS.length){tourStop();S.view=null;S.tset=null;S.say='';morph();return}
  TOUR.i=i;drawTour();await STEPS[i].go();if(!TOUR.on)return;TOUR.tm=setTimeout(()=>tourGo(TOUR.i+1),STEPS[i].d)}
-function tourStart(){TOUR.on=true;ls.set('toured',1);if(S.who!=='Jules'){S.who='Jules';render()}tourGo(0)}
-function tourStop(){TOUR.on=false;clearTimeout(TOUR.tm);drawTour()}
-function tourBoot(){drawTour();if(!ls.get('toured',0))setTimeout(()=>{if(!TOUR.on)tourStart()},1800)}
+function tourStart(){TOUR.on=true;window.TOUR_ON=true;ls.set('toured',1);if(S.who!==NAMES[0]){S.who=NAMES[0];render()}tourGo(0)}
+function tourStop(){TOUR.on=false;window.TOUR_ON=false;clearTimeout(TOUR.tm);drawTour()}
+function tourBoot(){drawTour();if(MODE==='demo'&&!ls.get('toured',0))setTimeout(()=>{if(!TOUR.on)tourStart()},1800)}
 document.addEventListener('pointerdown',e=>{if(TOUR.on&&!e.target.closest('#tour')&&e.isTrusted)tourStop()},true);
 
-render();load();tourBoot();
-if(window.claude?.use){
- claude.use('sample').then(s=>{sample=s});
- claude.use('tts').then(t=>{tts=t;render()});
- claude.use('dictation').then(d=>{dict=d;if(!d)return;$('#askmic').hidden=false;
-  d.onPartial(({text})=>{if(micFor==='ask')$('#ask').value=text});
-  d.onFinal(({text})=>{if(micFor==='ask'){$('#ask').value='';micFor=null;d.stop().catch(()=>{});ask(text)}else if(micFor==='cook')cookCmd(text)});
-  d.onState(({state})=>{$('#askmic').classList.toggle('live',state==='listening'&&micFor==='ask');if(state==='idle'&&micFor){micFor=null;render()}})});
- setInterval(()=>{if(mcp&&S.live&&!document.hidden&&!S.pending.size)load()},60000);
- setInterval(()=>{if(S.tset==null&&!S.view)render()},60000)}
-}
+
+function renderEmpty(){document.body.dataset.mode='shop';const c=$('#conn');c.classList.toggle('on',false);c.querySelector('span').textContent=S.err?'Sheet not reachable':'Connecting…';
+ $('#whoseg').innerHTML=NAMES.map((w,k)=>`<button data-who="${k}" aria-pressed="${S.who===w}">${esc(w)}</button>`).join('');
+ $('#title').textContent=S.err?'Your sheet did not answer':'Opening your kitchen…';$('#sub').textContent=S.err||'';$('#headx').innerHTML='';$('#jumps').innerHTML='';
+ $('#stage').innerHTML=S.err?`<section class="panel"><p>${esc(S.err)}</p><div class="ctl"><button class="pri" id="refresh">Try again</button><button id="connect">Sheet settings</button></div></section>`:'';$('#foot').innerHTML=''}
+function openSetup(){const d=$('#setup');$('#su-url').value=CFG?.url||'';$('#su-key').value=CFG?.key||'';$('#su-names').value=(CFG?.names||[]).join(', ');$('#su-msg').textContent='';$('#su-link').hidden=!CFG;$('#su-demo').hidden=MODE==='demo';d.showModal()}
+HOOK.render=render;HOOK.toast=toast;HOOK.onPartner=()=>flash('#conn');
+HOOK.onWeek=()=>{const b=$('#bands');if(b)b.innerHTML='';document.querySelectorAll('#rib .ev').forEach(e=>e.remove())};
+setInterval(()=>{if(S.timer)drawTimer()},1000);
+if(dict){$('#askmic').hidden=false;
+ dict.onPartial(({text})=>{if(micFor==='ask')$('#ask').value=text});
+ dict.onFinal(({text})=>{if(micFor==='ask'){$('#ask').value='';micFor=null;dict.stop();ask(text)}else if(micFor==='cook')cookCmd(text)});
+ dict.onState(({state})=>{$('#askmic').classList.toggle('live',state==='listening'&&micFor==='ask');if(state==='idle'&&micFor){micFor=null;render()}})}
+if(MODE==='demo')document.body.classList.add('demo');
+renderEmpty();bootData().then(()=>{if(MODE==='demo')tourBoot()});
+setInterval(()=>{if(S.tset==null&&!S.view&&D.dinners.length)render()},60000);
+
 </script>
-<script>
-/* live reload: only with ?live=1. Polls build.json and reloads when a new build lands. */
+<script>/* live reload: only with ?live=1. Polls build.json and reloads when a new build lands. */
 (()=>{const q=new URLSearchParams(location.search);if(!q.has('live'))return;
 let cur=null;const src=new URL('build.json',location.href).href;
 const css='position:fixed;z-index:99;left:50%;top:10px;transform:translateX(-50%);font:600 12px/1.2 Manrope,system-ui,sans-serif;padding:6px 12px;border-radius:99px;background:rgba(10,14,20,.72);color:#bff;border:1px solid rgba(120,240,255,.45);backdrop-filter:blur(6px);pointer-events:none;transition:box-shadow .6s,opacity .6s';

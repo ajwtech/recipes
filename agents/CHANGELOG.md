@@ -2,6 +2,14 @@
 
 Semantic versioning: major = a household must change something, minor = additions a plan can ignore, patch = wording and fixes.
 
+## 1.2.0 (2026-12-06, minor, schema 1.1.0)
+
+- Added two optional tabs: Orders (one row per store: total, card, why that card, delivery window, Checked out and Checked out by) and Inventory (what is already on hand).
+- Shopping is now ordering: the household's assistant fills the carts and picks the card, a person checks out, and Got it means unpacked from the delivery.
+- Added Kitchen Live: a screen at /kitchen/ that reads and ticks a household's own sheet through a small Apps Script web app, with the script and setup steps.
+
+**To upgrade:** Nothing has to change. To use Kitchen Live or track orders, add the Orders tab (and Inventory if wanted) with the headers above, then follow the Kitchen Live steps.
+
 ## 1.1.0 (2026-12-06, minor, schema 1.0.0)
 
 - Added the Supabase option: a database schema (schema 1.0.0) with households, members, invites, weeks, dinners, prep steps and groceries, row-level security, and ticks that record who and when.
