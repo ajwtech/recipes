@@ -76,10 +76,15 @@ def panel(n,servings):
      +row("Iron",f'{num(n["fe"])} mg',pct(n["fe"],"fe"))+row("Potassium",f'{num(n["k"])} mg',pct(n["k"],"k"))
      +'<p>* The % Daily Value tells you how much a nutrient in a serving adds to a daily diet; 2,000 calories a day is used for general advice. Values are estimates from USDA nutrient data and package labels.</p></section>')
 CSS=open(os.path.join(ROOT,"style.css")).read()
-def page(title,body,ld=None,desc=""):
+FONTS=('<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>'
+       '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@600;700&family=Manrope:wght@400;600;700;800&display=swap">')
+def page(title,body,ld=None,desc="",mode="plan",root=""):
     ldj=f'<script type="application/ld+json">{json.dumps(ld,ensure_ascii=False)}</script>' if ld else ""
+    site=(f'<div class="aura" aria-hidden="true"></div><header class="site noprint"><a class="brand" href="{root or "./"}"><i></i>Recipes<span>.</span></a>'
+          f'<nav aria-label="Site"><a href="{root}#plans">Plans</a><a href="{root}agents/">For AI agents</a></nav></header>')
     return (f'<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">'
-            f'<title>{html.escape(title)}</title><meta name="description" content="{html.escape(desc)}">{ldj}<style>{CSS}</style></head><body><main>{body}</main></body></html>')
+            f'<meta name="color-scheme" content="light dark"><meta name="theme-color" content="#120f0d" media="(prefers-color-scheme: dark)"><meta name="theme-color" content="#fbfaf7" media="(prefers-color-scheme: light)">'
+            f'<title>{html.escape(title)}</title><meta name="description" content="{html.escape(desc)}">{ldj}{FONTS}<style>{CSS}</style></head><body data-mode="{mode}">{site}<main>{body}</main></body></html>')
 batches=[]
 for f in sorted(glob.glob(os.path.join(ROOT,"data","batches","*.json"))):
     b=json.load(open(f)); b["slug"]=os.path.basename(f)[:-5]; b["url"]=BASE+"batches/"+b["slug"]+"/"; batches.append(b)
@@ -138,9 +143,12 @@ for r in recipes:
         inb=f'<p class="inbatch">Dinner {r["dinner_no"]} of <a href="../batches/{bb["slug"]}/">{html.escape(bb["name"])}</a>, a {len(bb["recipes"])}-dinner meal-prep plan</p>'
     body=(f'<p class="crumb"><a href="../">All recipes</a></p>{inb}<h1>{html.escape(r["name"])}</h1><p class="lede">{html.escape(r["description"])}</p>'
           f'<p class="meta"><b>{r["servings"]} servings</b> · {html.escape(r["method"])} · amounts by weight, with cups and spoons in brackets</p>'
+          f'<ul class="stats rstats noprint"><li><b>{n["pro"]} g</b>protein per serving</li><li><b>{n["kcal"]:,}</b>calories per serving</li>'
+          +(f'<li><b>{r["bnut"]["pro"]} g</b>protein with a boost pack</li>' if r.get("bnut") else '')
+          +f'<li><b>{len(r["ingredients"])}</b>ingredients</li><li><b>{len(steps)}</b>steps</li></ul>'
           f'<div class="cols"><div><h2>Ingredients</h2><ul>{ing}</ul>{ahead}{dn}{bst}{src}</div>{panel(n,r["servings"])}</div>')
     os.makedirs(os.path.join(ROOT,r["slug"]),exist_ok=True)
-    open(os.path.join(ROOT,r["slug"],"index.html"),"w").write(page(r["name"],body,ld,r["description"]))
+    open(os.path.join(ROOT,r["slug"],"index.html"),"w").write(page(r["name"],body,ld,r["description"],"cook","../"))
 E=html.escape
 BYR={r["slug"]:r for r in recipes}
 JS="""<script>(()=>{const KEY="prep:"+document.body.dataset.batch;let d={};try{d=JSON.parse(localStorage.getItem(KEY)||"{}")}catch(e){}
@@ -204,19 +212,19 @@ def batch_page(b):
       f'{boost}<section class="noprint"><h2>Storage</h2><ul>{"".join(f"<li>{E(x)}</li>" for x in b["storage"])}</ul></section>')
     ld={"@context":"https://schema.org","@type":"ItemList","name":b["name"],"description":b["tagline"],"url":b["url"],
         "itemListElement":[{"@type":"ListItem","position":i,"url":r["url"],"name":r["name"]} for i,r in enumerate(rs,1)]}
-    out=page(b["name"]+" meal-prep plan",body,ld,b["tagline"]).replace("<body>",f'<body data-batch="{E(b["slug"])}">').replace("</main>","</main>"+JS)
+    out=page(b["name"]+" meal-prep plan",body,ld,b["tagline"],"prep","../../").replace("<body ",f'<body data-batch="{E(b["slug"])}" ',1).replace("</main>","</main>"+JS)
     os.makedirs(os.path.join(ROOT,"batches",b["slug"]),exist_ok=True)
     open(os.path.join(ROOT,"batches",b["slug"],"index.html"),"w").write(out)
 for b in batches: batch_page(b)
 lis=""
 if batches:
-    lis+='<h2>Meal-prep plans</h2><ul class="plans">'+"".join(
+    lis+='<h2 id="plans">Meal-prep plans</h2><ul class="plans">'+"".join(
         f'<li><a class="pl" href="batches/{b["slug"]}/">{E(b["name"])}</a><p>{E(b["tagline"])}</p><p class="mute">{len(b["recipes"])} dinners: '
         +", ".join(f'<a href="{s}/">{E(BYR[s]["name"])}</a>' for s in b["recipes"])+'</p></li>' for b in batches)+"</ul>"
 loose=[r for r in recipes if not r.get("batch")]
 def rli(r): return f'<li><a href="{r["slug"]}/">{E(r["name"])}</a><span>{r["nut"]["kcal"]:,} cal · {r["nut"]["pro"]} g protein per serving{(" · "+str(r["bnut"]["pro"])+" g with a boost pack") if r.get("bnut") else ""}</span></li>'
 lis+='<h2>All recipes</h2><ul class="list">'+"".join(rli(r) for r in recipes)+"</ul>"
-open(os.path.join(ROOT,"index.html"),"w").write(page("Recipes",'<h1>Recipes</h1><p class="lede">Turnkey meal-prep plans and the dinners in them, with ingredients by weight and estimated nutrition per serving.</p><p class="mute">AI agent helping someone use these plans? <a href="agents/">Start here</a>.</p>'+lis,desc="Meal-prep plans and recipes"))
+open(os.path.join(ROOT,"index.html"),"w").write(page("Recipes",'<header class="hero"><p class="eyebrow">Meal prep, done in one afternoon</p><h1>Recipes</h1><p class="lede">Turnkey meal-prep plans and the dinners in them, with ingredients by weight and estimated nutrition per serving.</p><p class="mute">AI agent helping someone use these plans? <a href="agents/">Start here</a>.</p></header>'+lis,desc="Meal-prep plans and recipes"))
 # agents/: start page for AI agents, versioned (agents-src/version.json, changelog.json).
 # Writes agents/ and agents/v<major>/ (stable copy of the latest of that major; older majors stay as committed).
 VER=json.load(open(os.path.join(ROOT,"agents-src","version.json")))
@@ -240,7 +248,7 @@ def agents_out(sub,root):
     d=os.path.join(ROOT,*sub); os.makedirs(d,exist_ok=True)
     bl='<ul>'+"".join(f'<li><a href="{root}batches/{b["slug"]}/">{E(b["name"])}</a>: {len(b["recipes"])} dinners. Data: <a href="{root}data/batches/{b["slug"]}.json">{b["slug"]}.json</a></li>' for b in batches)+'</ul>'
     body=vsub(open(os.path.join(ROOT,"agents-src","page.html")).read()).replace("{TABLES}",tables).replace("{BATCHES}",bl).replace("{CHANGELOG}","".join(clog_html(e) for e in LOG)).replace("{ROOT}",root)
-    open(os.path.join(d,"index.html"),"w").write(page(f'For AI agents: start here (spec {VER["spec"]})',body,desc="How an AI agent sets up and runs a household meal-prep plan with these recipes, solo or shared with a partner"))
+    open(os.path.join(d,"index.html"),"w").write(page(f'For AI agents: start here (spec {VER["spec"]})',body,desc="How an AI agent sets up and runs a household meal-prep plan with these recipes, solo or shared with a partner",mode="agents",root=root))
     json.dump(TPL,open(os.path.join(d,"plan-sheet-template.json"),"w"),indent=1,ensure_ascii=False)
     open(os.path.join(d,"supabase-schema.sql"),"w").write(vsub(open(os.path.join(ROOT,"agents-src","supabase-schema.sql")).read()))
     json.dump(dict(VER,major=int(VER["spec"].split(".")[0]),page=BASE+"agents/",changelog=BASE+"agents/CHANGELOG.md"),open(os.path.join(d,"version.json"),"w"),indent=1)
