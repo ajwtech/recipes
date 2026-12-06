@@ -7,12 +7,12 @@
  "description": "Italian sausage browned with broccoli, tossed with penne in a lemony Parmesan cream sauce and topped with a crispy onion panko crunch.",
  "ingredients": [
   {
-   "line": "340 g (12 oz) bulk Italian pork sausage",
+   "line": "340 g (12 oz) Premio Sweet Italian Ground Sausage Meat",
    "food": "sausage",
    "g": 340
   },
   {
-   "line": "20 g (4 tsp) jarred minced garlic, divided",
+   "line": "20 g (4 tsp) Great Value Minced Garlic in Water, divided",
    "food": "garlic",
    "g": 20
   },
@@ -25,37 +25,37 @@
    "g": 280
   },
   {
-   "line": "170 g (6 oz) dry penne",
+   "line": "170 g (6 oz) Rao's Homemade Penne Rigate, dry",
    "food": "penne",
    "g": 170
   },
   {
-   "line": "120 g (1/2 cup) heavy cream",
+   "line": "120 g (1/2 cup) Wellsley Farms Heavy Whipping Cream",
    "food": "cream",
    "g": 120
   },
   {
-   "line": "60 g (1/4 cup) chicken bone broth",
+   "line": "60 g (1/4 cup) Kettle & Fire Chicken Bone Broth",
    "food": "bonebroth",
    "g": 60
   },
   {
-   "line": "25 g (1/4 cup) grated Parmesan",
+   "line": "25 g (1/4 cup) BelGioioso Grated Parmesan Cheese",
    "food": "parm",
    "g": 25
   },
   {
-   "line": "15 g (1 Tbsp) lemon juice",
+   "line": "15 g (1 Tbsp) fresh lemon juice",
    "food": "lemon",
    "g": 15
   },
   {
-   "line": "30 g (1/2 cup) panko",
+   "line": "30 g (1/2 cup) Great Value Plain Panko Bread Crumbs",
    "food": "panko",
    "g": 30
   },
   {
-   "line": "20 g (1/3 cup) crispy fried onions",
+   "line": "20 g (1/3 cup) French's Original Crispy Fried Onions",
    "food": "onions",
    "g": 20
   },
@@ -84,7 +84,7 @@
  ],
  "boost": {
   "name": "Turkey boost pack",
-  "line": "80 g (2/3 cup) cooked 93% lean ground turkey, from 113 g (4 oz) raw",
+  "line": "80 g (2/3 cup) cooked Farm to Family by Butterball 93% Lean Ground Turkey, from 113 g (4 oz) raw",
   "food": "turkey",
   "g": 113,
   "how": "Made on prep day and frozen in single packs. Microwave a pack from frozen 60 to 90 seconds, stirring once, and stir it into one plate."

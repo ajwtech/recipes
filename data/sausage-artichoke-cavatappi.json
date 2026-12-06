@@ -7,12 +7,12 @@
  "description": "Seared Italian sausage with pasta and artichokes in a creamy Parmesan sauce, topped with Parmesan panko crumbs. A skillet version of a baked dish, so the sausage gets a proper sear.",
  "ingredients": [
   {
-   "line": "340 g (12 oz) bulk Italian pork sausage",
+   "line": "340 g (12 oz) Premio Sweet Italian Ground Sausage Meat",
    "food": "sausage",
    "g": 340
   },
   {
-   "line": "10 g (2 tsp) jarred minced garlic",
+   "line": "10 g (2 tsp) Great Value Minced Garlic in Water",
    "food": "garlic",
    "g": 10
   },
@@ -20,45 +20,45 @@
    "line": "0.5 g (1/4 tsp) red pepper flakes"
   },
   {
-   "line": "170 g (6 oz) dry penne or cavatappi",
+   "line": "170 g (6 oz) Rao's Homemade Penne Rigate, dry",
    "food": "penne",
    "g": 170
   },
   {
-   "line": "225 g (1 cup) quartered artichoke hearts in water, drained and chopped",
+   "line": "225 g (1 cup) Reese Quartered Artichoke Hearts in water, drained and chopped",
    "food": "artich",
    "g": 225
   },
   {
-   "line": "120 g (1/2 cup) heavy cream",
+   "line": "120 g (1/2 cup) Wellsley Farms Heavy Whipping Cream",
    "food": "cream",
    "g": 120
   },
   {
-   "line": "60 g (1/4 cup) chicken bone broth",
+   "line": "60 g (1/4 cup) Kettle & Fire Chicken Bone Broth",
    "food": "bonebroth",
    "g": 60
   },
   {
-   "line": "42 g (3 Tbsp) cream cheese",
+   "line": "42 g (3 Tbsp) Great Value Original Cream Cheese",
    "food": "ccheese",
    "g": 42
   },
   {
-   "line": "1.5 g (1/2 tsp) garlic powder",
+   "line": "1.5 g (1/2 tsp) Great Value Garlic Powder",
    "food": "gpowder",
    "g": 1.5
   },
   {
-   "line": "0.5 g (1/4 tsp) black pepper"
+   "line": "0.5 g (1/4 tsp) ground black pepper"
   },
   {
-   "line": "50 g (1/2 cup) grated Parmesan, divided",
+   "line": "50 g (1/2 cup) BelGioioso Grated Parmesan Cheese, divided",
    "food": "parm",
    "g": 50
   },
   {
-   "line": "30 g (1/2 cup) panko",
+   "line": "30 g (1/2 cup) Great Value Plain Panko Bread Crumbs",
    "food": "panko",
    "g": 30
   },
@@ -87,7 +87,7 @@
  ],
  "boost": {
   "name": "Turkey boost pack",
-  "line": "80 g (2/3 cup) cooked 93% lean ground turkey, from 113 g (4 oz) raw",
+  "line": "80 g (2/3 cup) cooked Farm to Family by Butterball 93% Lean Ground Turkey, from 113 g (4 oz) raw",
   "food": "turkey",
   "g": 113,
   "how": "Made on prep day and frozen in single packs. Microwave a pack from frozen 60 to 90 seconds, stirring once, and stir it into one plate."

@@ -7,7 +7,7 @@
  "description": "Seared chicken breasts over creamy orzo with Brussels sprouts and Parmesan, finished with balsamic glaze and chives. The orzo is made ahead; the chicken is seared at dinner.",
  "ingredients": [
   {
-   "line": "510 g (18 oz) boneless skinless chicken breasts, halved through the middle if thicker than 2 cm (3/4 in)",
+   "line": "510 g (18 oz) Wellsley Farms boneless skinless chicken breasts, halved through the middle if thicker than 2 cm (3/4 in)",
    "food": "chicken",
    "g": 510
   },
@@ -25,17 +25,17 @@
    "g": 19
   },
   {
-   "line": "170 g (6 oz) dry orzo",
+   "line": "170 g (6 oz) Barilla Orzo pasta, dry",
    "food": "orzo",
    "g": 170
   },
   {
-   "line": "360 g (1 1/2 cups) chicken bone broth",
+   "line": "360 g (1 1/2 cups) Kettle & Fire Chicken Bone Broth",
    "food": "bonebroth",
    "g": 360
   },
   {
-   "line": "60 g (1/4 cup) heavy cream",
+   "line": "60 g (1/4 cup) Wellsley Farms Heavy Whipping Cream",
    "food": "cream",
    "g": 60
   },
@@ -45,22 +45,22 @@
    "g": 170
   },
   {
-   "line": "10 g (2 tsp) jarred minced garlic",
+   "line": "10 g (2 tsp) Great Value Minced Garlic in Water",
    "food": "garlic",
    "g": 10
   },
   {
-   "line": "28 g (2 Tbsp) unsalted butter, divided",
+   "line": "28 g (2 Tbsp) Great Value Sweet Cream Salted Butter, divided",
    "food": "butter",
    "g": 28
   },
   {
-   "line": "30 g (1/3 cup) grated Parmesan",
+   "line": "30 g (1/3 cup) BelGioioso Grated Parmesan Cheese",
    "food": "parm",
    "g": 30
   },
   {
-   "line": "60 g (3 Tbsp) balsamic glaze",
+   "line": "60 g (3 Tbsp) Bertolli Balsamic Glaze",
    "food": "glaze",
    "g": 60
   },
@@ -90,7 +90,7 @@
  ],
  "boost": {
   "name": "Turkey boost pack",
-  "line": "80 g (2/3 cup) cooked 93% lean ground turkey, from 113 g (4 oz) raw",
+  "line": "80 g (2/3 cup) cooked Farm to Family by Butterball 93% Lean Ground Turkey, from 113 g (4 oz) raw",
   "food": "turkey",
   "g": 113,
   "how": "Made on prep day and frozen in single packs. Microwave a pack from frozen 60 to 90 seconds, stirring once, and stir it into one plate."

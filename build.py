@@ -31,6 +31,17 @@ OFFP=json.load(open(os.path.join(ROOT,"off-products.json")))
 def off_url(food):
     e=OFFP.get(food) if food else None
     return f"https://world.openfoodfacts.org/product/{e['code']}" if e and e.get("found") is True else None
+def prodnote(food):
+    """Barcode and Open Food Facts status for the exact product bought, shown under an ingredient."""
+    v=VF.get(food) if food else None
+    if not v or not isinstance(v,dict) or not v.get("brand"): return ""
+    upc=v.get("upc"); e=OFFP.get(food,{})
+    if not upc: t="No barcode on file yet: scan the package"
+    else:
+        code=str(upc).zfill(13); t=f"UPC {code}"
+        if e.get("found") is True: return f' <span class="upc">{t}</span>{offlink(food)}'
+        t+=" · barcode doesn't match on Open Food Facts, check it on the package" if e.get("found") is False else " · not confirmed on Open Food Facts"
+    return f' <span class="upc">{html.escape(t)}</span>'
 def offlink(food):
     u=off_url(food)
     return f' <a class="off" href="{u}" title="Product page on Open Food Facts">Open Food Facts</a>' if u else ""
@@ -100,7 +111,7 @@ for r in recipes:
           "cholesterolContent":f'{n["chol"]} mg',"sodiumContent":f'{n["na"]} mg',"carbohydrateContent":f'{n["carb"]} g',
           "fiberContent":f'{n["fib"]} g',"sugarContent":f'{n["sug"]} g',"proteinContent":f'{n["pro"]} g'}}
     if r.get("adapted"): ld["isBasedOn"]=r["adapted"]
-    ing="".join(f'<li>{html.escape(i["line"])}{offlink(i.get("food"))}</li>' for i in r["ingredients"])
+    ing="".join(f'<li>{html.escape(i["line"])}{prodnote(i.get("food"))}</li>' for i in r["ingredients"])
     ahead=f'<h2>Make ahead</h2><ol>{"".join(f"<li>{html.escape(s)}</li>" for s in r["ahead"])}</ol>' if r["ahead"] else ""
     eqh=f'<h2>What you\'ll need</h2><ul class="eq">{"".join(f"<li>{html.escape(x)}</li>" for x in r.get("equipment",[]))}</ul>' if r.get("equipment") else ""
     dn=eqh+f'<h2>{"At dinner" if r["ahead"] else "Steps"}</h2><ol start="{len(r["ahead"])+1}">{"".join(f"<li>{html.escape(s)}</li>" for s in r["dinner"])}</ol>'

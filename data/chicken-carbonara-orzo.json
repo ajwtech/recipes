@@ -7,12 +7,12 @@
  "description": "Seared lemon-pepper chicken with creamy orzo, peas, Parmesan and a bacon cracker crunch. Made as a meal-prep kit: the orzo and crunch are made ahead, the chicken is seared at dinner.",
  "ingredients": [
   {
-   "line": "425 g (15 oz) boneless skinless chicken breast, diced 2 cm (3/4 in)",
+   "line": "425 g (15 oz) Wellsley Farms boneless skinless chicken breast, diced 2 cm (3/4 in)",
    "food": "chicken",
    "g": 425
   },
   {
-   "line": "3 g (1 tsp) lemon pepper seasoning",
+   "line": "3 g (1 tsp) Great Value Lemon & Pepper Seasoning",
    "food": "lemonpep",
    "g": 3
   },
@@ -22,7 +22,7 @@
    "g": 3
   },
   {
-   "line": "1 g (1/4 tsp) black pepper"
+   "line": "1 g (1/4 tsp) ground black pepper"
   },
   {
    "line": "23 g (5 tsp) olive oil, divided",
@@ -30,42 +30,42 @@
    "g": 23
   },
   {
-   "line": "170 g (6 oz) dry orzo",
+   "line": "170 g (6 oz) Barilla Orzo pasta, dry",
    "food": "orzo",
    "g": 170
   },
   {
-   "line": "360 g (1 1/2 cups) chicken bone broth",
+   "line": "360 g (1 1/2 cups) Kettle & Fire Chicken Bone Broth",
    "food": "bonebroth",
    "g": 360
   },
   {
-   "line": "60 g (1/4 cup) heavy cream",
+   "line": "60 g (1/4 cup) Wellsley Farms Heavy Whipping Cream",
    "food": "cream",
    "g": 60
   },
   {
-   "line": "10 g (2 tsp) jarred minced garlic",
+   "line": "10 g (2 tsp) Great Value Minced Garlic in Water",
    "food": "garlic",
    "g": 10
   },
   {
-   "line": "140 g (1 cup) frozen peas",
+   "line": "140 g (1 cup) Birds Eye Steamfresh Sweet Peas, frozen",
    "food": "peas",
    "g": 140
   },
   {
-   "line": "30 g (1/3 cup) grated Parmesan",
+   "line": "30 g (1/3 cup) BelGioioso Grated Parmesan Cheese",
    "food": "parm",
    "g": 30
   },
   {
-   "line": "85 g (3 oz) real bacon bits",
+   "line": "85 g (3 oz) Hormel Real Bacon Bits",
    "food": "bacon",
    "g": 85
   },
   {
-   "line": "20 g (6 crackers) butter crackers, crushed",
+   "line": "20 g (6 crackers) Nabisco Ritz Original Crackers, crushed",
    "food": "ritz",
    "g": 20
   }
@@ -88,7 +88,7 @@
  ],
  "boost": {
   "name": "Turkey boost pack",
-  "line": "80 g (2/3 cup) cooked 93% lean ground turkey, from 113 g (4 oz) raw",
+  "line": "80 g (2/3 cup) cooked Farm to Family by Butterball 93% Lean Ground Turkey, from 113 g (4 oz) raw",
   "food": "turkey",
   "g": 113,
   "how": "Made on prep day and frozen in single packs. Microwave a pack from frozen 60 to 90 seconds, stirring once, and stir it into one plate."

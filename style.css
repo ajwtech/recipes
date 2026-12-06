@@ -41,3 +41,4 @@ table{border-collapse:collapse;width:100%;font-size:15px}td,th{text-align:left;p
 @media print{.noprint,.off{display:none!important}main{padding:0}.kit{break-inside:avoid;break-after:page;border-color:#000}.kit:last-of-type{break-after:auto}
  body[data-only]:not([data-only="all"]) .kit{display:none}body[data-only="kit1"] #kit1,body[data-only="kit2"] #kit2,body[data-only="kit3"] #kit3,body[data-only="kit4"] #kit4,body[data-only="kit5"] #kit5,body[data-only="kit6"] #kit6{display:block}
  body[data-batch] main>section:not(#kits){display:none}.kb{grid-template-columns:minmax(0,1fr) 3in}}
+.upc{font-size:12px;color:var(--mute);margin-left:6px;white-space:nowrap}
