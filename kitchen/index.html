@@ -654,6 +654,13 @@ async function start() {
     s.scale.set(7, 7, 1); scene.add(s); return s;
   })();
 
+  // Steam: a few slow points rising off the pan, only visible when cooking.
+  const SN = 36, sp = new Float32Array(SN * 3), sl = new Float32Array(SN);
+  for (let i = 0; i < SN; i++) sl[i] = Math.random();
+  const sg = new THREE.BufferGeometry(); sg.setAttribute('position', new THREE.BufferAttribute(sp, 3));
+  const steam = new THREE.Points(sg, new THREE.PointsMaterial({ color: ACC, size: .06, transparent: true, opacity: 0, depthWrite: false, blending: THREE.AdditiveBlending }));
+  scene.add(steam);
+
   // A floor of fine lines, and slow motes, for depth.
   const grid = new THREE.GridHelper(120, 60, INK, INK);
   grid.material.transparent = true; grid.material.opacity = .06; grid.material.depthWrite = false;
@@ -677,7 +684,7 @@ async function start() {
   let mode = '';
   const aim = snap => {
     const g = ST[mode] || ST.shop, b = g.userData.base;
-    const off = wide ? new THREE.Vector3(-2.1, -.75, 0) : new THREE.Vector3(0, -1.6, 0);
+    const off = wide ? new THREE.Vector3(-2.1, -1.05, 0) : new THREE.Vector3(0, -1.6, 0);
     wantL.copy(b).add(off);
     wantP.set(b.x + off.x * .5, b.y + (wide ? .7 : .3), b.z + (wide ? 9.5 : 11));
     if (snap) { pos.copy(wantP); look.copy(wantL); }
@@ -698,18 +705,20 @@ async function start() {
 
   // Parallax, small.
   const par = { x: 0, y: 0, tx: 0, ty: 0 };
-  addEventListener('pointermove', e => { par.tx = (e.clientX / innerWidth - .5); par.ty = (e.clientY / innerHeight - .5); }, { passive: true });
+  let moved = 0; addEventListener('pointermove', e => { moved = performance.now(); par.tx = (e.clientX / innerWidth - .5); par.ty = (e.clientY / innerHeight - .5); }, { passive: true });
 
   document.documentElement.classList.add('has3d');
   let last = performance.now(), run = true;
   document.addEventListener('visibilitychange', () => { run = !document.hidden; if (run) { last = performance.now(); requestAnimationFrame(frame); } });
   addEventListener('resize', () => aim(false));
 
+  const s0 = t => t / 1000;
   function frame(t) {
     if (!run) return;
     const dt = Math.min(.05, (t - last) / 1000); last = t;
     const k = 1 - Math.exp(-dt * 1.4); // slow, settled
     pos.lerp(wantP, k); look.lerp(wantL, k);
+    if (t - moved > 4000) { par.tx = Math.sin(s0(t) * .09) * .22; par.ty = Math.sin(s0(t) * .061) * .12; }
     par.x += (par.tx - par.x) * (1 - Math.exp(-dt * 2)); par.y += (par.ty - par.y) * (1 - Math.exp(-dt * 2));
     cam.position.set(pos.x + par.x * .7, pos.y - par.y * .4, pos.z);
     cam.lookAt(look);
@@ -721,6 +730,11 @@ async function start() {
     const ag = ST[mode] || ST.shop; halo.position.lerp(ag.position, ka); halo.material.opacity = .1 + glow * .12;
     const s = t / 1000;
     for (const k2 of ORDER) { const g = ST[k2], b = g.userData.base; g.position.y = b.y + Math.sin(s * .35 + b.x) * .08; g.rotation.y = Math.sin(s * .12 + b.x) * .18; if (g.userData.spin) g.userData.spin.rotation.y = s * .25; }
+    { const pan = ST.cook, u = pan.userData, a = sg.attributes.position.array;
+      steam.material.opacity = .5 * u.a; steam.material.color.copy(lineM.color);
+      if (u.a > .01) for (let i = 0; i < SN; i++) { sl[i] = (sl[i] + dt * .12) % 1; const r = .9 * (1 - sl[i] * .4), an = i * 2.4 + s * .1;
+        a[i * 3] = pan.position.x + Math.cos(an) * r * .6 + Math.sin(s * .5 + i) * .1; a[i * 3 + 1] = pan.position.y + .2 + sl[i] * 2.4; a[i * 3 + 2] = pan.position.z + Math.sin(an) * r * .4; }
+      sg.attributes.position.needsUpdate = true; }
     motes.rotation.y = Math.sin(s * .03) * .04; motes.position.y = Math.sin(s * .2) * .1;
     renderer.render(scene, cam);
     requestAnimationFrame(frame);
