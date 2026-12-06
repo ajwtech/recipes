@@ -640,9 +640,9 @@ async function start() {
   ORDER.forEach((k, i) => {
     const g = BUILD[k](); if (k === 'shop') g.scale.setScalar(.8); g.position.set(i * 9, Math.sin(i * 1.3) * .6, -Math.cos(i * .9) * 1.5); g.userData.base = g.position.clone();
     // Each piece gets its own line materials so the active one can brighten while the rest recede.
-    const lm = lineM.clone(), fm = faintM.clone();
-    g.traverse(o => { if (o.material === lineM) o.material = lm; else if (o.material === faintM) o.material = fm; });
-    Object.assign(g.userData, { lm, fm, a: 0 });
+    const lm = lineM.clone(), fm = faintM.clone(), fl = fillM.clone();
+    g.traverse(o => { if (o.material === lineM) o.material = lm; else if (o.material === faintM) o.material = fm; else if (o.material === fillM) o.material = fl; });
+    Object.assign(g.userData, { lm, fm, fl, a: 0 });
     scene.add(g); ST[k] = g;
   });
 
@@ -725,7 +725,7 @@ async function start() {
   const glowMats = [halo.material, steam.material];
   const setBlend = () => { const b = css('--bg'), light = b.r * .3 + b.g * .59 + b.b * .11 > .5;
     glowMats.forEach(m => { m.blending = light ? THREE.NormalBlending : THREE.AdditiveBlending; m.needsUpdate = true; });
-    halo.userData.k = light ? .6 : 1; };
+    halo.userData.k = light ? .6 : 1; steam.material.size = light ? .15 : .22; steam.userData.k = light ? .6 : 1; };
   setBlend(); matchMedia('(prefers-color-scheme: dark)').addEventListener('change', setBlend);
   new MutationObserver(() => { INK = css('--ink'); fillM.color.copy(INK); faintM.color.copy(INK); grid.material.color.copy(INK); scene.fog.color.copy(css('--bg')); setBlend(); fromCol.copy(lineM.color); toCol.copy(css('--acc')); colT = 0; })
     .observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
@@ -756,15 +756,15 @@ async function start() {
     glow = Math.max(0, glow - dt * .8);
     const ka = 1 - Math.exp(-dt * 1.2);
     for (const k2 of ORDER) { const u = ST[k2].userData; u.a += ((k2 === mode ? 1 : 0) - u.a) * ka;
-      u.lm.color.copy(lineM.color); u.lm.opacity = .1 + u.a * (.55 + glow * .35); u.fm.opacity = .05 + u.a * .14; }
+      u.lm.color.copy(lineM.color); u.lm.opacity = .06 + u.a * (.59 + glow * .35); u.fm.opacity = .03 + u.a * .16; u.fl.color.copy(fillM.color); u.fl.opacity = .008 + u.a * .03; }
     const ag = ST[mode] || ST.shop; halo.position.lerp(ag.position, ka); halo.material.opacity = (.1 + glow * .12) * (halo.userData.k || 1);
     const s = t / 1000;
     for (const k2 of ORDER) { const g = ST[k2], b = g.userData.base; g.position.y = b.y + Math.sin(s * .35 + b.x) * .08; g.rotation.y = Math.sin(s * .12 + b.x) * .18; if (g.userData.spin) g.userData.spin.rotation.y = s * .25; }
     { const pan = ST.cook, u = pan.userData, a = sg.attributes.position.array;
-      steam.material.opacity = .55 * u.a; steam.material.color.copy(lineM.color);
+      steam.material.opacity = .55 * u.a * (steam.userData.k || 1); steam.material.color.copy(lineM.color);
       if (u.a > .01) for (let i = 0; i < SN; i++) { sl[i] = (sl[i] + dt * .12) % 1; const r = .9 * (1 - sl[i] * .4), an = i * 2.4 + s * .1;
-        a[i * 3] = pan.position.x + Math.cos(an) * r * .6 + Math.sin(s * .5 + i) * .1; a[i * 3 + 1] = pan.position.y + .15 + sl[i] * 1.7; a[i * 3 + 2] = pan.position.z + Math.sin(an) * r * .4;
-        const f = Math.sin(sl[i] * Math.PI); sc[i * 4] = sc[i * 4 + 1] = sc[i * 4 + 2] = 1; sc[i * 4 + 3] = f * f; }
+        a[i * 3] = pan.position.x + Math.cos(an) * r * .6 + Math.sin(s * .5 + i) * .1; a[i * 3 + 1] = pan.position.y + .1 + sl[i] * 1.25; a[i * 3 + 2] = pan.position.z + Math.sin(an) * r * .4;
+        const f = Math.sin(Math.sqrt(sl[i]) * Math.PI); sc[i * 4] = sc[i * 4 + 1] = sc[i * 4 + 2] = 1; sc[i * 4 + 3] = f * f; }
       sg.attributes.color.needsUpdate = true;
       sg.attributes.position.needsUpdate = true; }
     motes.rotation.y = Math.sin(s * .03) * .04; motes.position.y = Math.sin(s * .2) * .1;
