@@ -38,4 +38,4 @@ Nutrition uses the label of the exact product bought wherever it has been checke
 
 ## For AI agents
 
-`agents/` is the start page for an agent helping a household use these plans: the solo, shared and joining set-ups, the private plan-sheet layout, how a week runs and the rules for two people editing one sheet. Its text is `agents-src/page.html` and the sheet layout is `agents-src/plan-sheet-template.json`; the build fills in the tables and the list of plans and also publishes the layout as `agents/plan-sheet-template.json`. Keep it generic like the rest of the site.
+`agents/` is the start page for an agent helping a household use these plans: the solo, shared and joining set-ups, the private plan-sheet layout, how a week runs and the rules for two people editing one sheet. Its text is `agents-src/page.html` and the sheet layout is `agents-src/plan-sheet-template.json`; the build fills in the tables and the list of plans and also publishes the layout as `agents/plan-sheet-template.json`. The Supabase option's schema is `agents-src/supabase-schema.sql`, published as `agents/supabase-schema.sql`. Keep it generic like the rest of the site.

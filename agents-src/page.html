@@ -6,10 +6,14 @@
 <p>Two parts, kept apart on purpose:</p>
 <ul>
 <li><b>This site (public):</b> recipes and meal-prep plans. A plan (a "batch") is a few dinners prepped in one session, packed as numbered kits and finished on the night in two or three steps. Amounts are in grams first, with cups or spoons beside. Each batch page has the menu, a shopping list, prep steps by station and a printable kit card per dinner.</li>
-<li><b>The plan sheet (private):</b> a Google Sheet in the household's own Google Drive. It holds their weeks: which batch, which nights, the prep-day checklist, the grocery list and tick boxes that each person can tick.</li>
+<li><b>The household's plan (private):</b> their weeks: which batch, which nights, the prep-day checklist, the grocery list and tick boxes that each person can tick. It lives in one of two places:
+<ul>
+<li><b>A Google Sheet</b> in their own Google Drive. The cheap, easy way to start, and what most of this page describes.</li>
+<li><b>A Supabase database</b>, for a household that wants a proper database: real users, rows only members can see, and ticks that record who and when by themselves. See <a href="#supabase">the Supabase option</a>.</li>
+</ul></li>
 </ul>
 <p>Anything personal (names, dates, stores, who did what) goes in the sheet and never on this site. The site stays generic.</p>
-<p>You need a Google Drive connection (and Google Sheets, where offered) in the person's Claude to make, share, read and edit the sheet. If it isn't connected, ask the person to connect it first.</p>
+<p>For the sheet, you need a Google Drive connection (and Google Sheets, where offered) in the person's Claude to make, share, read and edit it. If it isn't connected, ask the person to connect it first. Not sure which to use? Start with the sheet; it can move to Supabase later.</p>
 </section>
 
 <section><h2>Pick a path</h2>
@@ -63,17 +67,57 @@
 <p class="mute">Each plan's data is also served as JSON (menu, shopping list, prep stages, kit cards), which is easier to copy into a sheet than the page.</p>
 </section>
 
+<section id="supabase"><h2>The Supabase option</h2>
+<p>Same plan, same three paths, in a Postgres database on <a href="https://supabase.com/">Supabase</a>. Pick it when the household wants real sign-ins, an app or display that reads the plan, or history it can query. It takes more setting up than a sheet, and the person creates the Supabase account and project themselves.</p>
+<h3>The schema</h3>
+<p>One SQL file sets everything up: <a href="supabase-schema.sql">supabase-schema.sql</a>. The person runs it once in their project's SQL editor. It mirrors the sheet:</p>
+<table><tr><th>Table</th><th>Holds</th><th>Same as</th></tr>
+<tr><td class="w">households</td><td>One row per household</td><td>The sheet itself</td></tr>
+<tr><td class="w">household_members</td><td>Who belongs, with a first name for the "by" columns, owner or member</td><td>Who the sheet is shared with</td></tr>
+<tr><td class="w">household_invites</td><td>An invite for a partner's email, with a one-time token</td><td>Sharing the sheet</td></tr>
+<tr><td class="w">weeks</td><td>One row per week: Week of, batch, prep day</td><td>The Week of and Batch columns</td></tr>
+<tr><td class="w">dinners</td><td>One row per dinner, cooked, cooked_by, cooked_at, notes</td><td>Dinners tab</td></tr>
+<tr><td class="w">prep_steps</td><td>One row per step, done, done_by, done_at</td><td>Prep day tab</td></tr>
+<tr><td class="w">groceries</td><td>One row per item, got, got_by, got_at</td><td>Groceries tab</td></tr>
+</table>
+<p>Every table has row-level security: a row is visible and editable only to members of its household. Ticking a box (setting cooked, done or got) fills in its _by and _at columns from the signed-in user, so nobody types them and nobody can fake them. Households and members are made only through three functions:</p>
+<ul>
+<li><b>create_household(name, display_name):</b> makes the household with the caller as owner.</li>
+<li><b>invite_member(household_id, email):</b> returns an invite token for that email.</li>
+<li><b>accept_invite(token, display_name):</b> joins the household, only when signed in as the invited email.</li>
+</ul>
+<h3>The three paths, on Supabase</h3>
+<ol>
+<li><b>On their own:</b> the person makes a Supabase project, runs the schema, signs up as a user, and calls create_household. Then add their first week.</li>
+<li><b>With a partner:</b> as above, then call invite_member with the partner's email (ask for it; don't guess) and give the token to the person to pass on. The partner signs up with that email and calls accept_invite.</li>
+<li><b>Joining:</b> sign in as the invited email, call accept_invite with the token, then read the current week. Don't create a second household.</li>
+</ol>
+<h3>How each person's Claude connects</h3>
+<ul>
+<li><b>Supabase connector (MCP server):</b> the quickest. It acts as an administrator of the whole project, so row-level security does not apply to it, and it can see every household in that project. Use it only for a project that holds one household, scope it to that one project, and follow the rules below by hand. Each partner can connect their own Claude to the same project once they are a member of the Supabase organization.</li>
+<li><b>The household's own API:</b> the proper way for more than one household. Each person signs in as their own Supabase user and the agent calls the project's REST API (or a small connector the household runs) with that user's session. Row-level security then applies, and the _by columns show the right person.</li>
+</ul>
+<p>Never paste a service-role key or a database password into a chat, a page or a sheet.</p>
+<h3>Moving from the sheet</h3>
+<ol>
+<li>Set up Supabase as above, with both partners as members.</li>
+<li>For each Week of in the sheet, insert one weeks row, then its dinners, prep steps and groceries in the sheet's row order (position 1, 2, 3...).</li>
+<li>Carry ticks across. Map each "by" name to the member with that first name; where none matches, leave _by empty and put the name in notes.</li>
+<li>Add a line at the top of the sheet's How to use tab saying the plan moved and from which date, and stop writing to the sheet. Keep it as history. Two live copies of the plan split it in two.</li>
+</ol>
+</section>
+
 <section id="sharing"><h2>Sharing without stepping on each other</h2>
 <p>Two people, and each person's agent, may edit the same sheet at the same time. These rules keep one from undoing the other.</p>
 <ol>
 <li><b>Read right before you write.</b> Re-read the exact cells you are about to change immediately before you change them. A read from earlier in the conversation is out of date.</li>
-<li><b>Change single cells.</b> Ticking a box means writing that one cell (TRUE) and its "by" cell. Never read a tab, edit it and write the whole range back: that erases whatever the other person changed in between.</li>
-<li><b>Never restructure.</b> Don't sort, filter in place, reorder, delete, clear or rename rows, columns or tabs, and don't add or remove columns. Change the layout only when a person asks for that change, and tell them the other person will see it.</li>
+<li><b>Change single cells.</b> Ticking a box means writing that one cell (TRUE) and its "by" cell. Never read a tab, edit it and write the whole range back: that erases whatever the other person changed in between. On Supabase: update one row by its id, and only the columns you mean to change. Add <code>and updated_at = &lt;the value you read&gt;</code> to the update; if it changes no rows, someone else got there first, so read the row again.</li>
+<li><b>Never restructure.</b> Don't sort, filter in place, reorder, delete, clear or rename rows, columns or tabs, and don't add or remove columns. On Supabase: no bulk updates or deletes across a week, and no changes to tables or policies. Change the layout only when a person asks for that change, and tell them the other person will see it.</li>
 <li><b>Add at the bottom.</b> New rows (a new week, an extra item) go after the last row. Find the last row by reading just before you append.</li>
 <li><b>Leave other people's ticks alone.</b> If a box you meant to tick is already TRUE, don't touch it; tell your person who ticked it. Untick a box only when your person asks.</li>
 <li><b>Add to Notes, don't replace.</b> Put a new note after what is there, separated by "; ".</li>
 <li><b>The sheet is the truth.</b> If it disagrees with what your person says ("I already bought that"), say what the sheet shows and ask which is right before you change it.</li>
-<li><b>One sheet only.</b> Never make a copy to work in. A copy splits the plan in two.</li>
-<li><b>Keep it private.</b> Share only with named people as Editor. Never turn on link sharing, publish it, or put its link or anyone's details on a public page.</li>
+<li><b>One plan only.</b> Never make a copy of the sheet or a second household to work in. A copy splits the plan in two.</li>
+<li><b>Keep it private.</b> Share only with named people as Editor. Never turn on link sharing, publish it, or put its link, its keys or anyone's details on a public page.</li>
 </ol>
 </section>
