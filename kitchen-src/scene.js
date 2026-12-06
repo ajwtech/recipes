@@ -24,7 +24,7 @@ async function start() {
   document.body.append(sw);
   const css = v => { sw.style.color = `var(${v})`; return new THREE.Color(getComputedStyle(sw).color); };
   let INK = css('--ink'), ACC = css('--acc');
-  scene.fog = new THREE.Fog(css('--bg'), 9, 34);
+  scene.fog = new THREE.Fog(css('--bg'), 7, 26);
 
   // Shared materials, so a phase change is one colour tween.
   const fillM = new THREE.MeshBasicMaterial({ color: INK, transparent: true, opacity: 0.035, depthWrite: false, side: THREE.DoubleSide });
@@ -76,7 +76,23 @@ async function start() {
   };
   const ORDER = ['shop', 'prep', 'glance', 'pull', 'cook', 'changes', 'done'];
   const ST = {};
-  ORDER.forEach((k, i) => { const g = BUILD[k](); g.position.set(i * 9, Math.sin(i * 1.3) * .6, -Math.cos(i * .9) * 1.5); g.userData.base = g.position.clone(); scene.add(g); ST[k] = g; });
+  ORDER.forEach((k, i) => {
+    const g = BUILD[k](); g.position.set(i * 9, Math.sin(i * 1.3) * .6, -Math.cos(i * .9) * 1.5); g.userData.base = g.position.clone();
+    // Each piece gets its own line materials so the active one can brighten while the rest recede.
+    const lm = lineM.clone(), fm = faintM.clone();
+    g.traverse(o => { if (o.material === lineM) o.material = lm; else if (o.material === faintM) o.material = fm; });
+    Object.assign(g.userData, { lm, fm, a: 0 });
+    scene.add(g); ST[k] = g;
+  });
+
+  // A soft light behind the active piece.
+  const halo = (() => {
+    const c = document.createElement('canvas'); c.width = c.height = 128; const x = c.getContext('2d');
+    const gr = x.createRadialGradient(64, 64, 0, 64, 64, 64); gr.addColorStop(0, 'rgba(255,255,255,1)'); gr.addColorStop(.35, 'rgba(255,255,255,.35)'); gr.addColorStop(1, 'rgba(255,255,255,0)');
+    x.fillStyle = gr; x.fillRect(0, 0, 128, 128);
+    const s = new THREE.Sprite(new THREE.SpriteMaterial({ map: new THREE.CanvasTexture(c), color: ACC, transparent: true, opacity: .14, depthWrite: false, blending: THREE.AdditiveBlending, fog: false }));
+    s.scale.set(7, 7, 1); scene.add(s); return s;
+  })();
 
   // A floor of fine lines, and slow motes, for depth.
   const grid = new THREE.GridHelper(120, 60, INK, INK);
@@ -101,9 +117,9 @@ async function start() {
   let mode = '';
   const aim = snap => {
     const g = ST[mode] || ST.shop, b = g.userData.base;
-    const off = wide ? new THREE.Vector3(-2.6, -1.0, 0) : new THREE.Vector3(0, -1.5, 0);
+    const off = wide ? new THREE.Vector3(-2.1, -.75, 0) : new THREE.Vector3(0, -1.6, 0);
     wantL.copy(b).add(off);
-    wantP.set(b.x + off.x * .55, b.y + (wide ? .6 : .2), b.z + (wide ? 7 : 8.5));
+    wantP.set(b.x + off.x * .5, b.y + (wide ? .7 : .3), b.z + (wide ? 9.5 : 11));
     if (snap) { pos.copy(wantP); look.copy(wantL); }
   };
   const fromCol = ACC.clone(), toCol = ACC.clone(); let colT = 1;
@@ -137,8 +153,12 @@ async function start() {
     par.x += (par.tx - par.x) * (1 - Math.exp(-dt * 2)); par.y += (par.ty - par.y) * (1 - Math.exp(-dt * 2));
     cam.position.set(pos.x + par.x * .7, pos.y - par.y * .4, pos.z);
     cam.lookAt(look);
-    if (colT < 1) { colT = Math.min(1, colT + dt / 1.6); lineM.color.copy(fromCol).lerp(toCol, colT); motes.material.color.copy(lineM.color); }
-    glow = Math.max(0, glow - dt * .8); lineM.opacity = .5 + glow * .4;
+    if (colT < 1) { colT = Math.min(1, colT + dt / 1.6); lineM.color.copy(fromCol).lerp(toCol, colT); motes.material.color.copy(lineM.color); halo.material.color.copy(lineM.color); }
+    glow = Math.max(0, glow - dt * .8);
+    const ka = 1 - Math.exp(-dt * 1.2);
+    for (const k2 of ORDER) { const u = ST[k2].userData; u.a += ((k2 === mode ? 1 : 0) - u.a) * ka;
+      u.lm.color.copy(lineM.color); u.lm.opacity = .1 + u.a * (.55 + glow * .35); u.fm.opacity = .05 + u.a * .14; }
+    const ag = ST[mode] || ST.shop; halo.position.lerp(ag.position, ka); halo.material.opacity = .1 + glow * .12;
     const s = t / 1000;
     for (const k2 of ORDER) { const g = ST[k2], b = g.userData.base; g.position.y = b.y + Math.sin(s * .35 + b.x) * .08; g.rotation.y = Math.sin(s * .12 + b.x) * .18; if (g.userData.spin) g.userData.spin.rotation.y = s * .25; }
     motes.rotation.y = Math.sin(s * .03) * .04; motes.position.y = Math.sin(s * .2) * .1;
