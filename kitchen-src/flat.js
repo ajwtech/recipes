@@ -48,7 +48,7 @@ prep(){const t=tbl('Prep day'),di=t.ix('Done');const steps=t.rows.filter(r=>r.g(
  <aside class="panel"><div class="sec" style="margin-top:0">Around this step</div><ul class="list">${up}</ul></aside></div>`,
  after(){S._steps=steps}}},
 cook(m){const i=m.day??0,d=D.dinners[i];const steps=[...(d.steps.length?d.steps:['Open the full recipe for the steps.']),d.boost?'Plate it. Protein boost is optional: '+d.boost:'Plate it.'];const k=Math.min(S.cookStep,steps.length-1);
- const txt=steps[k];const refs=new Set();const body=esc(txt).replace(/(?<![\/.\d(])\b([1-5])\b(?!\s*(?:g\b|to\b|minutes?|min\b|Tbsp|tsp|cups?|°|\/|lb|oz|per\b))/g,(a,n)=>{refs.add(+n);return `<span class="ref">${n}</span>`});
+ const txt=steps[k];const refs=new Set();const body=esc(txt).replace(/(?<![\/.\d(])\b([1-9])\b(?!\s*(?:g\b|to\b|minutes?|min\b|Tbsp|tsp|cups?|°|\/|lb|oz|per\b))/g,(a,n)=>{refs.add(+n);return `<span class="ref">${n}</span>`});
  const mm=txt.match(/(\d+) to (\d+) minutes/)||txt.match(/(\d+) minutes/);const mins=mm?+(mm[2]||mm[1]):0;
  const dr=dinRow(i),ck=cooked(i);const meatOk=!/freez/i.test(dr?.g('Meat is in')||'')||i===0||moved(i);
  return{title:`${dname(i)}: ${d.name}`,sub:`Kit ${i+1} · step ${k+1} of ${steps.length}${ck?' · cooked'+(dr.g('Cooked by')?' by '+dr.g('Cooked by'):''):''}`,
