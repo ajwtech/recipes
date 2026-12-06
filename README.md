@@ -4,7 +4,26 @@ Meal-prep dinners with ingredients by weight and estimated nutrition, published 
 
 Add a recipe: put a `data/<slug>.json` file in (copy an existing one), add any new foods to `foods.json` (per 100 g, from USDA FoodData Central or the package label), then run `python3 build.py` and commit everything.
 
-`menu-dates.json` maps dates (America/New_York) to recipe slugs; the build writes `menu.json` for the kitchen display.
+## Meal-prep plans (batches)
+
+A batch is a turnkey meal-prep plan: a few dinners prepped in one session, packed as numbered kits, and finished in a skillet in two or three steps. Each one gets its own page at `batches/<slug>/` with the menu, equipment and packaging, a consolidated shopping list, prep steps by station with tick boxes (saved in the browser), and a printable kit card per dinner with its Nutrition Facts.
+
+Add a batch:
+
+1. Write the recipes as usual in `data/<slug>.json`, each with `"batch": "<batch-slug>"`.
+2. Copy `data/batches/creamy-italian-trattoria.json` to `data/batches/<batch-slug>.json` and fill in:
+   - `name`, `tagline`, `description`, `servings`, `highlights`
+   - `recipes`: recipe slugs in cooking order (they become Dinner 1, 2, ...)
+   - `equipment`, `packaging`
+   - `shopping`: sections of `[item, amount, what it's for, food id]`; the food id links the item to its Open Food Facts page when there is one (leave it `""` otherwise). Mark an optional section with `"optional": true`.
+   - `stages`: prep stations, each with `name`, `note`, `steps` as `[title, detail]`; `"raw": true` flags a raw-meat station, `"optional": true` an optional one. Do raw meat in one station, after the cooked food.
+   - `kits`: per recipe slug, `meat` (`fridge` for Dinner 1, `freezer` for the rest), `parts` as `[what, container]` with the raw meat first (bag 1, stored outside the kit), and the label `steps` that refer to the parts by number.
+   - `storage`: food-safety notes.
+3. Run `python3 build.py`. It stops with a message if a recipe and its batch don't agree.
+
+Keep the plan pages general: no names, dates, weekdays, store names or delivery details. Those belong in private notes, not here.
+
+`menu-dates.json` (not shown on the site) maps dates (America/New_York) to recipe slugs; the build writes `menu.json` for the kitchen display.
 
 ## Nutrition labels
 
@@ -14,4 +33,5 @@ Nutrition uses the label of the exact product bought wherever it has been checke
 - Look up a product only when it is new. Never re-check a verified one unless the product or brand changes.
 - New lookups go in `labels-raw/*.json` as printed per serving; `python3 tools/merge_labels.py` converts them to per 100 g (blank fields take USDA; a printed 0 takes USDA capped at the label's rounding threshold; `cooked_basis_yield` converts a cooked-weight label to raw).
 - Order of sources: Open Food Facts by barcode (`tools/off_lookup.py`, API v2), then the store's or brand's page.
-- Anything not verified keeps `scan: true` and goes on that prep day's page as "Scan these": four photos each (package front, ingredients list, Nutrition Facts panel, barcode). A photo makes it `verified`, source `label photo`, marked to submit to Open Food Facts. Nothing is submitted without Adam's yes (`submit_off` stays false until then).
+- Anything not verified keeps `scan: true` and goes on a private "Scan these" list for prep day: four photos each (package front, ingredients list, Nutrition Facts panel, barcode). A photo makes it `verified`, source `label photo`, marked to submit to Open Food Facts. Nothing is submitted without the owner's yes (`submit_off` stays false until then).
+- Ingredient lines link to the product's Open Food Facts page when `off-products.json` says that barcode has a matching product (`found: true`). `python3 tools/off_lookup.py --check` (read only, needs a network that can reach Open Food Facts) refreshes that file for every barcode in `verified-foods.json`, so a newly added barcode gets its link on the next check and build.

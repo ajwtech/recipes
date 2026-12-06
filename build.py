@@ -9,7 +9,13 @@ Nutrition comes from per-100 g values in two files:
   unless the product or brand changes.
 New labels go in labels-raw/*.json (per-serving, as printed) and tools/merge_labels.py
 turns them into verified-foods.json. tools/off_lookup.py reads a barcode from Open Food
-Facts (API v2). Anything not verified is listed on the prep page as "Scan these"."""
+Facts (API v2). off-products.json records which barcodes have a matching Open Food Facts
+product page; only those ingredients link to it.
+
+Meal-prep batches live in data/batches/<slug>.json and render to batches/<slug>/: the
+recipes in cooking order (Dinner 1, 2, ...), shopping list, equipment, prep steps by
+station with tick boxes, and a printable kit card per recipe. A recipe names its batch by
+slug ("batch": "<slug>")."""
 import json, glob, os, html, datetime
 ROOT=os.path.dirname(os.path.abspath(__file__))
 BASE="https://ajwtech.github.io/recipes/"
@@ -21,10 +27,17 @@ for k,v in VF.items():
     if k.startswith("_"): continue
     if v.get("verified") or v.get("use"): F[k]=[v["per100"].get(x) or 0 for x in K]   # best available is used too
     if v.get("verified"): VERIFIED.add(k)   # only label-checked products count as verified on the page
+OFFP=json.load(open(os.path.join(ROOT,"off-products.json")))
+def off_url(food):
+    e=OFFP.get(food) if food else None
+    return f"https://world.openfoodfacts.org/product/{e['code']}" if e and e.get("found") is True else None
+def offlink(food):
+    u=off_url(food)
+    return f' <a class="off" href="{u}" title="Product page on Open Food Facts">Open Food Facts</a>' if u else ""
 DV=dict(fat=78,sat=20,chol=300,na=2300,carb=275,fib=28,add=50,pro=50,vd=20,ca=1300,fe=18,k=4700)
 def rnd(v,s): return round(v/s)*s
 def fat(x): return rnd(x,0.5) if x<5 else round(x)
-FLOOR=30  # g protein per meal (Morgan's rule)
+FLOOR=30  # g protein per meal: the household floor
 def raw(r):
     items=[i for i in r["ingredients"] if i.get("food")]+r.get("extra",[])
     return [sum(F[i["food"]][j]*i["g"]/100 for i in items)/r["servings"] for j in range(len(K))]
@@ -56,13 +69,26 @@ def page(title,body,ld=None,desc=""):
     ldj=f'<script type="application/ld+json">{json.dumps(ld,ensure_ascii=False)}</script>' if ld else ""
     return (f'<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">'
             f'<title>{html.escape(title)}</title><meta name="description" content="{html.escape(desc)}">{ldj}<style>{CSS}</style></head><body><main>{body}</main></body></html>')
+batches=[]
+for f in sorted(glob.glob(os.path.join(ROOT,"data","batches","*.json"))):
+    b=json.load(open(f)); b["slug"]=os.path.basename(f)[:-5]; b["url"]=BASE+"batches/"+b["slug"]+"/"; batches.append(b)
+BY={b["slug"]:b for b in batches}
 recipes=[]
 for f in sorted(glob.glob(os.path.join(ROOT,"data","*.json"))):
     r=json.load(open(f)); r["slug"]=os.path.basename(f)[:-5]; r["nut"]=nutrition(r); r["url"]=BASE+r["slug"]+"/"
     if r.get("boost"):
         r["bnut"]=nutrition(r,True); ba=boostraw(r["boost"]); r["badds"]=dict(kcal=int(rnd(ba[0],10)),pro=round(ba[10]))
     recipes.append(r)
-recipes.sort(key=lambda r:(r["batch"]==0,r["batch"],r["order"]))
+for r in recipes:
+    b=r.get("batch")
+    if b and b not in BY: raise SystemExit(f'{r["slug"]}: batch "{b}" has no data/batches/{b}.json')
+    if b and r["slug"] not in BY[b]["recipes"]: raise SystemExit(f'{r["slug"]} names batch {b} but is not in its recipes list')
+    r["dinner_no"]=BY[b]["recipes"].index(r["slug"])+1 if b else None
+for b in batches:
+    for s in b["recipes"]:
+        if not any(r["slug"]==s for r in recipes): raise SystemExit(f'batch {b["slug"]}: no recipe {s}')
+BORDER={b["slug"]:i for i,b in enumerate(batches)}
+recipes.sort(key=lambda r:(r.get("batch") is None,BORDER.get(r.get("batch"),0),r["dinner_no"] or 0,r["name"]))
 for r in recipes:
     n=r["nut"]; steps=r["ahead"]+r["dinner"]
     ld={"@context":"https://schema.org","@type":"Recipe","name":r["name"],"description":r["description"],"url":r["url"],
@@ -74,7 +100,7 @@ for r in recipes:
           "cholesterolContent":f'{n["chol"]} mg',"sodiumContent":f'{n["na"]} mg',"carbohydrateContent":f'{n["carb"]} g',
           "fiberContent":f'{n["fib"]} g',"sugarContent":f'{n["sug"]} g',"proteinContent":f'{n["pro"]} g'}}
     if r.get("adapted"): ld["isBasedOn"]=r["adapted"]
-    ing="".join(f'<li>{html.escape(i["line"])}</li>' for i in r["ingredients"])
+    ing="".join(f'<li>{html.escape(i["line"])}{offlink(i.get("food"))}</li>' for i in r["ingredients"])
     ahead=f'<h2>Make ahead</h2><ol>{"".join(f"<li>{html.escape(s)}</li>" for s in r["ahead"])}</ol>' if r["ahead"] else ""
     dn=f'<h2>{"At dinner" if r["ahead"] else "Steps"}</h2><ol start="{len(r["ahead"])+1}">{"".join(f"<li>{html.escape(s)}</li>" for s in r["dinner"])}</ol>'
     bst=""
@@ -94,18 +120,90 @@ for r in recipes:
           +(f' {", ".join(nm(f) for f in nu)}: best available numbers until the label is checked.' if nu else '')
           +(f' The other {rest} are USDA estimates.' if rest else '')+'</p>')
     src=srcn+(f'<p class="mute">Adapted from <a href="{html.escape(r["adapted"])}">the original recipe</a>.</p>' if r.get("adapted") else "")
-    body=(f'<p class="crumb"><a href="../">All recipes</a></p><h1>{html.escape(r["name"])}</h1><p class="lede">{html.escape(r["description"])}</p>'
+    inb=""
+    if r.get("batch"):
+        bb=BY[r["batch"]]
+        inb=f'<p class="inbatch">Dinner {r["dinner_no"]} of <a href="../batches/{bb["slug"]}/">{html.escape(bb["name"])}</a>, a {len(bb["recipes"])}-dinner meal-prep plan</p>'
+    body=(f'<p class="crumb"><a href="../">All recipes</a></p>{inb}<h1>{html.escape(r["name"])}</h1><p class="lede">{html.escape(r["description"])}</p>'
           f'<p class="meta"><b>{r["servings"]} servings</b> · {html.escape(r["method"])} · amounts by weight, with cups and spoons in brackets</p>'
           f'<div class="cols"><div><h2>Ingredients</h2><ul>{ing}</ul>{ahead}{dn}{bst}{src}</div>{panel(n,r["servings"])}</div>')
     os.makedirs(os.path.join(ROOT,r["slug"]),exist_ok=True)
     open(os.path.join(ROOT,r["slug"],"index.html"),"w").write(page(r["name"],body,ld,r["description"]))
-groups={}
-for r in recipes: groups.setdefault(r["batch"],[]).append(r)
+E=html.escape
+BYR={r["slug"]:r for r in recipes}
+JS="""<script>(()=>{const KEY="prep:"+document.body.dataset.batch;let d={};try{d=JSON.parse(localStorage.getItem(KEY)||"{}")}catch(e){}
+const bx=[...document.querySelectorAll(".steps input")],cnt=document.getElementById("cnt"),bar=document.getElementById("bar"),nx=document.getElementById("nextup");
+function upd(){let n=0;bx.forEach(b=>{b.checked=!!d[b.id];b.closest("li").classList.toggle("done",b.checked);if(b.checked)n++});cnt.textContent=n+" / "+bx.length;bar.style.width=(100*n/bx.length)+"%";
+const k=bx.find(b=>!b.checked);nx.textContent=k?"Next: "+k.dataset.t:"All done. Kits in the fridge, meat where its card says."}
+document.addEventListener("change",e=>{if(!e.target.matches(".steps input"))return;d[e.target.id]=e.target.checked;try{localStorage.setItem(KEY,JSON.stringify(d))}catch(_){}upd()});
+document.getElementById("reset").onclick=()=>{d={};try{localStorage.removeItem(KEY)}catch(_){}upd()};
+document.querySelectorAll("[data-print]").forEach(b=>b.onclick=()=>{document.body.dataset.only=b.dataset.print;window.print()});
+window.addEventListener("afterprint",()=>{delete document.body.dataset.only});upd()})()</script>"""
+def batch_page(b):
+    rs=[BYR[x] for x in b["recipes"]]; n=len(rs)
+    avgp=round(sum(r["nut"]["pro"] for r in rs)/n); avgk=int(rnd(sum(r["nut"]["kcal"] for r in rs)/n,10))
+    nsteps=sum(len(st["steps"]) for st in b["stages"])
+    menu="".join(f'<li class="dish"><span class="dno">Dinner {i}</span><h3><a href="../../{r["slug"]}/">{E(r["name"])}</a></h3><p>{E(r["description"])}</p>'
+        f'<p class="mute">{r["nut"]["kcal"]:,} cal · {r["nut"]["pro"]} g protein per serving · meat {"in the fridge" if b["kits"][r["slug"]]["meat"]=="fridge" else "frozen, thawed overnight"}</p></li>' for i,r in enumerate(rs,1))
+    shop=""
+    for sec in b["shopping"]:
+        rows="".join(f'<tr><td>{E(it[0])}{offlink(it[3] if len(it)>3 else "")}</td><td class="w">{E(it[1])}</td><td>{E(it[2])}</td></tr>' for it in sec["items"])
+        shop+=f'<div class="shopsec"><h3>{E(sec["section"])}{" <span class=tag>optional</span>" if sec.get("optional") else ""}</h3><table><tr><th>Item</th><th>Amount</th><th>For</th></tr>{rows}</table></div>'
+    stages=""; k=0
+    for si,st in enumerate(b["stages"]):
+        lis=""
+        for t,dsc in st["steps"]:
+            k+=1; sid=f"s{si}-{E(t.lower().replace(' ','-'))[:30]}"
+            lis+=f'<li><label><input type="checkbox" id="{sid}" data-t="{E(t)}"><span class="t"><b>{E(t)}</b>{f"<span class=d>{E(dsc)}</span>" if dsc else ""}</span></label></li>'
+        tags=(' <span class="tag raw">raw meat</span>' if st.get("raw") else "")+(' <span class="tag">optional</span>' if st.get("optional") else "")
+        note=f'<p class="mute">{E(st["note"])}</p>' if st.get("note") else ""
+        stages+=f'<div class="stage"><h3>{si+1}. {E(st["name"])}{tags}</h3>{note}<ol class="steps">{lis}</ol></div>'
+    kits=""
+    for i,r in enumerate(rs,1):
+        kt=b["kits"][r["slug"]]; fz=kt["meat"]=="freezer"
+        parts="".join(f'<li><span class="n">{j}</span><span>{E(p[0])}<span class="pk">{E(p[1])}{", stored outside the kit" if j==1 else ", in the kit"}</span></span></li>' for j,p in enumerate(kt["parts"],1))
+        nxt=rs[i] if i<n else None
+        after=f'<p class="after">After dinner: move Dinner {i+1}\'s meat bag from the freezer to the fridge.</p>' if nxt and b["kits"][nxt["slug"]]["meat"]=="freezer" else ""
+        bst=f'<p class="bst">Optional: stir in a protein boost pack (+{r["badds"]["pro"]} g protein, +{r["badds"]["kcal"]} cal per plate).</p>' if r.get("badds") else ""
+        kits+=(f'<article class="kit" id="kit{i}"><div class="kh"><div><span class="dno">Dinner {i}</span><h3><a href="../../{r["slug"]}/">{E(r["name"])}</a></h3></div>'
+               f'<span class="where {"fz" if fz else "fr"}">{"Meat: freezer, thaw overnight in the fridge" if fz else "Meat: fridge"}</span></div>'
+               f'<div class="kb"><div><ul class="bags">{parts}</ul><div class="label"><strong>Label: Dinner {i}, {E(r["name"])}</strong><ol>{"".join(f"<li>{E(x)}</li>" for x in kt["steps"])}</ol>{bst}{after}</div>'
+               f'<button type="button" class="pbtn noprint" data-print="kit{i}">Print this card</button></div>{panel(r["nut"],r["servings"])}</div></article>')
+    boost=""
+    br=next((r for r in rs if r.get("badds")),None)
+    if br:
+        bb=br["boost"]
+        boost=(f'<section><h2>Optional protein boost</h2><p>{E(bb["name"])}: {E(bb["line"])}. Each pack adds about {br["badds"]["pro"]} g protein and {br["badds"]["kcal"]} calories to one plate. {E(bb["how"])}</p>'
+               '<p class="mute">The boost is never part of a recipe. Nutrition Facts on the kit cards show each dinner without it.</p></section>')
+    hl="".join(f"<li>{E(x)}</li>" for x in b.get("highlights",[]))
+    body=(f'<p class="crumb noprint"><a href="../../">All recipes</a></p>'
+      f'<header class="hero noprint"><p class="eyebrow">Meal-prep plan</p><h1>{E(b["name"])}</h1><p class="lede big">{E(b["tagline"])}</p>'
+      f'<ul class="stats"><li><b>{n}</b>dinners</li><li><b>{b["servings"]}</b>servings each</li><li><b>{avgp} g</b>protein per serving, on average</li><li><b>{avgk:,}</b>calories per serving, on average</li><li><b>{nsteps}</b>prep steps</li></ul></header>'
+      f'<section class="noprint"><p>{E(b["description"])}</p><ul class="ticks">{hl}</ul></section>'
+      f'<section class="noprint"><h2>The menu</h2><ol class="menu">{menu}</ol></section>'
+      f'<section class="noprint"><h2>What you need</h2><div class="two"><div><h3>Equipment</h3><ul>{"".join(f"<li>{E(x)}</li>" for x in b["equipment"])}</ul></div>'
+      f'<div><h3>Bags and containers</h3><ul>{"".join(f"<li>{E(x)}</li>" for x in b["packaging"])}</ul></div></div></section>'
+      f'<section class="noprint"><h2>Shopping list</h2><p class="mute">Totals for the whole plan. Weights first, cups and spoons in brackets.</p><div class="shop">{shop}</div></section>'
+      f'<section class="noprint"><h2>Prep</h2><div class="prepgrid"><div>{stages}</div><aside class="side"><div class="cnt" id="cnt"></div><div class="prog"><i id="bar"></i></div>'
+      f'<p class="mute" id="nextup"></p><button class="pbtn" id="reset" type="button">Clear all ticks</button><p class="mute">Ticks are saved in this browser only.</p></aside></div></section>'
+      f'<section id="kits"><h2 class="noprint">Kit cards</h2><p class="mute noprint">One card per dinner, each prints on its own page. Tape the label on the kit bag. Bags are numbered in the order they go in the pan.</p>'
+      f'<button type="button" class="pbtn noprint" data-print="all">Print all kit cards</button>{kits}</section>'
+      f'{boost}<section class="noprint"><h2>Storage</h2><ul>{"".join(f"<li>{E(x)}</li>" for x in b["storage"])}</ul></section>')
+    ld={"@context":"https://schema.org","@type":"ItemList","name":b["name"],"description":b["tagline"],"url":b["url"],
+        "itemListElement":[{"@type":"ListItem","position":i,"url":r["url"],"name":r["name"]} for i,r in enumerate(rs,1)]}
+    out=page(b["name"]+" meal-prep plan",body,ld,b["tagline"]).replace("<body>",f'<body data-batch="{E(b["slug"])}">').replace("</main>","</main>"+JS)
+    os.makedirs(os.path.join(ROOT,"batches",b["slug"]),exist_ok=True)
+    open(os.path.join(ROOT,"batches",b["slug"],"index.html"),"w").write(out)
+for b in batches: batch_page(b)
 lis=""
-for b,rs in groups.items():
-    lis+=f'<h2>{"Batch "+str(b) if b else "More recipes"}</h2><ul class="list">'+"".join(
-        f'<li><a href="{r["slug"]}/">{html.escape(r["name"])}</a><span>{r["nut"]["kcal"]:,} cal · {r["nut"]["pro"]} g protein per serving{(" · "+str(r["bnut"]["pro"])+" g with a boost pack") if r.get("bnut") else ""}</span></li>' for r in rs)+"</ul>"
-open(os.path.join(ROOT,"index.html"),"w").write(page("Recipes",'<h1>Recipes</h1><p class="lede">Meal-prep dinners with ingredients by weight and estimated nutrition per serving.</p>'+lis,desc="Meal-prep recipes"))
+if batches:
+    lis+='<h2>Meal-prep plans</h2><ul class="plans">'+"".join(
+        f'<li><a class="pl" href="batches/{b["slug"]}/">{E(b["name"])}</a><p>{E(b["tagline"])}</p><p class="mute">{len(b["recipes"])} dinners: '
+        +", ".join(f'<a href="{s}/">{E(BYR[s]["name"])}</a>' for s in b["recipes"])+'</p></li>' for b in batches)+"</ul>"
+loose=[r for r in recipes if not r.get("batch")]
+def rli(r): return f'<li><a href="{r["slug"]}/">{E(r["name"])}</a><span>{r["nut"]["kcal"]:,} cal · {r["nut"]["pro"]} g protein per serving{(" · "+str(r["bnut"]["pro"])+" g with a boost pack") if r.get("bnut") else ""}</span></li>'
+lis+='<h2>All recipes</h2><ul class="list">'+"".join(rli(r) for r in recipes)+"</ul>"
+open(os.path.join(ROOT,"index.html"),"w").write(page("Recipes",'<h1>Recipes</h1><p class="lede">Turnkey meal-prep plans and the dinners in them, with ingredients by weight and estimated nutrition per serving.</p>'+lis,desc="Meal-prep plans and recipes"))
 # menu.json: dates (America/New_York) -> recipe, for the mirror card
 menu=json.load(open(os.path.join(ROOT,"menu-dates.json")))
 bys={r["slug"]:r for r in recipes}
@@ -116,4 +214,4 @@ for day,slug in menu.items():
     out["days"][day]=e
 json.dump(out,open(os.path.join(ROOT,"menu.json"),"w"),indent=1)
 open(os.path.join(ROOT,".nojekyll"),"w").write("")
-print("built",len(recipes),"recipes")
+print("built",len(recipes),"recipes,",len(batches),"batches,",sum(1 for k,v in OFFP.items() if not k.startswith("_") and v.get("found") is True),"Open Food Facts links available")

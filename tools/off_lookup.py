@@ -10,7 +10,14 @@ Prints per-serving values (as on the label) so the entry can go in labels-raw/*.
 then through tools/merge_labels.py. Check it against the package before marking verified:
 Open Food Facts is crowd-sourced and some entries have per-serving numbers typed as per 100 g.
 Needs network access to world.openfoodfacts.org (blocked from the cloud sessions; works on a laptop).
-Read-only: this never submits anything to Open Food Facts."""
+Read-only: this never submits anything to Open Food Facts.
+
+  python3 tools/off_lookup.py --check
+
+checks every barcode in verified-foods.json against Open Food Facts and records the result in
+off-products.json (found true/false, with the product name OFF shows). The build links an
+ingredient to its OFF product page only when found is true. Look over any found entry whose
+name doesn't match the product, and set it to false: a barcode can point at the wrong item."""
 import json, sys, urllib.request, datetime
 FIELDS="code,product_name,brands,quantity,serving_size,serving_quantity,nutriments,ingredients_text"
 # our key -> (OFF nutriment, multiplier to our unit)
@@ -35,7 +42,23 @@ def entry(p,key):
         if v is None and n.get(f+"_100g") is not None and sg: v=n[f+"_100g"]*float(sg)/100
         e[k]=None if v is None else round(v*m,2)
     return e
+def check_all():
+    import os
+    root=os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+    vf=json.load(open(os.path.join(root,"verified-foods.json"))); path=os.path.join(root,"off-products.json")
+    out=json.load(open(path)) if os.path.exists(path) else {}
+    for k,v in vf.items():
+        if k.startswith("_") or not v.get("upc"): continue
+        code=str(v["upc"]).zfill(13); old=out.get(k,{})
+        if old.get("code")==code and old.get("found") is False: continue   # marked wrong by hand; keep it
+        try: p=lookup(code)
+        except Exception as e: print(k,code,"could not check:",e); continue
+        out[k]={"code":code,"found":bool(p),"checked":datetime.date.today().isoformat(),
+                "off_name":(p.get("product_name","")+" - "+p.get("brands","")) if p else ""}
+        print(k,code,"found" if p else "not on Open Food Facts",out[k]["off_name"])
+    json.dump(out,open(path,"w"),indent=1,ensure_ascii=False)
 if __name__=="__main__":
+    if sys.argv[1:2]==["--check"]: check_all(); sys.exit()
     p=lookup(sys.argv[1])
     if not p: sys.exit("not on Open Food Facts: put it on the prep page's Scan these list")
     print(json.dumps(entry(p,sys.argv[2] if len(sys.argv)>2 else "new"),indent=1))

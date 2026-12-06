@@ -1,7 +1,6 @@
 {
  "name": "Chicken Carbonara Orzo",
- "batch": 1,
- "order": 1,
+ "batch": "creamy-italian-trattoria",
  "servings": 3,
  "method": "Skillet",
  "adapted": "https://www.homechef.com/meals/chicken-carbonara-orzo",

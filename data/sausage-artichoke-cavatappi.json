@@ -1,7 +1,6 @@
 {
  "name": "Sausage & Artichoke Cavatappi",
- "batch": 1,
- "order": 4,
+ "batch": "creamy-italian-trattoria",
  "servings": 3,
  "method": "Skillet",
  "adapted": "https://www.homechef.com/meals/fuss-free-sausage-and-artichoke-cavatappi-59c22fd5-68c3-4e4f-a8a5-81aa02c9e8bd",

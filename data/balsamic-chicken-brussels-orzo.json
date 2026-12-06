@@ -1,7 +1,6 @@
 {
  "name": "Balsamic Chicken with Brussels Sprout Orzo",
- "batch": 1,
- "order": 2,
+ "batch": "creamy-italian-trattoria",
  "servings": 3,
  "method": "Skillet",
  "adapted": "https://www.homechef.com/meals/balsamic-chicken-standard",

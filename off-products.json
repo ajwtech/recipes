@@ -1,0 +1,21 @@
+{
+ "_readme": "Open Food Facts product pages checked for the barcodes in verified-foods.json. Key = food id. found true = OFF has a page for that barcode and it is the same product, so ingredient lines link to it. found false or null = no link. Refresh on a laptop with: python3 tools/off_lookup.py --check (read only).",
+ "turkey": {"code": "0022655715887", "found": true, "checked": "2026-12-06"},
+ "cream": {"code": "0888670098813", "found": true, "checked": "2026-12-06"},
+ "parm": {"code": "0031142357516", "found": true, "checked": "2026-12-06"},
+ "bonebroth": {"code": "0851702007121", "found": true, "checked": "2026-12-06"},
+ "orzo": {"code": "0076808513981", "found": true, "checked": "2026-12-06"},
+ "penne": {"code": "0747479100069", "found": true, "checked": "2026-12-06"},
+ "banza": {"code": "0857183005007", "found": true, "checked": "2026-12-06"},
+ "artich": {"code": "0070670005988", "found": true, "checked": "2026-12-06"},
+ "peas": {"code": "0014500021007", "found": true, "checked": "2026-12-06"},
+ "glaze": {"code": "0604226533627", "found": true, "checked": "2026-12-06"},
+ "onions": {"code": "0041500220208", "found": true, "checked": "2026-12-06"},
+ "ritz": {"code": "0044000031114", "found": true, "checked": "2026-12-06"},
+ "bacon": {"code": "0037600069519", "found": true, "checked": "2026-12-06"},
+ "gpowder": {"code": "0078742254654", "found": true, "checked": "2026-12-06"},
+ "butter": {"code": "0078742025933", "found": true, "checked": "2026-12-06"},
+ "garlic": {"code": "0078742231273", "found": true, "checked": "2026-12-06"},
+ "sausage": {"code": "0028364611588", "found": null, "checked": "2026-12-06", "note": "page would not load; unconfirmed"},
+ "lemonpep": {"code": "0078742254661", "found": false, "checked": "2026-12-06", "note": "OFF page for this barcode is a different product (coarse ground black pepper); barcode needs rechecking from the jar"}
+}
