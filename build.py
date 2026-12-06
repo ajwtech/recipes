@@ -102,7 +102,8 @@ for r in recipes:
     if r.get("adapted"): ld["isBasedOn"]=r["adapted"]
     ing="".join(f'<li>{html.escape(i["line"])}{offlink(i.get("food"))}</li>' for i in r["ingredients"])
     ahead=f'<h2>Make ahead</h2><ol>{"".join(f"<li>{html.escape(s)}</li>" for s in r["ahead"])}</ol>' if r["ahead"] else ""
-    dn=f'<h2>{"At dinner" if r["ahead"] else "Steps"}</h2><ol start="{len(r["ahead"])+1}">{"".join(f"<li>{html.escape(s)}</li>" for s in r["dinner"])}</ol>'
+    eqh=f'<h2>What you\'ll need</h2><ul class="eq">{"".join(f"<li>{html.escape(x)}</li>" for x in r.get("equipment",[]))}</ul>' if r.get("equipment") else ""
+    dn=eqh+f'<h2>{"At dinner" if r["ahead"] else "Steps"}</h2><ol start="{len(r["ahead"])+1}">{"".join(f"<li>{html.escape(s)}</li>" for s in r["dinner"])}</ol>'
     bst=""
     if r.get("boost"):
         b=r["boost"]; low=n["pro"]<FLOOR
@@ -165,9 +166,10 @@ def batch_page(b):
         nxt=rs[i] if i<n else None
         after=f'<p class="after">After dinner: move Dinner {i+1}\'s meat bag from the freezer to the fridge.</p>' if nxt and b["kits"][nxt["slug"]]["meat"]=="freezer" else ""
         bst=f'<p class="bst">Optional: stir in a protein boost pack (+{r["badds"]["pro"]} g protein, +{r["badds"]["kcal"]} cal per plate).</p>' if r.get("badds") else ""
+        eqk=f'<div class="kiteq"><strong>What you\'ll need</strong><ul>{"".join(f"<li>{E(x)}</li>" for x in r.get("equipment",[]))}</ul></div>' if r.get("equipment") else ""
         kits+=(f'<article class="kit" id="kit{i}"><div class="kh"><div><span class="dno">Dinner {i}</span><h3><a href="../../{r["slug"]}/">{E(r["name"])}</a></h3></div>'
                f'<span class="where {"fz" if fz else "fr"}">{"Meat: freezer, thaw overnight in the fridge" if fz else "Meat: fridge"}</span></div>'
-               f'<div class="kb"><div><ul class="bags">{parts}</ul><div class="label"><strong>Label: Dinner {i}, {E(r["name"])}</strong><ol>{"".join(f"<li>{E(x)}</li>" for x in kt["steps"])}</ol>{bst}{after}</div>'
+               f'<div class="kb"><div><ul class="bags">{parts}</ul><div class="label"><strong>Label: Dinner {i}, {E(r["name"])}</strong><ol>{"".join(f"<li>{E(x)}</li>" for x in kt["steps"])}</ol>{bst}{after}</div>{eqk}'
                f'<button type="button" class="pbtn noprint" data-print="kit{i}">Print this card</button></div>{panel(r["nut"],r["servings"])}</div></article>')
     boost=""
     br=next((r for r in rs if r.get("badds")),None)
