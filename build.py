@@ -16,7 +16,7 @@ Meal-prep batches live in data/batches/<slug>.json and render to batches/<slug>/
 recipes in cooking order (Dinner 1, 2, ...), shopping list, equipment, prep steps by
 station with tick boxes, and a printable kit card per recipe. A recipe names its batch by
 slug ("batch": "<slug>")."""
-import json, glob, os, html, datetime
+import json, glob, os, html, datetime, shutil
 ROOT=os.path.dirname(os.path.abspath(__file__))
 BASE="https://ajwtech.github.io/recipes/"
 K=["kcal","fat","sat","trans","chol","na","carb","fib","sug","add","pro","vd","ca","fe","k"]
@@ -226,6 +226,7 @@ abody=open(os.path.join(ROOT,"agents-src","page.html")).read().replace("{TABLES}
 os.makedirs(os.path.join(ROOT,"agents"),exist_ok=True)
 open(os.path.join(ROOT,"agents","index.html"),"w").write(page("For AI agents: start here",abody,desc="How an AI agent sets up and runs a household meal-prep plan with these recipes, solo or shared with a partner"))
 json.dump(TPL,open(os.path.join(ROOT,"agents","plan-sheet-template.json"),"w"),indent=1,ensure_ascii=False)
+shutil.copy(os.path.join(ROOT,"agents-src","supabase-schema.sql"),os.path.join(ROOT,"agents","supabase-schema.sql"))
 # menu.json: dates (America/New_York) -> recipe, for the mirror card
 menu=json.load(open(os.path.join(ROOT,"menu-dates.json")))
 bys={r["slug"]:r for r in recipes}
