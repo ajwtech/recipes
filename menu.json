@@ -151,21 +151,21 @@
    "url": "https://ajwtech.github.io/recipes/sausage-artichoke-cavatappi/",
    "servings": 3,
    "perServing": {
-    "kcal": 850,
-    "fat": 49,
-    "sat": 23,
+    "kcal": 880,
+    "fat": 51,
+    "sat": 24,
     "trans": 1.0,
-    "chol": 150,
-    "na": 1220,
+    "chol": 155,
+    "na": 1280,
     "carb": 61,
     "fib": 5,
     "sug": 7,
     "add": 0,
-    "pro": 37,
-    "vd": 1.6,
+    "pro": 39,
+    "vd": 1.7,
     "ca": 310,
-    "fe": 3.3,
-    "k": 730
+    "fe": 3.4,
+    "k": 760
    },
    "proteinFloor": 30,
    "belowFloor": false,
@@ -176,21 +176,21 @@
      "pro": 22
     },
     "perServing": {
-     "kcal": 1000,
-     "fat": 57,
+     "kcal": 1030,
+     "fat": 59,
      "sat": 27,
      "trans": 1.0,
-     "chol": 230,
-     "na": 1310,
+     "chol": 235,
+     "na": 1370,
      "carb": 61,
      "fib": 5,
      "sug": 7,
      "add": 0,
-     "pro": 59,
-     "vd": 1.9,
+     "pro": 61,
+     "vd": 2.0,
      "ca": 340,
-     "fe": 4.4,
-     "k": 1000
+     "fe": 4.5,
+     "k": 1030
     }
    }
   }
