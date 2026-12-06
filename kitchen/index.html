@@ -662,7 +662,7 @@ async function start() {
     const gr = x.createRadialGradient(16, 16, 0, 16, 16, 16); gr.addColorStop(0, 'rgba(255,255,255,1)'); gr.addColorStop(.4, 'rgba(255,255,255,.4)'); gr.addColorStop(1, 'rgba(255,255,255,0)');
     x.fillStyle = gr; x.fillRect(0, 0, 32, 32); return new THREE.CanvasTexture(c); })();
   const steam = new THREE.Points(sg, new THREE.PointsMaterial({ color: ACC, map: dot, vertexColors: true, size: .22, transparent: true, opacity: 0, depthWrite: false, blending: THREE.AdditiveBlending }));
-  scene.add(steam);
+  steam.frustumCulled = false; scene.add(steam);
 
   // A floor of fine lines, and slow motes, for depth.
   const grid = new THREE.GridHelper(120, 60, INK, INK);
