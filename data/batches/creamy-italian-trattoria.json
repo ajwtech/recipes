@@ -24,7 +24,7 @@
  "packaging": [
   "4 large zip bags (1.5 or 2.5 gallon), one kit each",
   "4 gallon freezer bags for the raw meat",
-  "5 quart bags",
+  "6 quart bags",
   "6 sandwich bags, plus 6 more for boost packs",
   "5 medium airtight containers (2 orzo liquids, 2 sauces, 1 Brussels sprouts)",
   "1 small airtight container for the glaze"
@@ -237,11 +237,11 @@
    "steps": [
     [
      "Lay out the supplies",
-     "From the packaging list: 4 large zip bags (1.5 or 2.5 gal) for the kits, 4 gallon freezer bags for the raw meat, 5 quart bags, 6 sandwich bags (plus 6 more if you make boost packs), 5 medium airtight containers and 1 small airtight container. Also a permanent marker and the kitchen scale."
+     "From the packaging list: 4 large zip bags (1.5 or 2.5 gal) for the kits, 4 gallon freezer bags for the raw meat, 6 quart bags, 6 sandwich bags (plus 6 more if you make boost packs), 5 medium airtight containers and 1 small airtight container. Also a permanent marker and the kitchen scale."
     ],
     [
      "Label the kit bags",
-     "With a permanent marker, write straight on each large Ziploc: 1 · Mon · Chicken Carbonara Orzo; 2 · Tue · Balsamic Chicken & Brussels Orzo; 3 · Wed · Sausage Broccoli Pasta; 4 · Thu · Sausage Artichoke Cavatappi. Write on the 4 gallon freezer Ziplocs: RAW 1 · Mon, RAW 2 · Tue, RAW 3 · Wed, RAW 4 · Thu. Write the dinner's number on every container and small bag you fill today; it goes inside that large bag. What ends up in each: 1 = dry orzo 170 g (sandwich bag), orzo liquid (medium container), peas 140 g (quart bag), Parmesan 30 g (sandwich bag), bacon crunch (quart bag). 2 = dry orzo 170 g (sandwich bag), orzo liquid (medium container), Brussels sprouts with Parmesan and butter (medium container), balsamic glaze 60 g (small container), chives 5 g (sandwich bag). 3 = broccoli 280 g (quart bag), dry penne 170 g (quart bag), sauce (medium container), onion and panko crunch (sandwich bag). 4 = dry pasta 170 g (quart bag), sauce (medium container), Parmesan panko topping (sandwich bag). RAW bags never go inside a kit."
+     "With a permanent marker, write straight on each large Ziploc: 1 · Mon · Chicken Carbonara Orzo; 2 · Tue · Balsamic Chicken & Brussels Orzo; 3 · Wed · Sausage Broccoli Pasta; 4 · Thu · Sausage Artichoke Cavatappi. Write on the 4 gallon freezer Ziplocs: RAW 1 · Mon, RAW 2 · Tue, RAW 3 · Wed, RAW 4 · Thu. Write the dinner's number on every container and small bag you fill today; it goes inside that large bag. What ends up in each: 1 = dry orzo 170 g (sandwich bag), orzo liquid (medium container), peas 140 g (quart bag), Parmesan 30 g (sandwich bag), bacon crunch (quart bag). 2 = dry orzo 170 g (sandwich bag), orzo liquid (medium container), Brussels sprouts with Parmesan and butter (medium container), balsamic glaze 60 g (small container), chives 5 g (sandwich bag). 3 = broccoli 280 g (quart bag), dry penne 170 g (quart bag), sauce (medium container), onion and panko crunch (sandwich bag). 4 = dry pasta 170 g (quart bag), artichokes 225 g (quart bag), sauce (medium container), Parmesan panko topping (sandwich bag). RAW bags never go inside a kit."
     ]
    ]
   },
@@ -268,6 +268,10 @@
     [
      "Bag the chives",
      "Chop 5 g (2 Tbsp) chives. Put them in a sandwich bag, write 2 on it and put it in large bag 2."
+    ],
+    [
+     "Bag the artichokes",
+     "Drain 225 g (1 cup) quartered artichoke hearts from the can; they're already quartered, so no chopping. Put them in a quart bag marked 4, then into large bag 4."
     ],
     [
      "Make the bacon crunch",
@@ -354,7 +358,7 @@
    "steps": [
     [
      "Fill the kits",
-     "Check each large bag before sealing. 1: dry orzo 170 g (sandwich bag), orzo liquid (medium container), peas 140 g (quart bag), Parmesan 30 g (sandwich bag), bacon crunch (quart bag). 2: dry orzo 170 g (sandwich bag), orzo liquid (medium container), Brussels sprouts with Parmesan and butter (medium container), balsamic glaze 60 g (small container), chives 5 g (sandwich bag). 3: broccoli 280 g (quart bag), dry penne 170 g (quart bag), sauce (medium container), onion and panko crunch (sandwich bag). 4: dry pasta 170 g (quart bag), sauce (medium container), Parmesan panko topping (sandwich bag). Seal all four and put them in the fridge."
+     "Check each large bag before sealing. 1: dry orzo 170 g (sandwich bag), orzo liquid (medium container), peas 140 g (quart bag), Parmesan 30 g (sandwich bag), bacon crunch (quart bag). 2: dry orzo 170 g (sandwich bag), orzo liquid (medium container), Brussels sprouts with Parmesan and butter (medium container), balsamic glaze 60 g (small container), chives 5 g (sandwich bag). 3: broccoli 280 g (quart bag), dry penne 170 g (quart bag), sauce (medium container), onion and panko crunch (sandwich bag). 4: dry pasta 170 g (quart bag), artichokes 225 g (quart bag), sauce (medium container), Parmesan panko topping (sandwich bag). Seal all four and put them in the fridge."
     ],
     [
      "Put the meat away",
@@ -472,6 +476,10 @@
      "quart bag"
     ],
     [
+     "Artichokes, 225 g",
+     "quart bag"
+    ],
+    [
      "Sauce",
      "medium container"
     ],
@@ -483,7 +491,7 @@
    "steps": [
     "Bring a large pot of salted water to a boil. Cook 2 for the time on the box, then drain.",
     "While it cooks, heat the skillet on medium-high. Brown 1 hard in its own fat 6 to 8 minutes, breaking it up, until no pink is left (71 °C / 160 °F).",
-    "Open and drain the can of artichoke hearts from the pantry. Add them, the drained pasta and 3; stir 2 to 3 minutes until hot and creamy. Top with 4."
+    "Add the drained pasta, 3 and 4; stir 2 to 3 minutes until hot and creamy. Top with 5."
    ]
   }
  },
