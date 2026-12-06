@@ -217,16 +217,36 @@ loose=[r for r in recipes if not r.get("batch")]
 def rli(r): return f'<li><a href="{r["slug"]}/">{E(r["name"])}</a><span>{r["nut"]["kcal"]:,} cal · {r["nut"]["pro"]} g protein per serving{(" · "+str(r["bnut"]["pro"])+" g with a boost pack") if r.get("bnut") else ""}</span></li>'
 lis+='<h2>All recipes</h2><ul class="list">'+"".join(rli(r) for r in recipes)+"</ul>"
 open(os.path.join(ROOT,"index.html"),"w").write(page("Recipes",'<h1>Recipes</h1><p class="lede">Turnkey meal-prep plans and the dinners in them, with ingredients by weight and estimated nutrition per serving.</p><p class="mute">AI agent helping someone use these plans? <a href="agents/">Start here</a>.</p>'+lis,desc="Meal-prep plans and recipes"))
-# agents/: start page for AI agents + the plan-sheet layout as JSON
-TPL=json.load(open(os.path.join(ROOT,"agents-src","plan-sheet-template.json")))
+# agents/: start page for AI agents, versioned (agents-src/version.json, changelog.json).
+# Writes agents/ and agents/v<major>/ (stable copy of the latest of that major; older majors stay as committed).
+VER=json.load(open(os.path.join(ROOT,"agents-src","version.json")))
+LOG=json.load(open(os.path.join(ROOT,"agents-src","changelog.json")))
+if LOG[0]["version"]!=VER["spec"]: raise SystemExit("agents-src: changelog.json's newest entry must match version.json")
+def vsub(t): return t.replace("{SPEC}",VER["spec"]).replace("{SCHEMA}",VER["schema"]).replace("{RELEASED}",VER["released"])
+TPL=json.loads(vsub(open(os.path.join(ROOT,"agents-src","plan-sheet-template.json")).read()))
 tables="".join(f'<h3>{E(t["name"])}</h3><p class="mute">One row per {E(t["one_row_per"])}.</p><table><tr><th>Column</th><th>Holds</th><th>Notes</th></tr>'
   +"".join(f'<tr><td class="w">{E(c["header"])}</td><td>{E(c["type"])}</td><td>{E(c.get("note",""))}</td></tr>' for c in t["columns"])+"</table>" for t in TPL["tabs"])
-bl='<ul>'+"".join(f'<li><a href="../batches/{b["slug"]}/">{E(b["name"])}</a>: {len(b["recipes"])} dinners. Data: <a href="../data/batches/{b["slug"]}.json">{b["slug"]}.json</a></li>' for b in batches)+'</ul>'
-abody=open(os.path.join(ROOT,"agents-src","page.html")).read().replace("{TABLES}",tables).replace("{BATCHES}",bl)
-os.makedirs(os.path.join(ROOT,"agents"),exist_ok=True)
-open(os.path.join(ROOT,"agents","index.html"),"w").write(page("For AI agents: start here",abody,desc="How an AI agent sets up and runs a household meal-prep plan with these recipes, solo or shared with a partner"))
-json.dump(TPL,open(os.path.join(ROOT,"agents","plan-sheet-template.json"),"w"),indent=1,ensure_ascii=False)
-shutil.copy(os.path.join(ROOT,"agents-src","supabase-schema.sql"),os.path.join(ROOT,"agents","supabase-schema.sql"))
+def clog_html(e):
+    h=f'<h3>{E(e["version"])} ({E(e["date"])}, {E(e["kind"])}{", schema "+E(e["schema"]) if e.get("schema") else ""})</h3><ul>'+"".join(f"<li>{E(x)}</li>" for x in e["changes"])+"</ul>"
+    if e["breaking"]: h+='<p><b>Breaking changes:</b></p><ul>'+"".join(f"<li>{E(x)}</li>" for x in e["breaking"])+"</ul>"
+    if e.get("upgrade"): h+=f'<p><b>To upgrade:</b> {E(e["upgrade"])}</p>'
+    return h
+def clog_md(e):
+    m=f'## {e["version"]} ({e["date"]}, {e["kind"]}{", schema "+e["schema"] if e.get("schema") else ""})\n\n'+"".join(f"- {x}\n" for x in e["changes"])
+    if e["breaking"]: m+="\n**Breaking changes:**\n\n"+"".join(f"- {x}\n" for x in e["breaking"])
+    if e.get("upgrade"): m+=f'\n**To upgrade:** {e["upgrade"]}\n'
+    return m+"\n"
+def agents_out(sub,root):
+    d=os.path.join(ROOT,*sub); os.makedirs(d,exist_ok=True)
+    bl='<ul>'+"".join(f'<li><a href="{root}batches/{b["slug"]}/">{E(b["name"])}</a>: {len(b["recipes"])} dinners. Data: <a href="{root}data/batches/{b["slug"]}.json">{b["slug"]}.json</a></li>' for b in batches)+'</ul>'
+    body=vsub(open(os.path.join(ROOT,"agents-src","page.html")).read()).replace("{TABLES}",tables).replace("{BATCHES}",bl).replace("{CHANGELOG}","".join(clog_html(e) for e in LOG)).replace("{ROOT}",root)
+    open(os.path.join(d,"index.html"),"w").write(page(f'For AI agents: start here (spec {VER["spec"]})',body,desc="How an AI agent sets up and runs a household meal-prep plan with these recipes, solo or shared with a partner"))
+    json.dump(TPL,open(os.path.join(d,"plan-sheet-template.json"),"w"),indent=1,ensure_ascii=False)
+    open(os.path.join(d,"supabase-schema.sql"),"w").write(vsub(open(os.path.join(ROOT,"agents-src","supabase-schema.sql")).read()))
+    json.dump(dict(VER,major=int(VER["spec"].split(".")[0]),page=BASE+"agents/",changelog=BASE+"agents/CHANGELOG.md"),open(os.path.join(d,"version.json"),"w"),indent=1)
+    open(os.path.join(d,"CHANGELOG.md"),"w").write("# Changelog: agents spec\n\nSemantic versioning: major = a household must change something, minor = additions a plan can ignore, patch = wording and fixes.\n\n"+"".join(clog_md(e) for e in LOG))
+agents_out(["agents"],"../")
+agents_out(["agents","v"+VER["spec"].split(".")[0]],"../../")
 # menu.json: dates (America/New_York) -> recipe, for the mirror card
 menu=json.load(open(os.path.join(ROOT,"menu-dates.json")))
 bys={r["slug"]:r for r in recipes}

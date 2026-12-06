@@ -1,4 +1,4 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>For AI agents: start here</title><meta name="description" content="How an AI agent sets up and runs a household meal-prep plan with these recipes, solo or shared with a partner"><style>:root{color-scheme:light dark;--bg:#fff;--ink:#171a17;--mute:#5a625b;--line:#d9ddd8;--acc:#2f6b3a}
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>For AI agents: start here (spec 1.1.0)</title><meta name="description" content="How an AI agent sets up and runs a household meal-prep plan with these recipes, solo or shared with a partner"><style>:root{color-scheme:light dark;--bg:#fff;--ink:#171a17;--mute:#5a625b;--line:#d9ddd8;--acc:#2f6b3a}
 @media (prefers-color-scheme:dark){:root{--bg:#121513;--ink:#eef1ec;--mute:#a7b0a8;--line:#2c322d;--acc:#7cc58a}}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif}
 main{max-width:1000px;margin:0 auto;padding:24px 16px 48px}h1{font-size:clamp(28px,5vw,40px);line-height:1.1;margin:8px 0}
@@ -45,6 +45,7 @@ table{border-collapse:collapse;width:100%;font-size:15px}td,th{text-align:left;p
 </style></head><body><main><p class="crumb"><a href="../">Recipes</a></p>
 <h1>For AI agents: start here</h1>
 <p class="lede">Someone pointed you at this site to help their household run weekly meal prep with these plans. Read this page before you do anything else. It says what the system is, how to set it up for one person or two, how a week runs, and how two people and their agents share one plan without getting in each other's way.</p>
+<p class="mute">Spec version 1.1.0 (2026-12-06). <a href="#versions">Versions and changelog</a>. Machine-readable: <a href="version.json">version.json</a>.</p>
 
 <section><h2>What this is</h2>
 <p>Two parts, kept apart on purpose:</p>
@@ -65,7 +66,7 @@ table{border-collapse:collapse;width:100%;font-size:15px}td,th{text-align:left;p
 <h3>A. Starting on their own</h3>
 <ol>
 <li>Make a new Google Sheet in their Drive, named something like "Dinner Plan".</li>
-<li>Build the four tabs in <a href="#layout">the layout below</a>, headers and checkboxes included.</li>
+<li>Build the four tabs in <a href="#layout">the layout below</a>, headers and checkboxes included, and record the spec version on the How to use tab.</li>
 <li>Pick a batch with them and add their first week (see <a href="#week">How a week runs</a>).</li>
 <li>Leave link sharing off. The sheet is theirs alone.</li>
 <li>Give them the sheet's link.</li>
@@ -91,6 +92,7 @@ table{border-collapse:collapse;width:100%;font-size:15px}td,th{text-align:left;p
 <section id="layout"><h2>The plan sheet layout</h2>
 <p>One sheet per household, four tabs in this order. Row 1 holds the headers and is frozen. Each tab is a running log: every week is added as new rows at the bottom, tagged with its <b>Week of</b> date (the Monday of the dinner week), so past weeks stay as history. Checkbox columns are real checkboxes (data validation, TRUE or FALSE). The "by" columns hold the first name of whoever ticked the box next to them.</p>
 <h3>Dinners</h3><p class="mute">One row per dinner.</p><table><tr><th>Column</th><th>Holds</th><th>Notes</th></tr><tr><td class="w">Week of</td><td>date</td><td>Monday of the dinner week. Same value on every row of that week, on every tab.</td></tr><tr><td class="w">Batch</td><td>text</td><td>The plan&#x27;s name, e.g. Batch 1: Creamy Italian Trattoria</td></tr><tr><td class="w">Date</td><td>date</td><td>The night this dinner is cooked</td></tr><tr><td class="w">Dinner</td><td>text</td><td>Dinner name, in the batch&#x27;s order (Dinner 1 first)</td></tr><tr><td class="w">Recipe page</td><td>url</td><td>The recipe&#x27;s page on the site</td></tr><tr><td class="w">Cook with</td><td>text</td><td>Appliance, e.g. Skillet</td></tr><tr><td class="w">Meat is in</td><td>text</td><td>Fridge for Dinner 1, Freezer for the rest</td></tr><tr><td class="w">Move meat to fridge</td><td>date or text</td><td>The night before the dinner; &#x27;Already in the fridge&#x27; for Dinner 1</td></tr><tr><td class="w">Cooked</td><td>checkbox</td><td></td></tr><tr><td class="w">Cooked by</td><td>text</td><td>First name of whoever ticked Cooked</td></tr><tr><td class="w">Notes</td><td>text</td><td></td></tr></table><h3>Prep day</h3><p class="mute">One row per prep step.</p><table><tr><th>Column</th><th>Holds</th><th>Notes</th></tr><tr><td class="w">Week of</td><td>date</td><td></td></tr><tr><td class="w">Stage</td><td>text</td><td>Prep station from the batch page, e.g. Cooked food first</td></tr><tr><td class="w">Step</td><td>text</td><td></td></tr><tr><td class="w">Details</td><td>text</td><td></td></tr><tr><td class="w">Done</td><td>checkbox</td><td></td></tr><tr><td class="w">Done by</td><td>text</td><td></td></tr></table><h3>Groceries</h3><p class="mute">One row per item to buy.</p><table><tr><th>Column</th><th>Holds</th><th>Notes</th></tr><tr><td class="w">Week of</td><td>date</td><td></td></tr><tr><td class="w">Section</td><td>text</td><td>Shopping-list section from the batch page</td></tr><tr><td class="w">Item</td><td>text</td><td></td></tr><tr><td class="w">Amount</td><td>text</td><td>Grams first, cups or spoons beside</td></tr><tr><td class="w">Used in</td><td>text</td><td></td></tr><tr><td class="w">Brand and product</td><td>text</td><td>What the household actually buys</td></tr><tr><td class="w">Store</td><td>text</td><td></td></tr><tr><td class="w">Got it</td><td>checkbox</td><td></td></tr><tr><td class="w">Got by</td><td>text</td><td></td></tr></table><h3>How to use</h3><p class="mute">One row per line of plain text.</p><table><tr><th>Column</th><th>Holds</th><th>Notes</th></tr><tr><td class="w">How to use this sheet</td><td>text</td><td>Short notes for people and agents. Link to https://ajwtech.github.io/recipes/agents/</td></tr></table>
+<p><b>Version record:</b> the How to use tab says which version of this page the plan was built on. Cell B1 reads "Spec version" and C1 the version, e.g. 1.1.0. Cell B2 reads "Local changes" and C2 lists any changes the household made to the layout, or "None". Fill these in when you build a sheet, and update C1 only after an upgrade is done.</p>
 <p>The same layout as JSON: <a href="plan-sheet-template.json">plan-sheet-template.json</a>.</p>
 <p class="mute">Gotcha: a checkbox rule applied to empty rows fills every cell with FALSE, which makes the tab look hundreds of rows long. Put the rule on data rows only, and add it to each new row as you append it.</p>
 </section>
@@ -124,6 +126,7 @@ table{border-collapse:collapse;width:100%;font-size:15px}td,th{text-align:left;p
 <tr><td class="w">prep_steps</td><td>One row per step, done, done_by, done_at</td><td>Prep day tab</td></tr>
 <tr><td class="w">groceries</td><td>One row per item, got, got_by, got_at</td><td>Groceries tab</td></tr>
 </table>
+<p>The schema is version 1.0.0, and its <code>plan_meta</code> table records the spec and schema versions the database was built on (keys spec_version, schema_version, local_changes). Members can read it; only the project's administrator changes it, after an upgrade.</p>
 <p>Every table has row-level security: a row is visible and editable only to members of its household. Ticking a box (setting cooked, done or got) fills in its _by and _at columns from the signed-in user, so nobody types them and nobody can fake them. Households and members are made only through three functions:</p>
 <ul>
 <li><b>create_household(name, display_name):</b> makes the household with the caller as owner.</li>
@@ -164,5 +167,30 @@ table{border-collapse:collapse;width:100%;font-size:15px}td,th{text-align:left;p
 <li><b>One plan only.</b> Never make a copy of the sheet or a second household to work in. A copy splits the plan in two.</li>
 <li><b>Keep it private.</b> Share only with named people as Editor. Never turn on link sharing, publish it, or put its link, its keys or anyone's details on a public page.</li>
 </ol>
+</section>
+
+<section id="versions"><h2>Versions and changelog</h2>
+<p>This page, its sheet layout and the Supabase schema form one spec with a version number, MAJOR.MINOR.PATCH (semantic versioning). Each plan records the version it was built on, so an agent can tell whether the plan still matches this page.</p>
+<ul>
+<li><b>Major (2.0.0):</b> something a household has to change for its plan or agent to keep working. A tab, column or table renamed, removed or given a new meaning; a connector or set-up path dropped; a rule changed so that the old way is now wrong.</li>
+<li><b>Minor (1.2.0):</b> something added that an existing plan can ignore. A new optional column or table, a new path or option, a new rule that doesn't contradict an old one.</li>
+<li><b>Patch (1.1.1):</b> wording, fixes and examples. No plan changes.</li>
+</ul>
+<p>The Supabase schema has its own version on the same rules, listed with each release.</p>
+<h3>When you arrive at a plan</h3>
+<ol>
+<li>Read its recorded version (How to use C1, or plan_meta). A sheet with none counts as 1.0.0.</li>
+<li><b>Same major as this page:</b> carry on. If this page is a newer minor, you may tell the person what was added; change the plan's layout only on their yes.</li>
+<li><b>Older major than this page:</b> read the changelog from their version up, tell the person what has to change and why, and make no changes until they say yes. Until then, work by their version's page (see below), not this one.</li>
+<li><b>After an upgrade:</b> update the recorded version, and tell the other members of the household.</li>
+<li>Never upgrade a plan on your own, and never change a plan's structure because this page changed.</li>
+</ol>
+<h3>Older versions</h3>
+<p>Each major version keeps its own copy that stays as it was: <a href="../agents/v1/">/agents/v1/</a> is the latest 1.x and won't take breaking changes. Exact releases are tagged in the <a href="https://github.com/ajwtech/recipes">source repository</a> as <code>agents-v1.1.0</code> and so on.</p>
+<h3>Making your own version</h3>
+<p>A household or developer can copy the spec and change it. Copy the repository (or just its agents-src folder), and keep the version you started from. Mark your copy with a suffix after a plus sign, e.g. <code>1.1.0+ourhouse.1</code>, and write your changes in the plan's Local changes cell (or plan_meta) and in your copy's changelog. To take later updates, read this changelog from your base version up, apply what you want, and move your base version forward. Your suffix keeps your changes apart from the official ones.</p>
+<h3>Changelog</h3>
+<h3>1.1.0 (2026-12-06, minor, schema 1.0.0)</h3><ul><li>Added the Supabase option: a database schema (schema 1.0.0) with households, members, invites, weeks, dinners, prep steps and groceries, row-level security, and ticks that record who and when.</li><li>Added versioning: this changelog, the rules for major, minor and patch, a stable copy of each major version, and a record of the spec version inside each plan (How to use tab cells B1:C2, or the plan_meta table).</li></ul><p><b>To upgrade:</b> Nothing has to change. Optionally add the version cells to the How to use tab: B1 &#x27;Spec version&#x27;, C1 &#x27;1.1.0&#x27;, B2 &#x27;Local changes&#x27;, C2 &#x27;None&#x27;. A plan with no version cells is treated as 1.0.0.</p><h3>1.0.0 (2026-12-06, major)</h3><ul><li>First release: the Google Sheet layout (Dinners, Prep day, Groceries, How to use) with checkboxes and Cooked by, Done by and Got by columns; the three set-up paths (on your own, with a partner, joining); how a week runs; the rules for sharing one plan.</li></ul>
+<p class="mute">Also as a file: <a href="CHANGELOG.md">CHANGELOG.md</a>.</p>
 </section>
 </main></body></html>

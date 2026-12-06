@@ -1,0 +1,15 @@
+# Changelog: agents spec
+
+Semantic versioning: major = a household must change something, minor = additions a plan can ignore, patch = wording and fixes.
+
+## 1.1.0 (2026-12-06, minor, schema 1.0.0)
+
+- Added the Supabase option: a database schema (schema 1.0.0) with households, members, invites, weeks, dinners, prep steps and groceries, row-level security, and ticks that record who and when.
+- Added versioning: this changelog, the rules for major, minor and patch, a stable copy of each major version, and a record of the spec version inside each plan (How to use tab cells B1:C2, or the plan_meta table).
+
+**To upgrade:** Nothing has to change. Optionally add the version cells to the How to use tab: B1 'Spec version', C1 '1.1.0', B2 'Local changes', C2 'None'. A plan with no version cells is treated as 1.0.0.
+
+## 1.0.0 (2026-12-06, major)
+
+- First release: the Google Sheet layout (Dinners, Prep day, Groceries, How to use) with checkboxes and Cooked by, Done by and Got by columns; the three set-up paths (on your own, with a partner, joining); how a week runs; the rules for sharing one plan.
+
