@@ -36,6 +36,20 @@ Nutrition uses the label of the exact product bought wherever it has been checke
 - Anything not verified keeps `scan: true` and goes on a private "Scan these" list for prep day: four photos each (package front, ingredients list, Nutrition Facts panel, barcode). A photo makes it `verified`, source `label photo`, marked to submit to Open Food Facts. Nothing is submitted without the owner's yes (`submit_off` stays false until then).
 - Ingredient lines link to the product's Open Food Facts page when `off-products.json` says that barcode has a matching product (`found: true`). `python3 tools/off_lookup.py --check` (read only, needs a network that can reach Open Food Facts) refreshes that file for every barcode in `verified-foods.json`, so a newly added barcode gets its link on the next check and build.
 
+## Writing to Open Food Facts
+
+`python3 tools/off_write.py BARCODE field=value ...` writes product fields and reads them back. It goes to the test server (`world.openfoodfacts.net`); the live site is refused unless `--live` is passed, and a live write still needs the owner's yes.
+
+The login is read from 1Password by `tools/off_auth.py` (Windows `op.exe`, one approval per run) and is never printed or saved. Keep one Login item per server under the same title, one with a URL on `openfoodfacts.net` and one on `openfoodfacts.org`; the script picks the item whose URL matches the target.
+
+Which account, vault and item to use is a local setting and is not in this repo. Put it in `tools/off_auth.local.json` (gitignored):
+
+```json
+{"account": "your-account.1password.com", "vault": "Your vault", "item": "Your login item title"}
+```
+
+or set `OFF_OP_ACCOUNT`, `OFF_OP_VAULT` and `OFF_OP_ITEM`, which take priority over the file.
+
 ## For AI agents
 
 `agents/` is the start page for an agent helping a household use these plans: the solo, shared and joining set-ups, the private plan-sheet layout, how a week runs and the rules for two people editing one sheet. Its text is `agents-src/page.html` and the sheet layout is `agents-src/plan-sheet-template.json`; the build fills in the tables and the list of plans and also publishes the layout as `agents/plan-sheet-template.json`. The Supabase option's schema is `agents-src/supabase-schema.sql`, published as `agents/supabase-schema.sql`. Keep it generic like the rest of the site.
