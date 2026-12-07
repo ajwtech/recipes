@@ -12,6 +12,19 @@
  *   ELEVENLABS_VOICE_<NAME>   a voice ID per person, NAME in capitals as it appears in the sheet, e.g. ELEVENLABS_VOICE_SAM
  *                             (people without one get a stock voice)
  *   TTS_DAILY_CHARS           optional daily limit in characters, default 4000 (about 4 minutes of speech)
+ *
+ * Optional Chef, the household's AI. The page never holds an AI key either. Add these Script Properties:
+ *   AI_PROVIDER        which AI service to call. Supported now: anthropic. (More can be added in CHEF_PROVIDERS below.)
+ *   AI_API_KEY         your API key for that provider (turns Chef on)
+ *   AI_MODEL           optional model name. Default for anthropic: claude-opus-5-5. claude-haiku-5-5 is faster and costs far less.
+ *   AI_CACHE_TTL       optional: 1h keeps the cached prompt for an hour instead of 5 minutes (costs more to write, less when you talk on and off)
+ *   AI_DAILY_CALLS     optional daily limit on Chef calls, default 150
+ *   AI_DAILY_UNITS     optional daily limit in input-token equivalents, default 400000 (output counts 5x, cache reads 0.1x)
+ *   AI_HISTORY_TURNS   optional: how many recent log lines Chef reads first, default 40
+ * Chef keeps one shared conversation for the household in a tab named Conversation, created on first use: who spoke,
+ * from which phone, what was said and what Chef answered. It holds your transcripts, so keep the sheet private.
+ * "Hey Kitchen" commands get a short line there too; it is also how two phones that heard the same command agree
+ * which one acts.
  * After pasting a new version of this file, use Deploy > Manage deployments > Edit > New version, so the address stays the same.
  */
 var TABS = ['Dinners', 'Prep day', 'Groceries', 'Orders', 'Inventory', 'How to use'];
@@ -63,7 +76,10 @@ function doGet(e) {
     tabs[n] = sh ? sh.getDataRange().getDisplayValues() : [];
   });
   var props = PropertiesService.getScriptProperties();
-  return out_({ ok: true, tabs: tabs, at: new Date().toISOString(), tts: !!props.getProperty('ELEVENLABS_API_KEY') });
+  var wake = null;
+  try { wake = JSON.parse(props.getProperty('WAKE_WORDS') || 'null'); } catch (err) { wake = null; }
+  return out_({ ok: true, tabs: tabs, at: new Date().toISOString(), tts: !!props.getProperty('ELEVENLABS_API_KEY'),
+    chef: !!props.getProperty('AI_API_KEY'), wake: wake });
 }
 
 // ---------- ElevenLabs speech, for this household's page only ----------
@@ -111,6 +127,9 @@ function doPost(e) {
   var bad = keyOk_(p.key);
   if (bad) return out_({ ok: false, error: bad });
   if (p.action === 'tts') return tts_(p);
+  if (p.action === 'chat') return chat_(p);
+  if (p.action === 'log') return log_(p);
+  if (p.action === 'setWake') return setWake_(p);
   if (p.action !== 'write') return out_({ ok: false, error: 'bad_action' });
   var allow = WRITABLE[p.tab];
   if (!allow) return out_({ ok: false, error: 'bad_tab' });
@@ -147,4 +166,216 @@ function doPost(e) {
   } finally {
     lock.releaseLock();
   }
+}
+
+// ---------- wake words, shared by both phones ----------
+function setWake_(p) {
+  var w = p.words || {}, clean = {}, n = 0;
+  for (var k in w) {
+    if (n++ > 8) break;
+    var name = String(k).slice(0, 24), word = String(w[k] || '').toLowerCase().replace(/[^a-z0-9' ]+/g, ' ').replace(/\s+/g, ' ').trim().slice(0, 24);
+    if (name && word) clean[name] = word;
+  }
+  PropertiesService.getScriptProperties().setProperty('WAKE_WORDS', JSON.stringify(clean));
+  return out_({ ok: true, wake: clean });
+}
+
+// ---------- the shared conversation log ----------
+var CONV = 'Conversation';
+var CONV_HEAD = ['Time', 'Speaker', 'Device', 'Channel', 'Said', 'Reply', 'Actions', 'Tokens'];
+function convSheet_() {
+  var ss = SpreadsheetApp.getActiveSpreadsheet(), sh = ss.getSheetByName(CONV);
+  if (!sh) {
+    sh = ss.insertSheet(CONV);
+    sh.getRange(1, 1, 1, CONV_HEAD.length).setValues([CONV_HEAD]).setFontWeight('bold');
+    sh.getRange('A:H').setNumberFormat('@');
+    sh.setFrozenRows(1);
+    sh.setColumnWidth(5, 360); sh.setColumnWidth(6, 420);
+  }
+  return sh;
+}
+function cell_(v, max) {
+  var t = String(v == null ? '' : v).replace(/\s+/g, ' ').trim().slice(0, max || 1000);
+  return /^[=+\-@]/.test(t) ? "'" + t : t;
+}
+function stamp_() { return Utilities.formatDate(new Date(), Session.getScriptTimeZone(), 'yyyy-MM-dd HH:mm:ss'); }
+function append_(row) { convSheet_().appendRow(row.map(function (v, i) { return cell_(v, i === 5 ? 1500 : 1000); })); }
+
+// Two phones hear the same words. The first to claim a command within a few seconds acts; the other stays quiet.
+function claim_(kind, sig, device, secs) {
+  var cache = CacheService.getScriptCache();
+  var ck = kind + ':' + Utilities.base64EncodeWebSafe(Utilities.computeDigest(Utilities.DigestAlgorithm.SHA_256, sig)).slice(0, 32);
+  var lock = LockService.getScriptLock();
+  if (!lock.tryLock(4000)) return true;
+  try {
+    var had = cache.get(ck);
+    if (had && had !== device) return false;
+    cache.put(ck, device, secs);
+    return true;
+  } finally { lock.releaseLock(); }
+}
+function normSaid_(t) { return String(t || '').toLowerCase().replace(/[^a-z0-9 ]+/g, ' ').replace(/\s+/g, ' ').trim(); }
+
+function log_(p) {
+  var device = String(p.device || '').slice(0, 40), act = String(p.act || '').slice(0, 80);
+  if (!act) return out_({ ok: false, error: 'empty' });
+  var first = claim_('k', act, device, 8);
+  if (first) append_([stamp_(), p.who || 'unknown', device, 'kitchen', p.said, '', act, '']);
+  return out_({ ok: true, first: first });
+}
+
+// ---------- Chef ----------
+var CHEF_SYSTEM = [
+  'You are Chef, the AI helper built into Kitchen Live, a household meal-prep page. Someone in the household is talking to you',
+  'hands-free on their phone while they shop, prep or cook. Your reply is read aloud by a speech voice, then shown on screen.',
+  '',
+  'How to answer:',
+  '- Talk like a calm, capable friend in the kitchen. One to three short sentences unless they ask for more.',
+  '- Plain spoken sentences only: no lists, headings, markdown, emoji or links. Spell out what a voice should say.',
+  '- Give amounts in grams first, with a kitchen volume after when it helps ("about 225 grams, roughly a cup").',
+  '- Food safety matters: give safe internal temperatures and holding times when raw meat, poultry or leftovers come up.',
+  '- If you are not sure, say so briefly rather than guessing.',
+  '- You cannot buy, order, message anyone or change the plan beyond what the kitchen tool does. Say so if asked.',
+  '',
+  'What you know:',
+  '- The household shares one conversation with you across their phones. The log you are given has every recent line,',
+  '  marked with who said it, from which phone, and whether it went to Chef or to Kitchen (the free voice commands).',
+  '  Use it: if one person asked something a minute ago, the other may be following up. Do not repeat answers already given.',
+  '- After the log comes what the page shows right now: the mode, the screen, this week\'s dinners and the current step.',
+  '',
+  'The kitchen tool:',
+  '- It runs the page\'s own voice commands on the phone that asked, exactly as if they had said "Hey Kitchen" and the command.',
+  '- Use it when they ask you to move around, read, tick off or time something. Say what you are doing in your reply,',
+  '  because the reply is spoken first and the command runs right after.',
+  '- Commands it understands (use these exact words): next step; back; step 4; repeat; mark it done; undo;',
+  '  set a timer for 10 minutes; stop the timer; how long is left; go to the pantry; go to the prep counter; go to the stove;',
+  '  go to the fridge; go to the calendar; go to the board; go to the table; what\'s left to unpack; what\'s for Wednesday;',
+  '  prep day; cook Tuesday.',
+  '- Only call it when they asked for that action. Never mark something done unless they said it is done.',
+  '- If a command you need is not in the list, tell them it is not something the page can do yet.'
+].join('\n');
+
+var CHEF_TOOLS = [{
+  name: 'kitchen',
+  description: 'Run one Kitchen Live voice command on the phone that asked, as if the person had said "Hey Kitchen" and the command. Use the exact command words listed in the instructions.',
+  strict: true,
+  input_schema: {
+    type: 'object',
+    properties: { command: { type: 'string', description: 'The command words, for example "next step" or "set a timer for 8 minutes".' } },
+    required: ['command'],
+    additionalProperties: false
+  }
+}];
+
+// One log line, formatted the same way every time, so the cached part of the prompt stays byte-identical.
+function logLine_(r) {
+  var t = String(r[0] || ''), who = String(r[1] || 'unknown'), dev = String(r[2] || ''), ch = String(r[3] || ''), said = String(r[4] || '').slice(0, 600);
+  var line = '[' + t + '] ' + who + (dev ? ' on ' + dev : '') + ' to ' + (ch === 'kitchen' ? 'Kitchen' : 'Chef') + ': ' + said;
+  if (r[5]) line += '\nChef: ' + String(r[5]).slice(0, 700);
+  if (r[6] && ch !== 'kitchen') line += '\nRan: ' + String(r[6]).slice(0, 200);
+  else if (r[6]) line += ' (' + String(r[6]).slice(0, 80) + ')';
+  return line;
+}
+
+var CHEF_PROVIDERS = {
+  anthropic: function (cfg, sys, tools, rows, now) {
+    var cc = cfg.ttl === '1h' ? { type: 'ephemeral', ttl: '1h' } : { type: 'ephemeral' };
+    var RECENT = 2;
+    var blocks = [{ type: 'text', text: 'Shared household conversation, oldest first:' }];
+    var older = rows.slice(0, Math.max(0, rows.length - RECENT)), recent = rows.slice(older.length);
+    older.forEach(function (r) { blocks.push({ type: 'text', text: logLine_(r) }); });
+    // breakpoint at the end of the older log: append-only, so the next call reads it from the cache
+    if (older.length) blocks[blocks.length - 1].cache_control = cc;
+    else blocks[0].text += ' (nothing yet)';
+    blocks.push({ type: 'text', text: (recent.length ? recent.map(logLine_).join('\n') + '\n\n' : '') + now });
+    var body = {
+      model: cfg.model || 'claude-opus-5-5',
+      max_tokens: 1500,
+      system: [{ type: 'text', text: sys, cache_control: cc }],
+      tools: tools,
+      tool_choice: { type: 'auto' },
+      messages: [{ role: 'user', content: blocks }]
+    };
+    var haiku = /haiku/.test(body.model);
+    if (!haiku) { body.output_config = { effort: 'low' }; body.fallbacks = 'default'; }
+    var headers = { 'x-api-key': cfg.key, 'anthropic-version': '2026-10-21' };
+    if (!haiku) headers['anthropic-beta'] = 'server-side-fallback-2026-07-01';
+    var r = UrlFetchApp.fetch('https://api.anthropic.com/v1/messages', {
+      method: 'post', contentType: 'application/json', muteHttpExceptions: true, headers: headers, payload: JSON.stringify(body)
+    });
+    var code = r.getResponseCode(), j;
+    try { j = JSON.parse(r.getContentText()); } catch (err) { j = {}; }
+    if (code !== 200) {
+      var msg = (j.error && j.error.message) || ('The AI service answered ' + code);
+      return { error: code === 401 ? 'ai_auth' : code === 429 || code === 529 ? 'ai_busy' : 'ai_http', message: msg.slice(0, 200) };
+    }
+    var u = j.usage || {}, usage = { in: u.input_tokens || 0, out: u.output_tokens || 0, cr: u.cache_read_input_tokens || 0, cw: u.cache_creation_input_tokens || 0 };
+    if (j.stop_reason === 'refusal') return { reply: 'I can\'t help with that one.', actions: [], usage: usage };
+    var text = [], actions = [];
+    (j.content || []).forEach(function (b) {
+      if (b.type === 'text' && b.text) text.push(b.text);
+      else if (b.type === 'tool_use' && b.name === 'kitchen' && b.input && typeof b.input.command === 'string') actions.push(b.input.command.slice(0, 80));
+    });
+    return { reply: text.join(' ').replace(/\s+/g, ' ').trim(), actions: actions.slice(0, 4), usage: usage };
+  }
+};
+
+function chat_(p) {
+  var props = PropertiesService.getScriptProperties();
+  var key = props.getProperty('AI_API_KEY');
+  if (!key) return out_({ ok: false, error: 'ai_off', message: 'No AI key in the script properties' });
+  var provName = String(props.getProperty('AI_PROVIDER') || 'anthropic').toLowerCase().trim();
+  var prov = CHEF_PROVIDERS[provName];
+  if (!prov) return out_({ ok: false, error: 'ai_provider', message: 'AI_PROVIDER "' + provName + '" is not supported yet' });
+  var text = String(p.text || '').replace(/\s+/g, ' ').trim();
+  if (!text) return out_({ ok: false, error: 'empty' });
+  if (text.length > 1000) text = text.slice(0, 1000);
+  var who = String(p.who || 'unknown').slice(0, 24), device = String(p.device || '').slice(0, 40);
+  // both phones may be set to the same person; only the first asks
+  if (!claim_('c', normSaid_(text), device, 12)) return out_({ ok: true, dup: true });
+  // daily limits, checked before the call
+  var day = Utilities.formatDate(new Date(), Session.getScriptTimeZone(), 'yyyy-MM-dd');
+  var used = {};
+  try { used = JSON.parse(props.getProperty('AI_USED') || '{}'); } catch (err) { used = {}; }
+  if (used.d !== day) used = { d: day, calls: 0, in: 0, out: 0, cr: 0, cw: 0, units: 0 };
+  if (used.calls >= Number(props.getProperty('AI_DAILY_CALLS') || 150) || used.units >= Number(props.getProperty('AI_DAILY_UNITS') || 400000))
+    return out_({ ok: false, error: 'ai_cap', message: 'Chef has reached today\'s limit' });
+  // the shared log, in a window that moves in steps of 20 so its start (and the cache) stays put between steps
+  var sh = convSheet_(), last = sh.getLastRow(), rows = [];
+  if (last > 1) {
+    var maxT = Math.max(10, Math.min(200, Number(props.getProperty('AI_HISTORY_TURNS') || 40)));
+    var n = last - 1, start = Math.floor(Math.max(0, n - maxT) / 20) * 20;
+    rows = sh.getRange(2 + start, 1, n - start, 7).getDisplayValues();
+  }
+  var ctx = String(p.ctx || '').slice(0, 2400);
+  var now = 'Now on ' + who + '\'s page:\n' + ctx + '\n\n' + who + (device ? ' on ' + device : '') + ' says to Chef: ' + text;
+  var ttl = String(props.getProperty('AI_CACHE_TTL') || '').trim() === '1h' ? '1h' : '5m';
+  var res;
+  try {
+    res = prov({ key: key, model: props.getProperty('AI_MODEL'), ttl: ttl }, CHEF_SYSTEM, CHEF_TOOLS, rows, now);
+  } catch (err) {
+    return out_({ ok: false, error: 'ai_http', message: String(err && err.message || err).slice(0, 200) });
+  }
+  if (res.error) return out_({ ok: false, error: res.error, message: res.message });
+  var u = res.usage || { in: 0, out: 0, cr: 0, cw: 0 };
+  var lock = LockService.getScriptLock();
+  if (lock.tryLock(5000)) {
+    try {
+      var cur = {};
+      try { cur = JSON.parse(props.getProperty('AI_USED') || '{}'); } catch (err) { cur = {}; }
+      if (cur.d !== day) cur = { d: day, calls: 0, in: 0, out: 0, cr: 0, cw: 0, units: 0 };
+      cur.calls++; cur.in += u.in; cur.out += u.out; cur.cr += u.cr; cur.cw += u.cw;
+      cur.units += Math.round(u.in + u.cw * (ttl === '1h' ? 2 : 1.25) + u.cr * 0.1 + u.out * 5);
+      props.setProperty('AI_USED', JSON.stringify(cur));
+    } finally { lock.releaseLock(); }
+  }
+  var reply = res.reply || (res.actions.length ? 'Okay.' : 'Sorry, I don\'t have an answer for that.');
+  append_([stamp_(), who, device, 'chef', text, reply, res.actions.join('; '),
+    'in ' + u.in + ', out ' + u.out + ', cache read ' + u.cr + ', cache write ' + u.cw]);
+  return out_({ ok: true, reply: reply, actions: res.actions, usage: u });
+}
+
+/** Run from the editor to see today's Chef use (calls, tokens, cache reads and writes). */
+function chefUsage() {
+  Logger.log(PropertiesService.getScriptProperties().getProperty('AI_USED') || 'No Chef calls yet');
 }

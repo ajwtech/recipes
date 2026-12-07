@@ -62,6 +62,7 @@ html.world,html.world body{overflow:hidden;height:100%;overscroll-behavior:none;
 .hf{display:inline-flex;align-items:center;gap:8px}.hf i{width:9px;height:9px;border-radius:50%;background:var(--mut)}
 .hf[data-state=wait] i{background:var(--bas)}.hf[data-state=awake]{border-color:var(--tom)}.hf[data-state=awake] i{background:var(--tom);animation:pulse 1.2s infinite}
 .hf[data-state=speaking] i{background:var(--acc);animation:pulse 1.2s infinite}
+.hf[data-state=thinking] i{background:var(--acc);animation:pulse .7s infinite}
 #vdlg select{max-width:100%}
 /* phone: a compact glass bar on top, the week's jumps along the bottom, the screen edge to edge */
 .phone .wrap{padding:6px 10px 6px;padding-top:max(6px,env(safe-area-inset-top))}
@@ -182,7 +183,11 @@ async function poll(){if(MODE!=='sheet'||POLL.busy||S.pending.size)return;POLL.b
   S.live=true;S.err='';S.at=Date.now();S.tts=!!j.tts;if(k===POLL.last)return;POLL.last=k;S.tabs=j.tabs||{};buildFromSheet();HOOK.render()}
  catch(e){}finally{POLL.busy=false}}
 async function load(manual){""", 1)
-scene = rd('world.js'); voice = rd('voice.js')
+scene = rd('world.js'); voice = rd('wake.js').replace("if(typeof module!=='undefined')module.exports=WAKE;", '') + '\n' + rd('voice.js')
+import subprocess, shutil
+if shutil.which('node'):
+    t = subprocess.run(['node', 'test_wake.js'], cwd=K, capture_output=True, text=True)
+    print(t.stdout.strip()); assert t.returncode == 0, 'wake word tests failed'
 script = f'<script id="data" type="application/json">{data}</script>\n<script>\n{core}\n{f}\n{t}\n{voice}\n{BOOT}\n</script>\n<script>{live}</script>\n<script type="module">{scene}</script>\n<script>setTimeout(()=>{{if(/[?&]wdebug=1/.test(location.search)&&!document.documentElement.dataset.world){{const d=document.createElement("div");d.style.cssText="position:fixed;left:8px;bottom:8px;z-index:9;background:#000;color:#fff;padding:4px 8px;font:12px monospace";d.textContent="world: module did not run";document.body.append(d)}}}},6000)</script>'
 out = p[:s0] + script + p[s1:]
 for bad in ('Adam', 'Morgan', 'Wheeler', 'mamerritt', 'claude.use', 'mcp.'):

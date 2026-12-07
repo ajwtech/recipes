@@ -92,7 +92,7 @@ function buildFromSheet(){const din=S.tabs.Dinners||[];const h=din[0]||[];const 
  D.snap=base;if(changed)setWeek(mon)}
 async function load(manual){
  try{if(MODE==='demo'){S.tabs=JSON.parse(JSON.stringify(STORE))}
-  else{const j=await api();S.tabs=j.tabs||{};S.tts=!!j.tts;buildFromSheet()}
+  else{const j=await api();S.tabs=j.tabs||{};S.tts=!!j.tts;S.chef=!!j.chef;S.wake=j.wake||null;buildFromSheet()}
   S.live=true;S.err='';S.at=Date.now()}
  catch(e){S.live=false;S.err=errText(e)}
  if(manual)HOOK.toast(S.live?'Sheet refreshed':S.err);HOOK.render()}

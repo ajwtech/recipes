@@ -2,6 +2,12 @@
 
 Semantic versioning: major = a household must change something, minor = additions a plan can ignore, patch = wording and fixes.
 
+## 1.3.0 (2026-12-07, minor, schema 1.1.0)
+
+- Kitchen Live voice: Hey Kitchen runs fixed commands on the phone at no cost, and two phones that hear the same command no longer both act.
+- Added Chef, an optional AI helper with a wake word per person (Hey Chef and Hey Sous by default), set up in the same script with AI_PROVIDER, AI_API_KEY and daily limits. Anthropic is the first supported provider.
+- The script keeps the household's shared Chef conversation in a Conversation tab it creates itself. It is not part of the plan layout, so the schema version is unchanged.
+
 ## 1.2.0 (2026-12-06, minor, schema 1.1.0)
 
 - Added two optional tabs: Orders (one row per store: total, card, why that card, delivery window, Checked out and Checked out by) and Inventory (what is already on hand).

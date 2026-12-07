@@ -81,6 +81,25 @@
 </ol>
 <p>The address and the key together let a page read the plan tabs and tick only the checkbox, "by" and Notes columns. Keep both private, like a house key. To change the key, run setKey again and reconnect. The page stores them only in that browser.</p>
 <p class="mute">The script reads the tabs Dinners, Prep day, Groceries, Orders, Inventory and How to use. Each tick checks that the row still holds what the page saw (week, item and so on) before writing, so two people ticking at once cannot overwrite each other.</p>
+<h3 id="voice">Hands-free voice: Kitchen and Chef</h3>
+<p>Kitchen Live listens for two kinds of wake word once Hands-free is on.</p>
+<ul>
+<li><b>Hey Kitchen</b> is shared by everyone. The phone matches a fixed set of commands itself ("next step", "mark it done", "go to the fridge", "set a timer for 10 minutes"), so it costs no tokens. When two phones hear the same command, the script lets the first one act and keeps the other quiet.</li>
+<li><b>Hey Chef</b> is an AI helper, and each person has their own word: the first person's defaults to "Hey Chef", the second's to "Hey Sous". A phone answers only its own person's word, so two phones in one room never both reply. Chef sees what the page shows and the household's shared conversation, and can run Kitchen commands. If Chef is asked for something Kitchen understands in those same words, the phone runs it locally and says so.</li>
+</ul>
+<p>Speech recognition is the browser's own. Some browsers, Chrome included, send the audio to their maker to turn it into text.</p>
+<p>Both are optional and set up in the same script, under <b>Project Settings › Script Properties</b>. Neither key ever reaches the page.</p>
+<table><tr><th>Property</th><th>What it does</th></tr>
+<tr><td class="w">AI_PROVIDER</td><td>Which AI service Chef uses. Supported now: <code>anthropic</code>. The script has one function per provider, so others can be added.</td></tr>
+<tr><td class="w">AI_API_KEY</td><td>The household's own key for that service. Turns Chef on.</td></tr>
+<tr><td class="w">AI_MODEL</td><td>Optional model name. Leave it empty for the script's default, or name a smaller, faster model to spend less.</td></tr>
+<tr><td class="w">AI_CACHE_TTL</td><td>Optional. <code>1h</code> keeps the cached prompt for an hour instead of five minutes, for kitchens that talk on and off.</td></tr>
+<tr><td class="w">AI_DAILY_CALLS, AI_DAILY_UNITS</td><td>Optional daily limits (default 150 calls, 400,000 input-token equivalents), so a leaked link can't run up a bill.</td></tr>
+<tr><td class="w">ELEVENLABS_API_KEY, ELEVENLABS_VOICE_&lt;NAME&gt;</td><td>Optional ElevenLabs reply voices, one per person, with a daily limit in TTS_DAILY_CHARS.</td></tr>
+</table>
+<p>After pasting a new version of the script, use <b>Deploy › Manage deployments › Edit › New version</b>, so the web app address stays the same. Then add the properties.</p>
+<p>Chef keeps one conversation for the whole household in a tab named <b>Conversation</b>, which the script creates on first use: the time, who spoke, from which phone, whether it went to Kitchen or Chef, what was said, Chef's answer and any commands it ran. Every Chef reads the recent part of it first, so each person's Chef knows what the other heard. It is a transcript of what was said in the kitchen, so the sheet must stay private. To keep costs down, the script sends the fixed instructions and the older part of the log in a way the provider can cache, and logs the cached token counts against the daily limit.</p>
+<p class="mute">Two hooks are there for a household's own speaker-ID service: <code>window.klSpeaker()</code> returns who is speaking, and <code>window.klAddressed(text)</code> returns false when a follow-up after a bare wake word was said to someone in the room rather than to the kitchen.</p>
 </section>
 
 <section id="supabase"><h2>The Supabase option</h2>

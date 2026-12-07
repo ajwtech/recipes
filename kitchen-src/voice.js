@@ -1,6 +1,14 @@
 /* ---------- hands-free voice: wake phrase, commands, spoken replies ----------
    Uses the browser's own speech recognition and speech. Off until someone turns it on; the choice is kept in this browser.
    Say "Hey Kitchen" (or "OK Kitchen"), then a command, or both in one breath: "Hey Kitchen, next step".
+   "Hey Kitchen" is matched on the phone: no AI, no tokens. Both phones hear it; the sheet lets only the first one act on
+   anything that changes the plan, and only one of them speaks.
+   Each person also has an AI wake word ("Hey Chef" for the first person, "Hey Sous" for the second, changeable under Voice).
+   A phone answers only its own person's word. Chef sends what was said, plus what the page shows, to the household's own
+   sheet script, which asks the AI provider set up there and keeps one shared, speaker-tagged conversation in the sheet.
+   If Chef is asked for something "Hey Kitchen" already does in those words, the phone does it locally and says so.
+   Hooks for a voice-ID service: window.klSpeaker() → 'Name' or null; window.klAddressed(text,{who}) → false when
+   a follow-up after a bare wake word was said to someone in the room rather than to the kitchen.
    Replies are spoken in the voice of the person they answer. Voices are pluggable:
      - browser: speechSynthesis, one voice per person, chosen under Voice.
      - eleven: ElevenLabs through the household's own sheet script (needs the private connect link and a key in
@@ -9,9 +17,14 @@
    When it returns one of the household names, that person's ticks and reply voice are used for the command. */
 const VOICE=(()=>{
  const SR=window.SpeechRecognition||window.webkitSpeechRecognition,canTalk='speechSynthesis' in window;
- const st={on:false,awake:0,speaking:false,quiet:0,rec:null,heard:'',state:'off',retry:0,warned:false};
- const WAKE=/\b(?:hey|hi|okay|ok|a)\s*,?\s+kitchen\b[\s,.!?:-]*/i,LEAD=/^kitchen\b[\s,.!?:-]*/i;
+ const st={on:false,awake:0,awakeFor:'kitchen',speaking:false,thinking:false,quiet:0,rec:null,heard:'',state:'off',retry:0,warned:false};
  const pref=ls.get('voices',{}),save=()=>ls.set('voices',pref);
+ const DEV=(()=>{let d=ls.get('dev','');if(!d){const u=navigator.userAgent;d=(/iPhone/.test(u)?'iPhone':/iPad/.test(u)?'iPad':/Android/.test(u)?'Android':/Mac/.test(u)?'Mac':/Windows/.test(u)?'Windows':'Browser')+' '+Math.random().toString(16).slice(2,6);ls.set('dev',d)}return d})();
+ // wake words: defaults by position, then what the household saved in its sheet script, then this browser's own choice
+ const words=()=>Object.assign(WAKE.defaults(NAMES),MODE==='sheet'&&S.wake||{},pref.wake||{});
+ const wordOf=n=>words()[n]||'chef';
+ const sayWord=w=>'Hey '+String(w).replace(/\b\w/g,c=>c.toUpperCase());
+ let HOLD=null;
  // ---- text to speech providers ----
  const LISTS=[['Google UK English Male','Microsoft Guy','Microsoft Andrew','Microsoft Davis','Microsoft Mark','Microsoft David','Daniel','Alex'],['Google US English','Microsoft Aria','Microsoft Jenny','Microsoft Ava','Google UK English Female','Microsoft Zira','Samantha','Karen']];
  const voices=()=>canTalk?speechSynthesis.getVoices().filter(v=>/^en/i.test(v.lang)):[];
@@ -30,7 +43,7 @@ const VOICE=(()=>{
    stop(){if(this.audio){this.audio.pause();this.audio=null}}}};
  const provider=()=>pref.provider==='eleven'&&PROV.eleven.ok()?PROV.eleven:PROV.browser;
  let qid=0;
- async function say(text,who){if(!text)return;who=NAMES.includes(who)?who:S.who;const id=++qid;stopTalk(true);const p=provider();
+ async function say(text,who){if(!text)return;const h=HOLD;if(h&&!(await h))return;who=NAMES.includes(who)?who:S.who;const id=++qid;stopTalk(true);const p=provider();
   st.speaking=true;draw();
   try{for(const c of chunks(spoken(text))){if(id!==qid)break;try{await p.speak(c,who)}catch(e){if(p===PROV.eleven){if(!st.warned){st.warned=true;HOOK.toast('ElevenLabs did not answer'+(e&&e.message?': '+e.message:'')+'. Using the browser voice.')}await PROV.browser.speak(c,who)}}}}
   finally{if(id===qid){st.speaking=false;st.quiet=Date.now()+700;draw()}}}
@@ -38,25 +51,27 @@ const VOICE=(()=>{
  if(tts)tts.speak=t=>say(t);
  // ---- listening ----
  function draw(){const b=$('#hf');if(!b)return;const now=Date.now();
-  st.state=!st.on?'off':st.speaking?'speaking':now<st.awake?'awake':'wait';
+  st.state=!st.on?'off':st.speaking?'speaking':st.thinking?'thinking':now<st.awake?'awake':'wait';
   b.dataset.state=st.state;b.setAttribute('aria-pressed',st.on);
-  b.querySelector('span').textContent={off:'Hands-free',wait:'Say “Hey Kitchen”',awake:'Listening…',speaking:'Speaking'}[st.state];
+  b.querySelector('span').textContent={off:'Hands-free',wait:'Say “Hey Kitchen”',awake:st.awakeFor==='kitchen'?'Listening…':'Chef is listening…',thinking:'Chef is thinking…',speaking:'Speaking'}[st.state];
   const c=$('#cmic');if(c)c.textContent=st.on?'Hands-free is on':'Hands-free'}
  setInterval(()=>{if(st.on&&st.awake&&Date.now()>st.awake){st.awake=0;draw()}},500);
  function listen(){if(!SR||!st.on)return;const r=st.rec=new SR();r.lang=navigator.language||'en-US';r.continuous=true;r.interimResults=true;
   r.onresult=e=>{if(st.speaking||Date.now()<st.quiet)return;
    for(let i=e.resultIndex;i<e.results.length;i++){const t=e.results[i][0].transcript.trim(),fin=e.results[i].isFinal;if(!t)continue;
-    const w=t.match(WAKE)||t.match(LEAD);
-    if(!fin){if(w&&!(Date.now()<st.awake)){st.awake=Date.now()+8000;chime();draw()}continue}
-    if(w){const rest=t.slice(w.index+w[0].length).trim();if(rest.length>1){st.awake=0;draw();run(rest,true)}else{st.awake=Date.now()+8000;draw()}}
-    else if(Date.now()<st.awake){st.awake=0;draw();run(t,true)}}};
+    const w=WAKE.match(t,words());
+    // another person's AI word: that is their phone's to answer
+    if(w&&w.who!=='kitchen'&&w.who!==S.who){if(fin&&st.awake){st.awake=0;draw()}continue}
+    if(!fin){if(w&&!(Date.now()<st.awake)){st.awake=Date.now()+8000;st.awakeFor=w.who;chime(w.who!=='kitchen');draw()}continue}
+    if(w){if(w.rest.length>1){st.awake=0;draw();go(w.who,w.rest)}else{st.awake=Date.now()+8000;st.awakeFor=w.who;draw()}}
+    else if(Date.now()<st.awake){const f=st.awakeFor;if(typeof window.klAddressed==='function'&&window.klAddressed(t,{who:f})===false)continue;st.awake=0;draw();go(f,t)}}};
   r.onerror=e=>{if(e.error==='not-allowed'||e.error==='service-not-allowed'){set(false);HOOK.toast('The microphone is blocked for this page. Allow it in the address bar, then turn Hands-free on again.')}};
   r.onend=()=>{if(st.rec!==r)return;if(st.on){st.retry=Math.min(st.retry+1,6);setTimeout(()=>{if(st.on&&st.rec===r)listen()},st.retry>3?2000:250)}};
   r.onstart=()=>{st.retry=0};
   try{r.start()}catch(e){}}
- let ac;function chime(){try{ac=ac||new AudioContext();const o=ac.createOscillator(),g=ac.createGain();o.type='sine';o.frequency.value=880;g.gain.setValueAtTime(.0001,ac.currentTime);g.gain.exponentialRampToValueAtTime(.08,ac.currentTime+.02);g.gain.exponentialRampToValueAtTime(.0001,ac.currentTime+.25);o.connect(g).connect(ac.destination);o.start();o.stop(ac.currentTime+.3)}catch(e){}}
+ let ac;function chime(ai){try{ac=ac||new AudioContext();const o=ac.createOscillator(),g=ac.createGain();o.type='sine';o.frequency.value=ai?660:880;g.gain.setValueAtTime(.0001,ac.currentTime);g.gain.exponentialRampToValueAtTime(.08,ac.currentTime+.02);g.gain.exponentialRampToValueAtTime(.0001,ac.currentTime+.25);o.connect(g).connect(ac.destination);o.start();o.stop(ac.currentTime+.3)}catch(e){}}
  function set(on){if(!SR){HOOK.toast('This browser cannot listen. Chrome or Edge can.');return}st.on=on;ls.set('hf',on);
-  if(on){listen();chime();say(`Hands-free is on. Say “Hey Kitchen”, then what you need.`)}else{const r=st.rec;st.rec=null;try{r&&r.abort()}catch(e){}st.awake=0;stopTalk()}draw()}
+  if(on){listen();chime();say(`Hands-free is on. Say “Hey Kitchen”, then what you need${MODE==='sheet'&&S.chef?`, or “${sayWord(wordOf(S.who))}” to talk it through`:''}.`)}else{const r=st.rec;st.rec=null;try{r&&r.abort()}catch(e){}st.awake=0;stopTalk()}draw()}
  // ---- commands ----
  const NUM={one:1,two:2,three:3,four:4,five:5,six:6,seven:7,eight:8,nine:9,ten:10,twelve:12,fifteen:15,twenty:20,thirty:30};
  const STN=[[/pantry|grocer|order|shopping|unpack|cart/,'shop'],[/prep|counter|cutting board/,'prep'],[/stove|cook|kitchen dinner/,'cook'],[/fridge|freezer|thaw|pull/,'pull'],[/calendar|this week|week plan|the week/,'glance'],[/board|what changed|changes/,'changes'],[/table|recap/,'done']];
@@ -66,31 +81,76 @@ const VOICE=(()=>{
   if(m==='cook'){const e=$('#cstep');return e?e.textContent:title()}
   return title()+'. '+(($('#sub').textContent)||'')}
  const after=f=>setTimeout(f,60);
- function run(raw,heard){let s=raw.toLowerCase().replace(/[.!?]+$/,'').replace(/\b(please|can you|could you)\b/g,'').replace(/\s+/g,' ').trim();if(!s)return;
+ const reply=(t,show)=>{S.say=esc(show||t);render();return say(t,S.who)};
+ const clean=raw=>String(raw).toLowerCase().replace(/[.!?]+$/,'').replace(/\b(please|can you|could you)\b/g,'').replace(/\s+/g,' ').trim();
+ /* cmd(text) → the Kitchen command those words ask for, or null. Nothing runs until go() is called.
+    k: what it does (two phones that hear the same thing produce the same k)
+    once: only one phone may do it (it changes the sheet, or starts a timer)
+    local: this phone only, never logged (stop talking, stop listening)
+    loose: the match leans on a keyword, so Chef takes it only from a short utterance */
+ function cmd(raw){let s=clean(raw);if(!s)return null;
   for(const k in NUM)s=s.replace(new RegExp('\\b'+k+'\\b','g'),NUM[k]);
-  const spk=typeof window.klSpeaker==='function'?window.klSpeaker():null;if(spk&&NAMES.includes(spk)&&spk!==S.who){S.who=spk;render()}
-  const who=S.who,m=cur().mode,reply=(t,show)=>{S.say=esc(show||t);render();say(t,who)};
-  if(heard){S.say='“'+esc(raw)+'”';render()}
-  if(/^(stop listening|go to sleep|goodbye|good night|hands[- ]free off|turn off)/.test(s)){reply('Okay, I’ll stop listening.');setTimeout(()=>set(false),2200);return}
-  if(/^(stop|quiet|shush|stop talking|be quiet|never ?mind|cancel)$/.test(s)){stopTalk();S.say='';render();return}
-  if(/^(repeat|say (it|that) again|read (it|that|the step)|what (do i do|('s| is) (the|this) step))/.test(s)||/^read( it)?$/.test(s))return say(stepText());
-  if(/^(next|next step|go on|continue|keep going|ok(ay)? next)$/.test(s)){if(m==='prep'){S.prepIdx=Math.min(S._steps.length-1,S.prepIdx+1);render();return say(stepText())}if(m==='cook'){cstep(1,false);return after(()=>say(stepText()))}}
-  if(/^(back|go back|previous( step)?|last step|step back)$/.test(s)){if(m==='prep'){S.prepIdx=Math.max(0,S.prepIdx-1);render();return say(stepText())}if(m==='cook'){cstep(-1,false);return after(()=>say(stepText()))}}
-  let g=s.match(/^(?:go to|jump to)? ?step (\d+)$/);if(g&&m==='prep'){S.prepIdx=Math.max(0,Math.min(S._steps.length-1,+g[1]-1));render();return say(stepText())}
+  const m=cur().mode,C=(k,go,o)=>Object.assign({k,go},o||{});
+  if(/^(stop listening|go to sleep|goodbye|good night|hands[- ]free off|turn off)/.test(s))return C('sleep',()=>{reply('Okay, I’ll stop listening.');setTimeout(()=>set(false),2200)},{local:true});
+  if(/^(stop|quiet|shush|stop talking|be quiet|never ?mind|cancel)$/.test(s))return C('hush',()=>{stopTalk();S.say='';render()},{local:true});
+  if(/^(repeat|say (it|that) again|read (it|that|the step)|what (do i do|('s| is) (the|this) step))/.test(s)||/^read( it)?$/.test(s))return C('read',()=>say(stepText()));
+  if(/^(next|next step|go on|continue|keep going|ok(ay)? next)$/.test(s)&&(m==='prep'||m==='cook'))return C('next',()=>{if(m==='prep'){S.prepIdx=Math.min(S._steps.length-1,S.prepIdx+1);render();say(stepText())}else{cstep(1,false);after(()=>say(stepText()))}});
+  if(/^(back|go back|previous( step)?|last step|step back)$/.test(s)&&(m==='prep'||m==='cook'))return C('back',()=>{if(m==='prep'){S.prepIdx=Math.max(0,S.prepIdx-1);render();say(stepText())}else{cstep(-1,false);after(()=>say(stepText()))}});
+  let g=s.match(/^(?:go to|jump to)? ?step (\d+)$/);if(g&&m==='prep'){const n=+g[1];return C('step:'+n,()=>{S.prepIdx=Math.max(0,Math.min(S._steps.length-1,n-1));render();say(stepText())})}
   if(/^(done|i'?m done|mark (it|that|this)( as)? done|check (it|that|this) off|finished( that)?|that'?s done|got it|cooked|we'?re done)$/.test(s)){
-   if(m==='prep'){const s0=S._steps[S.prepIdx];if(s0&&isT(s0.g('Done')))return reply('That one is already done.');$('[data-pdone]')?.click();return setTimeout(()=>{const n=S._steps&&S._steps[S.prepIdx];say(n&&n!==s0?'Done. Next, '+stepText():'Done.')},700)}
-   if(m==='cook'){$('#cooked')?$('#cooked').click():null;return reply('Marked as cooked.')}
-   if(m==='pull'){$('#moved')?.click();return reply('Noted: the meat is in the fridge.')}}
-  if(/^undo/.test(s)&&m==='prep'){const p=S._steps[Math.max(0,S.prepIdx-1)];if(p&&isT(p.g('Done'))){S.prepIdx=Math.max(0,S.prepIdx-1);render();$('[data-pdone]')?.click();return reply('Undone: '+p.g('Step'))}return reply('Nothing to undo there.')}
-  g=s.match(/timer.*?(\d+)|(\d+)\s*min/);if(g){startTimer(+(g[1]||g[2]));return reply(`Timer set for ${g[1]||g[2]} minutes.`)}
-  if(/(stop|cancel|clear) (the )?timer/.test(s)){S.timer=null;render();return reply('Timer stopped.')}
-  if(/how (long|much time)( is)? left|time left/.test(s)&&S.timer){const l=Math.max(0,S.timer.end-Date.now()),mn=Math.floor(l/60000),sc=Math.round(l%60000/1000);return reply(`${mn?mn+' minute'+(mn===1?'':'s')+' ':''}${sc} seconds left.`)}
+   if(m==='prep'){const s0=S._steps[S.prepIdx];return C('done:prep:'+(s0?s0.r:''),()=>{if(s0&&isT(s0.g('Done')))return reply('That one is already done.');$('[data-pdone]')?.click();setTimeout(()=>{const n=S._steps&&S._steps[S.prepIdx];say(n&&n!==s0?'Done. Next, '+stepText():'Done.')},700)},{once:true})}
+   if(m==='cook')return C('done:cook:'+(cur().day??0),()=>{$('#cooked')?.click();reply('Marked as cooked.')},{once:true});
+   if(m==='pull')return C('done:pull:'+(cur().day??0),()=>{$('#moved')?.click();reply('Noted: the meat is in the fridge.')},{once:true})}
+  if(/^undo/.test(s)&&m==='prep'){const p=S._steps[Math.max(0,S.prepIdx-1)];return C('undo:'+(p?p.r:''),()=>{if(p&&isT(p.g('Done'))){S.prepIdx=Math.max(0,S.prepIdx-1);render();$('[data-pdone]')?.click();return reply('Undone: '+p.g('Step'))}reply('Nothing to undo there.')},{once:true})}
+  g=s.match(/timer.*?(\d+)|(\d+)\s*min/);if(g){const n=+(g[1]||g[2]);return C('timer:'+n,()=>{startTimer(n);reply(`Timer set for ${n} minutes.`)},{once:true})}
+  if(/(stop|cancel|clear) (the )?timer/.test(s))return C('timer:off',()=>{S.timer=null;render();reply('Timer stopped.')});
+  if(/how (long|much time)( is)? left|time left/.test(s)&&S.timer)return C('timeleft',()=>{const l=Math.max(0,S.timer.end-Date.now()),mn=Math.floor(l/60000),sc=Math.round(l%60000/1000);reply(`${mn?mn+' minute'+(mn===1?'':'s')+' ':''}${sc} seconds left.`)});
   g=s.match(/^(?:go to|take me to|show me|show|open|walk to|let'?s go to|over to|the) ?(?:the )?(.*)$/);
-  if(g){for(const [re,k] of STN)if(re.test(g[1])&&!/what|dinner|for /.test(g[1])){KL.go(k);return after(()=>say(title()))}}
-  if(/what('s| is) left|how many (things )?left|still to (unpack|get|buy)/.test(s)){const t=tbl('Groceries'),left=t.rows.filter(r=>!isT(r.g('Got it')));apply({mode:'shop'});return after(()=>reply(left.length?`${left.length} thing${left.length===1?' is':'s are'} still to unpack: ${left.slice(0,6).map(r=>r.g('Item')).join(', ')}${left.length>6?', and more':''}.`:'Everything is unpacked.'))}
-  if(/what('s| is| are we having| are we eating)|for dinner|tonight|tomorrow/.test(s)){const r=route(s);if(r&&r.mode==='cook'){const d=D.dinners[r.day];apply(r);return after(()=>reply(d?`${dname(r.day)} is ${d.name}.`:title()))}}
-  const r=route(s);if(r){apply(r);return after(()=>say(title()))}
-  reply('I didn’t catch a command. Try “next step”, “mark it done”, “go to the fridge” or “what’s for Wednesday”.')}
+  if(g){for(const [re,k] of STN)if(re.test(g[1])&&!/what|dinner|for /.test(g[1]))return C('go:'+k,()=>{KL.go(k);after(()=>say(title()))},{loose:true})}
+  if(/what('s| is) left|how many (things )?left|still to (unpack|get|buy)/.test(s))return C('left',()=>{const t=tbl('Groceries'),left=t.rows.filter(r=>!isT(r.g('Got it')));apply({mode:'shop'});after(()=>reply(left.length?`${left.length} thing${left.length===1?' is':'s are'} still to unpack: ${left.slice(0,6).map(r=>r.g('Item')).join(', ')}${left.length>6?', and more':''}.`:'Everything is unpacked.'))},{loose:true});
+  if(/what('s| is| are we having| are we eating)|for dinner|tonight|tomorrow/.test(s)){const r=route(s);if(r&&r.mode==='cook'){const d=D.dinners[r.day];return C('dinner:'+r.day,()=>{apply(r);after(()=>reply(d?`${dname(r.day)} is ${d.name}.`:title()))},{loose:true})}}
+  const r=route(s);if(r)return C('view:'+r.mode+':'+(r.day??''),()=>{apply(r);after(()=>say(title()))},{loose:true});
+  return null}
+ const log=(o)=>MODE!=='sheet'?Promise.resolve({first:true}):api(Object.assign({action:'log',who:S.who,device:DEV},o)).catch(()=>({first:true}));
+ // ask the sheet whether this phone is the first to hear it; no answer within 2.5 s counts as yes
+ const first=(k,raw)=>Promise.race([log({channel:'kitchen',act:k,said:raw}).then(j=>j.first!==false),nap(2500).then(()=>true)]);
+ async function exec(c,raw,fromChef){
+  if(c.local||fromChef||MODE!=='sheet'){c.go();return true}
+  const p=first(c.k,raw);
+  if(c.once){if(!(await p)){S.say='The other phone has that one.';render();setTimeout(()=>load(),1500);return false}c.go();return true}
+  HOLD=p;try{c.go()}finally{setTimeout(()=>{if(HOLD===p)HOLD=null},2500)}return true}
+ function run(raw,heard){
+  const spk=typeof window.klSpeaker==='function'?window.klSpeaker():null;if(spk&&NAMES.includes(spk)&&spk!==S.who){S.who=spk;render()}
+  if(heard){S.say='“'+esc(raw)+'”';render()}
+  const c=cmd(raw);if(c)return exec(c,raw);
+  reply(`I didn’t catch a command. Try “next step”, “mark it done”, “go to the fridge” or “what’s for Wednesday”.${MODE==='sheet'&&S.chef?` For anything else, say “${sayWord(wordOf(S.who))}”.`:''}`)}
+ const quiet=async()=>{await nap(400);for(let i=0;i<150&&(st.speaking||st.thinking);i++)await nap(200)};
+ // ---- Chef: the household's AI, through its own sheet script ----
+ async function chef(text){const who=S.who;
+  S.say='“'+esc(text)+'”';render();
+  const c=cmd(text),words=text.trim().split(/\s+/).length;
+  if(c&&(!c.loose||words<=6)){await exec(c,text);if(c.local)return;await quiet();
+   const tip=`Tip: you can just say “Hey Kitchen, ${clean(text)}”. Kitchen understands that, and it costs nothing.`;S.say=esc(tip);render();return say(tip,who)}
+  if(MODE!=='sheet')return reply('Chef works with a connected household sheet that has an AI key. Hey Kitchen works without one.');
+  if(!S.chef)return reply('Chef isn’t set up yet: the sheet script needs an AI key. Hey Kitchen still works.');
+  st.thinking=true;draw();let j;
+  try{j=await api({action:'chat',text,who,device:DEV,ctx:context()})}
+  catch(e){st.thinking=false;draw();const m={ai_off:'Chef isn’t set up yet: the sheet script needs an AI key.',ai_cap:'Chef has reached today’s limit. Hey Kitchen still works.',busy:'Chef is busy. Try again in a moment.'}[e&&e.code];return reply(m||('Chef didn’t answer'+(e&&e.message?': '+e.message:'.')))}
+  st.thinking=false;draw();
+  if(j.dup)return;
+  const acts=(j.actions||[]).map(a=>cmd(a)).filter(Boolean);
+  if(j.reply){S.say=esc(j.reply);render();await say(j.reply,who)}
+  for(const a of acts){if(a.k==='sleep')continue;a.go();await quiet()}}
+ // what the page shows right now, for Chef
+ function context(){const m=cur().mode,lines=[`Page: ${({shop:'groceries and orders',prep:'prep day',cook:'cooking dinner',pull:'moving tomorrow’s meat to the fridge',glance:'the week',changes:'what changed',done:'the week is done'})[m]||m}.`,`Screen: ${title()}.`];
+  if(D.batch)lines.push(`Batch: ${D.batch}, week of ${D.week}.`);
+  if(D.dinners.length)lines.push('Dinners: '+D.dinners.map((d,i)=>`${dname(i)} ${d.name}${typeof cooked==='function'&&cooked(i)?' (cooked)':''}`).join('; ')+'.');
+  if(m==='prep'||m==='cook')lines.push('Current step: '+stepText().replace(/\n/g,' '));
+  if(m==='prep'&&S._steps)lines.push(`Prep progress: ${S._steps.filter(r=>isT(r.g('Done'))).length} of ${S._steps.length} steps done.`);
+  if(S.timer)lines.push(`Timer: ${Math.ceil(Math.max(0,S.timer.end-Date.now())/60000)} minutes left.`);
+  lines.push('Time: '+new Date().toLocaleString([], {weekday:'long',hour:'numeric',minute:'2-digit'})+'.');
+  return lines.join('\n').slice(0,2400)}
+ function go(who,text){if(who==='kitchen')return run(text,true);if(who===S.who)return chef(text)}
  // ---- UI ----
  function ui(){const top=$('.top');if(!top||$('#hf'))return;
   const b=document.createElement('button');b.type='button';b.id='hf';b.className='hf';b.innerHTML='<i></i><span>Hands-free</span>';b.title='Hands-free: say “Hey Kitchen”, then a command';
@@ -102,14 +162,22 @@ const VOICE=(()=>{
  function openSet(){let d=$('#vdlg');if(!d){d=document.createElement('dialog');d.id='vdlg';document.body.append(d)}
   const vs=voices(),opt=who=>{const cur=voiceFor(who);return vs.map(v=>`<option ${cur&&v.name===cur.name?'selected':''}>${esc(v.name)}</option>`).join('')};
   d.innerHTML=`<form method="dialog"><h2 style="font-size:24px">Voice</h2>
-  <p class="sm mut">Turn on Hands-free, then say “Hey Kitchen” and a command: “next step”, “mark it done”, “repeat”, “go to the fridge”, “what's for Wednesday”, “set a timer for 10 minutes”, “stop listening”. Each person hears replies in their own voice.</p>
+  <p class="sm mut">Turn on Hands-free, then say “Hey Kitchen” and a command: “next step”, “mark it done”, “repeat”, “go to the fridge”, “what's for Wednesday”, “set a timer for 10 minutes”, “stop listening”. Kitchen commands are matched on this phone and cost nothing. Each person hears replies in their own voice.</p>
+  <p class="sm mut">For anything else, each person has a Chef word. Chef is an AI that sees what this page shows and the household's shared conversation, and can run Kitchen commands for you. It needs an AI key in your sheet script. Each phone answers only its own person's word, so two phones in one room don't both reply.</p>
+  ${NAMES.map((n,i)=>`<label>${esc(n)}'s Chef word<span style="display:flex;gap:8px;margin-top:6px;align-items:center"><span class="mut">Hey</span><input data-wfor="${esc(n)}" value="${esc(wordOf(n))}" maxlength="24" autocomplete="off" style="flex:1"></span></label>`).join('')}
+  <p class="sm mut" style="margin-top:-6px">Pick words that sound different from each other. “Sous” also answers to “sue”, “soo” and “sous chef”. This phone is ${esc(S.who)}'s, so it answers “${esc(sayWord(wordOf(S.who)))}”.${MODE==='sheet'?' Changes are saved in your sheet script, so both phones know them.':''}</p>
+  <p class="sm mut">Listening uses the browser's own speech recognition. Some browsers, Chrome included, send the audio to their maker to turn it into text.</p>
   ${NAMES.map(n=>`<label>${esc(n)}'s reply voice<span style="display:flex;gap:8px;margin-top:6px"><select data-vfor="${esc(n)}" style="flex:1;font:inherit;padding:8px;border-radius:12px;background:var(--bg);color:var(--ink);border:1px solid var(--edge)">${opt(n)}</select><button type="button" data-vtest="${esc(n)}">Test</button></span></label>`).join('')}
   <label style="display:flex;gap:10px;align-items:center"><input type="checkbox" id="v11" style="width:auto;margin:0" ${pref.provider==='eleven'?'checked':''} ${PROV.eleven.ok()?'':'disabled'}> Use ElevenLabs voices</label>
   <p class="sm mut" style="margin-top:-6px">${PROV.eleven.ok()?'Through your own sheet script, which holds the ElevenLabs key and a daily limit.':MODE==='sheet'?'Not set up yet: add an ElevenLabs key to your sheet script (see the agents page).':'Only on a connected household sheet.'}</p>
   <div class="ctl"><button value="ok" class="pri">Done</button></div></form>`;
   d.querySelectorAll('[data-vfor]').forEach(s=>s.onchange=()=>{pref['b:'+s.dataset.vfor]=s.value;save()});
   d.querySelectorAll('[data-vtest]').forEach(x=>x.onclick=()=>say(`Hi ${x.dataset.vtest}, this is how I sound.`,x.dataset.vtest));
+  d.querySelectorAll('[data-wfor]').forEach(x=>x.onchange=async()=>{const n=x.dataset.wfor,w=WAKE.norm(x.value)||WAKE.defaults(NAMES)[n];x.value=w;
+   const all=Object.assign({},words(),{[n]:w});const dup=NAMES.find(o=>o!==n&&WAKE.norm(all[o])===w);if(dup){HOOK.toast(`${dup} already uses “${w}”. Pick another word.`);x.value=wordOf(n);return}
+   if(MODE==='sheet'){try{const j=await api({action:'setWake',words:all});S.wake=j.wake||all;if(pref.wake){delete pref.wake;save()}HOOK.toast('Saved for both phones')}catch(e){pref.wake=all;save();HOOK.toast('Saved on this phone only: '+(e.message||'the sheet did not answer'))}}
+   else{pref.wake=all;save()}});
   const e=d.querySelector('#v11');e.onchange=()=>{pref.provider=e.checked?'eleven':'browser';save();st.warned=false};
   d.showModal()}
  if(canTalk)speechSynthesis.onvoiceschanged=()=>{};
- return{ui,run,say,set,get on(){return st.on},wake(){st.awake=Date.now()+8000;chime();draw()},resume(){if(ls.get('hf',false)&&SR){st.on=true;listen();draw()}}}})();
+ return{ui,run,say,set,chef,cmd,words,get on(){return st.on},wake(){st.awake=Date.now()+8000;chime();draw()},resume(){if(ls.get('hf',false)&&SR){st.on=true;listen();draw()}}}})();

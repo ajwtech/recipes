@@ -1,5 +1,18 @@
 [
  {
+  "version": "1.3.0",
+  "date": "2026-12-07",
+  "kind": "minor",
+  "schema": "1.1.0",
+  "changes": [
+   "Kitchen Live voice: Hey Kitchen runs fixed commands on the phone at no cost, and two phones that hear the same command no longer both act.",
+   "Added Chef, an optional AI helper with a wake word per person (Hey Chef and Hey Sous by default), set up in the same script with AI_PROVIDER, AI_API_KEY and daily limits. Anthropic is the first supported provider.",
+   "The script keeps the household's shared Chef conversation in a Conversation tab it creates itself. It is not part of the plan layout, so the schema version is unchanged."
+  ],
+  "breaking": [],
+  "upgrade": []
+ },
+ {
   "version": "1.2.0",
   "date": "2026-12-06",
   "kind": "minor",
