@@ -36,7 +36,7 @@ def per100(e):
     return p
 out={"_readme":old.get("_readme") or ("Label values for the exact products bought. Key = the food id used in data/*.json. "
      "per100 = per 100 g as bought (raw). verified true = from the product's own label; use true + verified false = best available, "
-     "on the prep page's Scan these list until a label photo comes back. submit_off stays false unless Adam says yes. "
+     "on the prep page's Scan these list until a label photo comes back. submit_off stays false unless the household says yes. "
      "Made by tools/merge_labels.py from labels-raw/*.json.")}
 for f in sorted(glob.glob(os.path.join(ROOT,"labels-raw","*.json"))):
     for e in json.load(open(f)):

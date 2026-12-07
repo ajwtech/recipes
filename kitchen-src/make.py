@@ -194,7 +194,10 @@ if shutil.which('node'):
     print(t.stdout.strip()); assert t.returncode == 0, 'voiceprint tests failed'
 script = f'<script id="data" type="application/json">{data}</script>\n<script>\n{core}\n{f}\n{t}\n{voice}\n{BOOT}\n</script>\n<script>{live}</script>\n<script type="module">{scene}</script>\n<script>setTimeout(()=>{{if(/[?&]wdebug=1/.test(location.search)&&!document.documentElement.dataset.world){{const d=document.createElement("div");d.style.cssText="position:fixed;left:8px;bottom:8px;z-index:9;background:#000;color:#fff;padding:4px 8px;font:12px monospace";d.textContent="world: module did not run";document.body.append(d)}}}},6000)</script>'
 out = p[:s0] + script + p[s1:]
-for bad in ('Adam', 'Morgan', 'Wheeler', 'mamerritt', 'claude.use', 'mcp.'):
+# private words (household names and the like) live outside the public repo, one per line
+PRIV = os.path.join(R, '..', '.kitchen-private-words')
+WORDS = [w.strip() for w in open(PRIV).read().splitlines() if w.strip()] if os.path.exists(PRIV) else []
+for bad in WORDS + ['claude.use', 'mcp.']:
     assert bad not in out, bad
 dst = os.path.join(R, 'kitchen'); os.makedirs(dst, exist_ok=True)
 open(os.path.join(dst, 'index.html'), 'w').write(out)
