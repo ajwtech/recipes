@@ -37,8 +37,8 @@ button.pri{color:light-dark(#fbfaf7,#0e0d0c)}
 WORLD = '''
 /* world: the page inside a 3D kitchen (world.js). Nothing scrolls anywhere. */
 html,body{scrollbar-width:none}::-webkit-scrollbar{display:none}
-.wgl{position:fixed;inset:0;width:100vw;height:100vh;z-index:0;display:block}
-.css3{position:fixed!important;inset:0;z-index:1;pointer-events:none}
+.wgl{position:fixed;left:0;top:var(--hud,0px);width:100vw;height:var(--vh,100vh);z-index:0;display:block}
+.css3{position:fixed!important;left:0;top:var(--hud,0px);right:auto;bottom:auto;z-index:1;pointer-events:none;overflow:hidden}
 html.world,html.world body{overflow:hidden;height:100%;overscroll-behavior:none;touch-action:none}
 .world .aura{display:none}
 .world .wrap{position:fixed;top:0;left:0;right:0;z-index:3;max-width:none;padding:10px max(3vw,16px) 8px;padding-top:max(10px,env(safe-area-inset-top));background:color-mix(in srgb,var(--bg) 80%,transparent);-webkit-backdrop-filter:blur(18px) saturate(1.1);backdrop-filter:blur(18px) saturate(1.1);border-bottom:1px solid color-mix(in srgb,var(--edge) 70%,transparent);touch-action:manipulation}

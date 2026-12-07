@@ -306,7 +306,7 @@ function start() {
   const jumps = $('#jumps'), jumpsHome = jumps.parentNode, jumpsNext = jumps.nextSibling;
 
   // ---------- sizes ----------
-  let SW = 1100, AV = 700, Hs = 700, hud = 220, bot = 0, MG = 18;
+  let SW = 1100, AV = 700, Hs = 700, hud = 220, bot = 0, MG = 18, VH = 700;
   const size = () => {
     const W = innerWidth, Hh = innerHeight, ph = phone();
     doc.classList.toggle('phone', ph);
@@ -315,14 +315,16 @@ function start() {
     bot = ph ? Math.round(jumps.getBoundingClientRect().height) : 0;
     MG = ph ? 10 : 18;
     SW = ph ? W - 2 * MG : Math.round(Math.min(1120, Math.max(680, W * .6)));
-    AV = Math.max(260, Hh - hud - bot - 2 * MG);
-    doc.style.setProperty('--bot', bot + 'px');
+    // the 3D view gets only the space between the header and the bottom bar, so nothing in it sits behind them
+    VH = Math.max(200, Hh - hud - bot);
+    AV = Math.max(260, VH - 2 * MG);
+    doc.style.setProperty('--bot', bot + 'px'); doc.style.setProperty('--hud', hud + 'px'); doc.style.setProperty('--vh', VH + 'px');
     screen.style.width = SW + 'px';
-    gl.setPixelRatio(Math.min(devicePixelRatio || 1, ph ? 2 : 1.75)); gl.setSize(W, Hh, false); css3.setSize(W, Hh);
-    cam.aspect = W / Hh; cam.fov = W < Hh ? 58 : 46; cam.updateProjectionMatrix();
+    gl.setPixelRatio(Math.min(devicePixelRatio || 1, ph ? 2 : 1.75)); gl.setSize(W, VH, false); css3.setSize(W, VH);
+    cam.aspect = W / VH; cam.fov = W < Hh ? 58 : 46; cam.updateProjectionMatrix();
     if (scene.fog) scene.fog.far = fogFar();
   };
-  const P = () => innerHeight / 2 / Math.tan(cam.fov * Math.PI / 360); // distance at which 1 unit = 1 css px
+  const P = () => VH / 2 / Math.tan(cam.fov * Math.PI / 360); // distance at which 1 unit = 1 css px
   // every screen hangs with its top at the same height, so a long page grows downward
   const place = () => {
     for (const k in ST) {
@@ -335,15 +337,15 @@ function start() {
   };
   // the camera at a station: d = distance from the screen, lx = sideways, cy = height
   const look = { d: 1, lx: 0, cy: 0 };
-  const base = k => ({ d: P(), lx: 0, cy: ST[k].top - (innerHeight / 2 - hud - MG) });
+  const base = k => ({ d: P(), lx: 0, cy: ST[k].top - (VH / 2 - MG) });
   const poseOf = (k, v) => {
     const s = ST[k], [nx, nz] = s.n;
     const p = new THREE.Vector3(s.x + nx * v.d, v.cy, s.z + nz * v.d).addScaledVector(s.right, v.lx);
     return { p, q: new THREE.Quaternion().setFromEuler(new THREE.Euler(0, s.ry, 0)) };
   };
   const clampLook = () => {
-    const s = ST[mode]; if (!s) return; const W = innerWidth, Hh = innerHeight, r = look.d / P();
-    const topCam = s.top - (Hh / 2 - hud - MG) * r, botCam = s.top - Hs + (Hh / 2 - bot - MG) * r;
+    const s = ST[mode]; if (!s) return; const W = innerWidth, r = look.d / P();
+    const topCam = s.top - (VH / 2 - MG) * r, botCam = s.top - Hs + (VH / 2 - MG) * r;
     look.cy = Math.min(Math.max(topCam, botCam), Math.max(Math.min(topCam, botCam), look.cy));
     const half = Math.abs(SW / 2 - (W / 2 - MG) * r) + (r > 1 ? 400 * (r - 1) : 0);
     look.lx = Math.max(-half, Math.min(half, look.lx));
@@ -353,7 +355,7 @@ function start() {
   // the whole room from the front and above; on a tall phone, from higher up so it all fits
   const room = { a: 0, z: 1 };
   const roomPose = () => {
-    const asp = innerWidth / innerHeight, t = Math.max(0, Math.min(1, (1.3 - asp) / .85));
+    const asp = innerWidth / VH, t = Math.max(0, Math.min(1, (1.3 - asp) / .85));
     const off = new THREE.Vector3(0, 2880 + t * 4300, 6400 + t * 1400).multiplyScalar(room.z).applyAxisAngle(new THREE.Vector3(0, 1, 0), room.a);
     const tgt = new THREE.Vector3(0, TOP - 200 - t * 300, -400 + t * 200), p = tgt.clone().add(off);
     const q = new THREE.Quaternion().setFromRotationMatrix(new THREE.Matrix4().lookAt(p, tgt, new THREE.Vector3(0, 1, 0)));
@@ -409,7 +411,7 @@ function start() {
     if ((d0 - p0) * (d1 - p0) < 0) d1 = p0; // a soft stop at 1:1, where text is sharpest
     if (d0 >= p0 * 3.39 && f > 1) { if ((outPush += f - 1) > .3) { outPush = 0; setView('room'); } return; }
     outPush = 0;
-    const ox = cx - innerWidth / 2, oy = cy - innerHeight / 2;
+    const ox = cx - innerWidth / 2, oy = cy - (hud + VH / 2);
     look.lx += ox * (d0 - d1) / p0; look.cy -= oy * (d0 - d1) / p0; look.d = d1; applyLook();
   };
   const panBy = (dx, dy) => {
@@ -459,7 +461,7 @@ function start() {
   // keyboard: Page Up and Down, Up and Down and Space move along the screen, + and - zoom, 0 resets
   addEventListener('keydown', e => {
     if (view !== 'station' || e.target.closest('input,textarea,select,dialog,button,a,[contenteditable]')) return;
-    const k = e.key, cx = innerWidth / 2, cy = innerHeight / 2;
+    const k = e.key, cx = innerWidth / 2, cy = hud + VH / 2;
     if (k === 'PageDown' || k === ' ') panBy(0, -AV * .8); else if (k === 'PageUp') panBy(0, AV * .8);
     else if (k === 'ArrowDown') panBy(0, -90); else if (k === 'ArrowUp') panBy(0, 90);
     else if (k === '+' || k === '=') zoomAt(.85, cx, cy); else if (k === '-') zoomAt(1.18, cx, cy);
@@ -488,7 +490,7 @@ function start() {
   const applyState = st => { if (!st) return; const s = STATUS(st); for (const k in labels) labels[k].querySelector('.sn').textContent = s[k] || ''; drawIngredients(st); dirty = true; };
   addEventListener('kl:state', e => applyState(e.detail));
   // the HUD, the bottom bar or the page can change size
-  const relayout = () => { size(); place(); if (view === 'station') showMode(true); dirty = true; };
+  const relayout = () => { size(); place(); if (view === 'station') showMode(true); else if (view === 'room' && !fly) { const t = roomPose(); cam.position.copy(t.p); cam.quaternion.copy(t.q); } dirty = true; };
   let lastHud = 0, lastBot = 0;
   const watchBars = () => { const h = Math.round($('.wrap').getBoundingClientRect().height), b = phone() ? Math.round(jumps.getBoundingClientRect().height) : 0; if (Math.abs(h - lastHud) > 2 || Math.abs(b - lastBot) > 2) { lastHud = h; lastBot = b; relayout(); } };
   new ResizeObserver(watchBars).observe($('.wrap')); new ResizeObserver(watchBars).observe(jumps);
@@ -506,18 +508,19 @@ function start() {
   // ---------- loop ----------
   const v3 = new THREE.Vector3();
   const drawLabels = () => {
-    const show = view !== 'station' || !!fly || look.d > P() * 1.6, W = innerWidth, Hh = innerHeight;
+    const show = view !== 'station' || !!fly || look.d > P() * 1.6, W = innerWidth;
     lab.classList.toggle('on', show); lab.classList.toggle('st', view === 'station' && !fly);
     if (!show) return;
-    // place every label above its station, then nudge overlapping ones down so none hide another, all kept on screen
-    const box = [], top = (document.querySelector('.top')?.getBoundingClientRect().bottom || 0) + 6;
+    // place every label above its station, then nudge overlapping ones down so none hide another,
+    // all kept inside the 3D view: below the header, above the phone's bottom bar
+    const box = [], top = hud + 6, floor = hud + VH - 6;
     for (const k in labels) {
       const el = labels[k]; v3.copy(ST[k].anchor).project(cam);
       const vis = v3.z < 1 && Math.abs(v3.x) < 1.25 && Math.abs(v3.y) < 1.1 && getComputedStyle(el).display !== 'none';
       el.style.visibility = vis ? '' : 'hidden';
       if (!vis) continue;
-      const w = el.offsetWidth, h = el.offsetHeight, cx = (v3.x + 1) / 2 * W, by = (1 - v3.y) / 2 * Hh;
-      box.push({ el, w, h, x: Math.max(6, Math.min(W - w - 6, cx - w / 2)), y: Math.max(top, by - h), cx });
+      const w = el.offsetWidth, h = el.offsetHeight, cx = (v3.x + 1) / 2 * W, by = hud + (1 - v3.y) / 2 * VH;
+      box.push({ el, w, h, x: Math.max(6, Math.min(W - w - 6, cx - w / 2)), y: Math.max(top, Math.min(floor - h, by - h)), cx });
     }
     box.sort((a, b) => a.cx - b.cx);
     const placed = [];
@@ -525,6 +528,15 @@ function start() {
       for (let n = 0; n < 6; n++) {
         const hit = placed.find(o => b.x < o.x + o.w + 6 && o.x < b.x + b.w + 6 && b.y < o.y + o.h + 6 && o.y < b.y + b.h + 6);
         if (!hit) break; b.y = hit.y + hit.h + 6;
+      }
+      // pushed past the bottom: slide sideways off the label it hit instead of hiding under the bar
+      if (b.y + b.h > floor) {
+        b.y = Math.max(top, floor - b.h);
+        for (let n = 0; n < 6; n++) {
+          const hit = placed.find(o => b.x < o.x + o.w + 6 && o.x < b.x + b.w + 6 && b.y < o.y + o.h + 6 && o.y < b.y + b.h + 6);
+          if (!hit) break; b.x = b.cx < hit.x + hit.w / 2 ? hit.x - b.w - 6 : hit.x + hit.w + 6;
+          b.x = Math.max(6, Math.min(W - b.w - 6, b.x));
+        }
       }
       placed.push(b);
       b.el.style.transform = `translate(${Math.round(b.x)}px,${Math.round(b.y)}px)`;
