@@ -509,11 +509,25 @@ function start() {
     const show = view !== 'station' || !!fly || look.d > P() * 1.6, W = innerWidth, Hh = innerHeight;
     lab.classList.toggle('on', show); lab.classList.toggle('st', view === 'station' && !fly);
     if (!show) return;
+    // place every label above its station, then nudge overlapping ones down so none hide another, all kept on screen
+    const box = [], top = (document.querySelector('.top')?.getBoundingClientRect().bottom || 0) + 6;
     for (const k in labels) {
       const el = labels[k]; v3.copy(ST[k].anchor).project(cam);
-      const vis = v3.z < 1 && Math.abs(v3.x) < 1.05 && Math.abs(v3.y) < 1.05;
+      const vis = v3.z < 1 && Math.abs(v3.x) < 1.25 && Math.abs(v3.y) < 1.1 && getComputedStyle(el).display !== 'none';
       el.style.visibility = vis ? '' : 'hidden';
-      if (vis) el.style.transform = `translate(${Math.round((v3.x + 1) / 2 * W)}px,${Math.round((1 - v3.y) / 2 * Hh)}px) translate(-50%,-100%)`;
+      if (!vis) continue;
+      const w = el.offsetWidth, h = el.offsetHeight, cx = (v3.x + 1) / 2 * W, by = (1 - v3.y) / 2 * Hh;
+      box.push({ el, w, h, x: Math.max(6, Math.min(W - w - 6, cx - w / 2)), y: Math.max(top, by - h), cx });
+    }
+    box.sort((a, b) => a.cx - b.cx);
+    const placed = [];
+    for (const b of box) {
+      for (let n = 0; n < 6; n++) {
+        const hit = placed.find(o => b.x < o.x + o.w + 6 && o.x < b.x + b.w + 6 && b.y < o.y + o.h + 6 && o.y < b.y + b.h + 6);
+        if (!hit) break; b.y = hit.y + hit.h + 6;
+      }
+      placed.push(b);
+      b.el.style.transform = `translate(${Math.round(b.x)}px,${Math.round(b.y)}px)`;
     }
   };
   let last = performance.now();

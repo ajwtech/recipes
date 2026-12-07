@@ -79,7 +79,7 @@ html.world,html.world body{overflow:hidden;height:100%;overscroll-behavior:none;
 .phone .tour{bottom:calc(var(--bot,0px) + 10px)}
 .phone .screen{padding:16px 14px 20px;border-radius:18px}
 .phone .screen .head h1{font-size:28px}
-.phone .wlab{padding:6px 10px 7px;border-radius:12px}.phone .wlab b{font-size:18px}.phone .wlab .sl{display:none}
+.phone .wlab{padding:6px 10px 7px;border-radius:12px}.phone .wlab b{font-size:18px}.phone .wlab .sl,.phone .wlab .sn{display:none}
 '''
 p = rep(p, '</style>', rd('demo.css') + REFINED + DEPTH + WORLD + '</style>')
 p = p.replace('🎙', 'Speak')
