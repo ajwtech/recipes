@@ -35,30 +35,50 @@ button.pri{color:light-dark(#fbfaf7,#0e0d0c)}
 .lede{color:var(--mut);max-width:62ch;margin:0 0 18px}
 '''
 WORLD = '''
-/* world: the page inside a 3D kitchen (world.js) */
+/* world: the page inside a 3D kitchen (world.js). Nothing scrolls anywhere. */
+html,body{scrollbar-width:none}::-webkit-scrollbar{display:none}
 .wgl{position:fixed;inset:0;width:100vw;height:100vh;z-index:0;display:block}
 .css3{position:fixed!important;inset:0;z-index:1;pointer-events:none}
-html.world,html.world body{overflow:hidden;height:100%}
+html.world,html.world body{overflow:hidden;height:100%;overscroll-behavior:none;touch-action:none}
 .world .aura{display:none}
-.world .wrap{position:fixed;top:0;left:0;right:0;z-index:3;max-width:none;padding:10px max(3vw,16px) 8px;background:color-mix(in srgb,var(--bg) 80%,transparent);-webkit-backdrop-filter:blur(18px) saturate(1.1);backdrop-filter:blur(18px) saturate(1.1);border-bottom:1px solid color-mix(in srgb,var(--edge) 70%,transparent)}
+.world .wrap{position:fixed;top:0;left:0;right:0;z-index:3;max-width:none;padding:10px max(3vw,16px) 8px;padding-top:max(10px,env(safe-area-inset-top));background:color-mix(in srgb,var(--bg) 80%,transparent);-webkit-backdrop-filter:blur(18px) saturate(1.1);backdrop-filter:blur(18px) saturate(1.1);border-bottom:1px solid color-mix(in srgb,var(--edge) 70%,transparent);touch-action:manipulation}
 .world .wrap>*{max-width:1240px;margin-left:auto;margin-right:auto}
 .world .ask{margin:8px auto 6px;padding:4px}.world .ask input{min-height:38px}.world .ask button{min-height:38px}
 .world .rib{margin-top:20px}.world .jumps{margin:4px auto 0}
 .world .say{margin:0 auto 6px}
-.screen{pointer-events:auto;overflow:auto;overscroll-behavior:contain;padding:24px 28px 30px;border-radius:24px;background:color-mix(in srgb,var(--bg) 93%,transparent);border:1px solid var(--edge);box-shadow:0 40px 100px -20px rgba(0,0,0,.35)}
+.screen{pointer-events:auto;overflow:hidden;touch-action:none;padding:24px 28px 30px;border-radius:24px;background:color-mix(in srgb,var(--bg) 93%,transparent);border:1px solid var(--edge);box-shadow:0 40px 100px -20px rgba(0,0,0,.35)}
 .screen .head{margin-bottom:16px}.screen .head h1{font-size:clamp(30px,3.2vw,48px)}
 .screen .foot{margin-top:22px}
-.sign{pointer-events:auto;display:flex;flex-direction:column;align-items:flex-start;gap:10px;padding:40px 48px;border-radius:28px;background:color-mix(in srgb,var(--bg) 82%,transparent);border:1px solid var(--edge);text-align:left;min-height:0;color:var(--ink);transition:opacity .7s ease,border-color .4s}
-.sign .sk{font-family:'Instrument Serif',serif;font-size:96px;line-height:1;letter-spacing:-.01em}
-.sign .sn{font-size:32px}.sign .sl{font-size:28px;color:var(--mut)}
-.sign:hover{border-color:var(--acc)}.sign.here{opacity:0;pointer-events:none}
-.inroom .screen{opacity:.96}
+.wlabels{position:fixed;inset:0;z-index:2;pointer-events:none;opacity:0;transition:opacity .45s ease}
+.wlabels.on{opacity:1}
+.wlab{position:absolute;left:0;top:0;pointer-events:none;display:flex;flex-direction:column;align-items:flex-start;gap:2px;min-height:0;padding:8px 13px 9px;border-radius:14px;background:color-mix(in srgb,var(--bg) 88%,transparent);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border:1px solid var(--edge);color:var(--ink);text-align:left;white-space:nowrap;box-shadow:0 10px 28px -12px rgba(0,0,0,.45);touch-action:manipulation}
+.wlabels.on .wlab{pointer-events:auto}
+.wlab b{font-family:'Instrument Serif',serif;font-weight:400;font-size:22px;line-height:1.05;letter-spacing:-.005em}
+.wlab .sl{font-size:12px;color:var(--mut)}.wlab .sn{font-size:12px}.wlab .sn:empty{display:none}
+.wlab:hover{border-color:var(--acc)}.wlab.here{border-color:var(--acc)}.wlab.here b{color:var(--acc)}
+.wlabels.st .wlab.here{display:none}
 .wbtns{display:inline-flex;gap:6px}.wbtns button,.top>#vset,.top>.hf{min-height:38px;padding:6px 14px}
 .wbtns button[aria-pressed=true]{border-color:var(--acc);color:var(--acc)}
 .hf{display:inline-flex;align-items:center;gap:8px}.hf i{width:9px;height:9px;border-radius:50%;background:var(--mut)}
 .hf[data-state=wait] i{background:var(--bas)}.hf[data-state=awake]{border-color:var(--tom)}.hf[data-state=awake] i{background:var(--tom);animation:pulse 1.2s infinite}
 .hf[data-state=speaking] i{background:var(--acc);animation:pulse 1.2s infinite}
 #vdlg select{max-width:100%}
+/* phone: a compact glass bar on top, the week's jumps along the bottom, the screen edge to edge */
+.phone .wrap{padding:6px 10px 6px;padding-top:max(6px,env(safe-area-inset-top))}
+.phone .top{flex-wrap:wrap;gap:6px;row-gap:6px}
+.phone .top .mark{font-size:18px}
+.phone #conn>span{display:none}.phone #conn{padding:6px 8px}
+.phone .seg button{min-height:32px;padding:4px 10px;font-size:13px}
+.phone .wbtns button,.phone .top>#vset,.phone .top>.hf{min-height:32px;padding:4px 10px;font-size:13px}
+.phone .ask{margin:6px 0 2px;padding:3px}.phone .ask input{min-height:34px;font-size:16px}.phone .ask button{min-height:34px}
+.phone .rib{display:none}
+.phone .say{margin:2px 0 4px;font-size:14px}
+.phone #jumps{position:fixed;left:0;right:0;bottom:0;z-index:3;margin:0;max-width:none;display:flex;flex-wrap:nowrap;justify-content:flex-start;overflow-x:auto;gap:6px;padding:8px 10px;padding-bottom:max(8px,env(safe-area-inset-bottom));background:color-mix(in srgb,var(--bg) 84%,transparent);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);border-top:1px solid color-mix(in srgb,var(--edge) 70%,transparent);touch-action:pan-x}
+.phone #jumps>*{flex:none;min-height:36px}
+.phone .tour{bottom:calc(var(--bot,0px) + 10px)}
+.phone .screen{padding:16px 14px 20px;border-radius:18px}
+.phone .screen .head h1{font-size:28px}
+.phone .wlab{padding:6px 10px 7px;border-radius:12px}.phone .wlab b{font-size:18px}.phone .wlab .sl{display:none}
 '''
 p = rep(p, '</style>', rd('demo.css') + REFINED + DEPTH + WORLD + '</style>')
 p = p.replace('🎙', 'Speak')
@@ -102,7 +122,7 @@ function renderEmpty(){document.body.dataset.mode='shop';const c=$('#conn');c.cl
  $('#title').textContent=S.err?'Your sheet did not answer':'Opening your kitchen…';$('#sub').textContent=S.err||'';$('#headx').innerHTML='';$('#jumps').innerHTML='';
  $('#stage').innerHTML=S.err?`<section class="panel"><p>${esc(S.err)}</p><div class="ctl"><button class="pri" id="refresh">Try again</button><button id="connect">Sheet settings</button></div></section>`:'';$('#foot').innerHTML=''}
 function openSetup(){const d=$('#setup');$('#su-url').value=CFG?.url||'';$('#su-key').value=CFG?.key||'';$('#su-names').value=(CFG?.names||[]).join(', ');$('#su-msg').textContent='';$('#su-link').hidden=!CFG;$('#su-demo').hidden=MODE==='demo';d.showModal()}
-function sceneState(){const T=S.tabs||{},yes=v=>v===true||String(v).toUpperCase()==='TRUE';const cnt=(t,col)=>{const v=T[t]||[];const h=v[0]||[],ci=h.indexOf(col);const rows=v.slice(1).filter(r=>r[0]===D.week);return{n:rows.length,d:ci<0?0:rows.filter(r=>yes(r[ci])).length}};const st={prep:cnt('Prep day','Done'),orders:cnt('Orders','Checked out'),cooked:cnt('Dinners','Cooked'),groc:cnt('Groceries','Got it')};const k=JSON.stringify(st);if(k!==sceneState.k){sceneState.k=k;window.KL_STATE=st;dispatchEvent(new CustomEvent('kl:state',{detail:st}))}}
+function sceneState(){const T=S.tabs||{},yes=v=>v===true||String(v).toUpperCase()==='TRUE';const cnt=(t,col)=>{const v=T[t]||[];const h=v[0]||[],ci=h.indexOf(col);const rows=v.slice(1).filter(r=>r[0]===D.week);return{n:rows.length,d:ci<0?0:rows.filter(r=>yes(r[ci])).length}};const st={prep:cnt('Prep day','Done'),orders:cnt('Orders','Checked out'),cooked:cnt('Dinners','Cooked'),groc:cnt('Groceries','Got it')};{const v=T['Prep day']||[];const h=v[0]||[],si=h.indexOf('Step'),di=h.indexOf('Done');st.steps=v.slice(1).filter(r=>r[0]===D.week&&r[si]!=='Note').map(r=>({s:String(r[si]||''),d:yes(r[di])}));st.pi=S.prepIdx}const k=JSON.stringify(st);if(k!==sceneState.k){sceneState.k=k;window.KL_STATE=st;dispatchEvent(new CustomEvent('kl:state',{detail:st}))}}
 HOOK.render=()=>{render();try{sceneState()}catch(e){}};HOOK.toast=toast;HOOK.onPartner=()=>flash('#conn');
 HOOK.onWeek=()=>{const b=$('#bands');if(b)b.innerHTML='';document.querySelectorAll('#rib .ev').forEach(e=>e.remove())};
 setInterval(()=>{if(S.timer)drawTimer()},1000);
