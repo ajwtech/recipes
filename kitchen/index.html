@@ -553,7 +553,34 @@ document.addEventListener('keydown',e=>{if(e.target.tagName==='INPUT'&&e.target.
 document.addEventListener('input',e=>{if(e.target.id==='pscrub'){S.prepIdx=+e.target.value;render()}});
 let tt;function toast(m){clearTimeout(tt);let t=$('.toast');if(!t){t=document.createElement('div');t.className='toast';t.setAttribute('role','status');document.body.append(t)}t.textContent=m;tt=setTimeout(()=>t.remove(),3200)}
 
-CompletedProcess(args=['node', 'test_vp.js'], returncode=0, stdout='sr 16000: thr 1.5, calibration 1, lines right 18/20, wrong 0, not sure 2\nsr 48000: thr 1.5, calibration 1, lines right 20/20, wrong 0, not sure 0\nvoiceprint checks pass\n', stderr='')
+/* ---------- guided tour ---------- */
+const TOUR={on:false,i:0,tm:null};function flash(sel){const e=document.querySelector(sel);if(!e)return;e.classList.remove('flash');void e.offsetWidth;e.classList.add('flash')}
+const J=i=>()=>document.querySelector(`[data-jump="${i}"]`)?.click();
+const clickSel=s=>()=>document.querySelector(s)?.click();
+const typeAsk=q=>async()=>{const a=$('#ask');a.value='';for(const ch of q){a.value+=ch;await nap(45)}await nap(350);$('#askf').requestSubmit()};
+const STEPS=[
+ {cap:'One screen that changes with the week. It shows what matters now, and nothing else.',d:5200,go:async()=>{J(0)();}},
+ {cap:'Saturday night the household’s assistant has filled a cart at each store and picked the card that pays best there.',d:6400,go:async()=>{J(1)();}},
+ {cap:'Check out each cart and tick it here. The other person sees it at once.',d:5600,go:async()=>{clickSel('[data-order]:not([aria-pressed=true])')()}},
+ {cap:'Sunday morning the deliveries arrive. Tick things as they go into the fridge. Theo is unpacking too.',d:6400,go:async()=>{clickSel('[data-order]:not([aria-pressed=true])')();await nap(1400);clickSel('[data-tick]:not(.on)')();await nap(1600);await partnerTick(true)}},
+ {cap:'Sunday afternoon it becomes the prep line. Each step, one at a time, ticked as it is done.',d:6800,go:async()=>{J(2)();await nap(1500);clickSel('[data-pdone]')();await nap(1600);await partnerTick(true)}},
+ {cap:'At dinner it is a hands-free cook view: the numbered bags for each step, a timer and read-aloud.',d:7200,go:async()=>{J(3)();await nap(2600);clickSel('[data-cv="1"]')()}},
+ {cap:'After dinner it says which frozen bag moves to the fridge for tomorrow.',d:5200,go:async()=>{J(4)()}},
+ {cap:'Ask it anything. “What did Theo change?” builds that view from every tick.',d:7400,go:typeAsk('what did Theo change')},
+ {cap:'By Thursday night it is a quiet recap of the week. That is the tour.',d:5600,go:async()=>{J(6)()}}];
+function drawTour(){const b=$('#tour');if(!b)return;b.hidden=MODE!=='demo';if(b.hidden)return;const n=STEPS.length;
+ b.innerHTML=`<div class="tcap">${TOUR.on?esc(STEPS[TOUR.i].cap):'A made-up household, on a sample week. Play the tour, or tap around.'}</div>
+ <div class="tbar"><button id="tourbtn" class="pri">${TOUR.on?'Pause tour':'Play the tour'}</button>${TOUR.on?`<button id="tprev" aria-label="Back">←</button><button id="tnext" aria-label="Next">→</button>`:''}
+ <span class="tdots">${STEPS.map((_,i)=>`<i class="${TOUR.on&&i<=TOUR.i?'on':''}"></i>`).join('')}</span>
+ <button id="partner" aria-pressed="${PART.on}">${PART.on?OTHER()+' live: on':OTHER()+' live: off'}</button></div>
+ <div class="tprog"><i style="animation-duration:${TOUR.on?STEPS[TOUR.i].d:0}ms" class="${TOUR.on?'run':''}"></i></div>`}
+async function tourGo(i){clearTimeout(TOUR.tm);if(i<0)i=0;if(i>=STEPS.length){tourStop();S.view=null;S.tset=null;S.say='';morph();return}
+ TOUR.i=i;drawTour();await STEPS[i].go();if(!TOUR.on)return;TOUR.tm=setTimeout(()=>tourGo(TOUR.i+1),STEPS[i].d)}
+function tourStart(){TOUR.on=true;window.TOUR_ON=true;ls.set('toured',1);if(S.who!==NAMES[0]){S.who=NAMES[0];render()}tourGo(0)}
+function tourStop(){TOUR.on=false;window.TOUR_ON=false;clearTimeout(TOUR.tm);drawTour()}
+function tourBoot(){drawTour();if(MODE==='demo'&&!ls.get('toured',0))setTimeout(()=>{if(!TOUR.on)tourStart()},1800)}
+document.addEventListener('pointerdown',e=>{if(TOUR.on&&!e.target.closest('#tour')&&e.isTrusted)tourStop()},true);
+
 /* ---------- voiceprints, computed on the phone ----------
    Tells the household's voices apart without sending audio anywhere. Adapted from a speaker-ID module that runs on a
    server with a neural voice encoder; a phone page can't run that, so this uses classic speaker features instead:

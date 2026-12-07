@@ -188,10 +188,10 @@ voice = (rd('vp.js').replace("if(typeof module!=='undefined')module.exports=VP;"
          + rd('wake.js').replace("if(typeof module!=='undefined')module.exports=WAKE;", '') + '\n' + rd('voice.js'))
 import subprocess, shutil
 if shutil.which('node'):
-    t = subprocess.run(['node', 'test_wake.js'], cwd=K, capture_output=True, text=True)
-    print(t.stdout.strip()); assert t.returncode == 0, 'wake word tests failed'
-    t = subprocess.run(['node', 'test_vp.js'], cwd=K, capture_output=True, text=True)
-    print(t.stdout.strip()); assert t.returncode == 0, 'voiceprint tests failed'
+    tst = subprocess.run(['node', 'test_wake.js'], cwd=K, capture_output=True, text=True)
+    print(tst.stdout.strip()); assert tst.returncode == 0, 'wake word tests failed'
+    tst = subprocess.run(['node', 'test_vp.js'], cwd=K, capture_output=True, text=True)
+    print(tst.stdout.strip()); assert tst.returncode == 0, 'voiceprint tests failed'
 script = f'<script id="data" type="application/json">{data}</script>\n<script>\n{core}\n{f}\n{t}\n{voice}\n{BOOT}\n</script>\n<script>{live}</script>\n<script type="module">{scene}</script>\n<script>setTimeout(()=>{{if(/[?&]wdebug=1/.test(location.search)&&!document.documentElement.dataset.world){{const d=document.createElement("div");d.style.cssText="position:fixed;left:8px;bottom:8px;z-index:9;background:#000;color:#fff;padding:4px 8px;font:12px monospace";d.textContent="world: module did not run";document.body.append(d)}}}},6000)</script>'
 out = p[:s0] + script + p[s1:]
 # private words (household names and the like) live outside the public repo, one per line
