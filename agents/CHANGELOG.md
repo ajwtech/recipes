@@ -2,6 +2,14 @@
 
 Semantic versioning: major = a household must change something, minor = additions a plan can ignore, patch = wording and fixes.
 
+## 1.4.0 (2026-12-07, minor, schema 1.1.0)
+
+- Kitchen Live can recognise the household's voices on each phone, so Kitchen commands are ticked under the right name. Voiceprints stay on the phone that learned them and are never sent anywhere.
+- After Chef answers, people can carry on without the wake word for a few seconds. A new script action, addressed, checks whether each line was meant for Chef, with its own daily limit (AI_DAILY_ADDRESS) and model (AI_ADDRESS_MODEL). Nothing from it is saved.
+- The klAddressed hook now returns a promise of assistant, other or unclear instead of true or false.
+
+**To upgrade:** Paste the new kitchen-sheet.gs and deploy a new version; the page works with the old script, but the check then treats every follow-up line as unclear.
+
 ## 1.3.0 (2026-12-07, minor, schema 1.1.0)
 
 - Kitchen Live voice: Hey Kitchen runs fixed commands on the phone at no cost, and two phones that hear the same command no longer both act.

@@ -1,5 +1,5 @@
 {
- "spec_version": "1.3.0",
+ "spec_version": "1.4.0",
  "about": "Layout of a household's private meal-plan Google Sheet. Make one sheet per household with these tabs (Orders and Inventory are optional), in this order, with these headers in row 1. Explained at https://ajwtech.github.io/recipes/agents/",
  "name": "Dinner Plan",
  "tabs": [

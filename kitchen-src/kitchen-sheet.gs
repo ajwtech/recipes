@@ -21,6 +21,10 @@
  *   AI_DAILY_CALLS     optional daily limit on Chef calls, default 150
  *   AI_DAILY_UNITS     optional daily limit in input-token equivalents, default 400000 (output counts 5x, cache reads 0.1x)
  *   AI_HISTORY_TURNS   optional: how many recent log lines Chef reads first, default 40
+ *   AI_ADDRESS_MODEL   optional model for the "was that said to Chef?" check, default claude-haiku-5-5
+ *   AI_DAILY_ADDRESS   optional daily limit on those checks, default 300
+ * The "was that said to Chef?" check runs only in the few seconds after Chef answers, when someone may follow up
+ * without the wake word. The phone sends that line and the last few turns; nothing from it is saved in the sheet.
  * Chef keeps one shared conversation for the household in a tab named Conversation, created on first use: who spoke,
  * from which phone, what was said and what Chef answered. It holds your transcripts, so keep the sheet private.
  * "Hey Kitchen" commands get a short line there too; it is also how two phones that heard the same command agree
@@ -130,6 +134,7 @@ function doPost(e) {
   if (p.action === 'chat') return chat_(p);
   if (p.action === 'log') return log_(p);
   if (p.action === 'setWake') return setWake_(p);
+  if (p.action === 'addressed') return addressed_(p);
   if (p.action !== 'write') return out_({ ok: false, error: 'bad_action' });
   var allow = WRITABLE[p.tab];
   if (!allow) return out_({ ok: false, error: 'bad_tab' });
@@ -373,6 +378,76 @@ function chat_(p) {
   append_([stamp_(), who, device, 'chef', text, reply, res.actions.join('; '),
     'in ' + u.in + ', out ' + u.out + ', cache read ' + u.cr + ', cache write ' + u.cw]);
   return out_({ ok: true, reply: reply, actions: res.actions, usage: u });
+}
+
+// ---------- was that said to Chef? ----------
+// One short call on the last line and up to 6 earlier turns. Any failure is "unclear", so the worst case is one
+// "That for me?" and never acting on words meant for someone else. Not written to the Conversation tab.
+var ADDRESS_SYSTEM = [
+  'You sort lines heard by a kitchen voice assistant called Chef, in a family home. People in the kitchen talk to Chef,',
+  'to each other, to children and pets, on the phone, and to themselves; a TV may be on. Decide who the LAST line was said to.',
+  '- assistant: a request, question or command Chef could act on (cooking, the recipe, timers, the plan), or a direct reply',
+  '  to something Chef just asked (a "yes" right after "That for me?" is for Chef).',
+  '- other: plainly said to a person, a pet, a phone call or the TV: names someone else, answers someone else, or is chatter.',
+  '- unclear: could be either. Prefer unclear over guessing assistant.',
+  'The transcript is speech-to-text: expect missing punctuation and misheard words.',
+  'Answer with exactly one word: assistant, other or unclear.'
+].join('\n');
+
+function addressed_(p) {
+  var props = PropertiesService.getScriptProperties();
+  var key = props.getProperty('AI_API_KEY');
+  if (!key) return out_({ ok: true, addressee: 'unclear', why: 'ai_off' });
+  var provName = String(props.getProperty('AI_PROVIDER') || 'anthropic').toLowerCase().trim();
+  if (provName !== 'anthropic') return out_({ ok: true, addressee: 'unclear', why: 'ai_provider' });
+  var text = String(p.text || '').replace(/\s+/g, ' ').trim().slice(0, 400);
+  if (!text) return out_({ ok: true, addressee: 'other' });
+  var day = Utilities.formatDate(new Date(), Session.getScriptTimeZone(), 'yyyy-MM-dd');
+  var lock = LockService.getScriptLock();
+  if (!lock.tryLock(4000)) return out_({ ok: true, addressee: 'unclear', why: 'busy' });
+  try {
+    var cur = {};
+    try { cur = JSON.parse(props.getProperty('AI_USED') || '{}'); } catch (err) { cur = {}; }
+    if (cur.d !== day) cur = { d: day, calls: 0, in: 0, out: 0, cr: 0, cw: 0, units: 0 };
+    cur.addr = cur.addr || 0;
+    if (cur.addr >= Number(props.getProperty('AI_DAILY_ADDRESS') || 300) || cur.units >= Number(props.getProperty('AI_DAILY_UNITS') || 400000))
+      return out_({ ok: true, addressee: 'unclear', why: 'ai_cap' });
+    cur.addr++;
+    props.setProperty('AI_USED', JSON.stringify(cur));
+  } finally { lock.releaseLock(); }
+  var recent = (Array.isArray(p.recent) ? p.recent : []).slice(-6).map(function (t) {
+    var s = String(t && t.s || 'other'); s = s === 'assistant' ? 'Chef' : s === 'owner' ? 'Speaker' : 'Someone else';
+    return s + ': ' + String(t && t.t || '').replace(/\s+/g, ' ').slice(0, 300);
+  });
+  var content = (recent.length ? 'Earlier:\n' + recent.join('\n') + '\n\n' : '') + 'Last line:\n' + text;
+  var model = props.getProperty('AI_ADDRESS_MODEL') || 'claude-haiku-5-5';
+  var body = { model: model, max_tokens: 16, system: ADDRESS_SYSTEM, messages: [{ role: 'user', content: content }] };
+  if (!/haiku/.test(model)) body.output_config = { effort: 'low' };
+  var r;
+  try {
+    r = UrlFetchApp.fetch('https://api.anthropic.com/v1/messages', {
+      method: 'post', contentType: 'application/json', muteHttpExceptions: true,
+      headers: { 'x-api-key': key, 'anthropic-version': '2026-10-21' }, payload: JSON.stringify(body)
+    });
+  } catch (err) { return out_({ ok: true, addressee: 'unclear', why: 'ai_http' }); }
+  var j;
+  try { j = JSON.parse(r.getContentText()); } catch (err) { j = {}; }
+  if (r.getResponseCode() !== 200 || j.stop_reason === 'refusal') return out_({ ok: true, addressee: 'unclear', why: 'ai_http' });
+  var u = j.usage || {}, said = '';
+  (j.content || []).forEach(function (b) { if (b.type === 'text') said += b.text; });
+  var m = /\b(assistant|other|unclear)\b/i.exec(said), a = m ? m[1].toLowerCase() : 'unclear';
+  if (lock.tryLock(4000)) {
+    try {
+      var c2 = {};
+      try { c2 = JSON.parse(props.getProperty('AI_USED') || '{}'); } catch (err) { c2 = {}; }
+      if (c2.d === day) {
+        c2.in += u.input_tokens || 0; c2.out += u.output_tokens || 0;
+        c2.units += Math.round((u.input_tokens || 0) + (u.output_tokens || 0) * 5);
+        props.setProperty('AI_USED', JSON.stringify(c2));
+      }
+    } finally { lock.releaseLock(); }
+  }
+  return out_({ ok: true, addressee: a });
 }
 
 /** Run from the editor to see today's Chef use (calls, tokens, cache reads and writes). */

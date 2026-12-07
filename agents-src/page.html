@@ -99,7 +99,14 @@
 </table>
 <p>After pasting a new version of the script, use <b>Deploy › Manage deployments › Edit › New version</b>, so the web app address stays the same. Then add the properties.</p>
 <p>Chef keeps one conversation for the whole household in a tab named <b>Conversation</b>, which the script creates on first use: the time, who spoke, from which phone, whether it went to Kitchen or Chef, what was said, Chef's answer and any commands it ran. Every Chef reads the recent part of it first, so each person's Chef knows what the other heard. It is a transcript of what was said in the kitchen, so the sheet must stay private. To keep costs down, the script sends the fixed instructions and the older part of the log in a way the provider can cache, and logs the cached token counts against the daily limit.</p>
-<p class="mute">Two hooks are there for a household's own speaker-ID service: <code>window.klSpeaker()</code> returns who is speaking, and <code>window.klAddressed(text)</code> returns false when a follow-up after a bare wake word was said to someone in the room rather than to the kitchen.</p>
+<h3 id="voiceid">Who said it, and to whom</h3>
+<p>Each phone can learn the household's voices, so a Kitchen command is ticked under the person who said it. Under <b>Voice › Who's speaking</b>, each person reads three short passages on that phone, and the switch <b>Recognise voices on this phone</b> turns it on. The voiceprint is computed on the phone and kept in that browser's storage: it is never sent anywhere, the sheet included, and no recording is kept. A line needs about 1.5 seconds of speech to be scored, so short commands like "next step" fall back to the phone's own person, as do lines where the voices are too close to call. Some phones can't share the microphone between speech recognition and voice recognition; the page then turns voice recognition off and says so.</p>
+<p>For eight seconds after Chef answers, a person can carry on without the wake word. Each line in that window goes through a gate: a Kitchen command, or a line said to Chef, is acted on; a line that starts with a household name, or that the check reads as said to someone else, is ignored; an unclear one gets "That for me?" once, and a "yes" acts on the held words. The check runs in the same script, with a small, fast model, on that line and the last few turns. Nothing from it is written to the sheet.</p>
+<table><tr><th>Property</th><th>What it does</th></tr>
+<tr><td class="w">AI_ADDRESS_MODEL</td><td>Optional model for the "was that said to Chef?" check. Leave it empty for the script's default small model.</td></tr>
+<tr><td class="w">AI_DAILY_ADDRESS</td><td>Optional daily limit on those checks, default 300. Past it, lines in the window count as unclear.</td></tr>
+</table>
+<p class="mute">Both are also hooks: <code>window.klSpeaker()</code> returns a household name or null, and <code>window.klAddressed(text, {who})</code> returns a promise of <code>assistant</code>, <code>other</code> or <code>unclear</code>. A household with its own speaker-ID service can replace either.</p>
 </section>
 
 <section id="supabase"><h2>The Supabase option</h2>

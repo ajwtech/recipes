@@ -7,17 +7,21 @@
    A phone answers only its own person's word. Chef sends what was said, plus what the page shows, to the household's own
    sheet script, which asks the AI provider set up there and keeps one shared, speaker-tagged conversation in the sheet.
    If Chef is asked for something "Hey Kitchen" already does in those words, the phone does it locally and says so.
-   Hooks for a voice-ID service: window.klSpeaker() → 'Name' or null; window.klAddressed(text,{who}) → false when
-   a follow-up after a bare wake word was said to someone in the room rather than to the kitchen.
+   Who and to whom. window.klSpeaker() → 'Name' or null comes from voiceid.js (voiceprints kept on this phone).
+   window.klAddressed(text,{who}) → a promise of 'assistant', 'other' or 'unclear'. For 8 seconds after Chef answers,
+   someone can carry on without the wake word; each line then goes through the gate: a Kitchen command or a line said
+   straight to Chef is acted on, a line said to someone else is ignored, and an unclear one gets “That for me?” once,
+   with the words held for a few seconds so a “yes” acts on them. Lines that start with a household name are for that
+   person. The rest are checked by the household's sheet script, which asks a small, fast AI model; nothing from that
+   check is saved. Another person's voice in that window is left to their own phone.
    Replies are spoken in the voice of the person they answer. Voices are pluggable:
      - browser: speechSynthesis, one voice per person, chosen under Voice.
      - eleven: ElevenLabs through the household's own sheet script (needs the private connect link and a key in
        that script's properties; the page never holds an ElevenLabs key).
-   Later, a voice-ID service can say who is speaking: set window.klSpeaker = () => 'Name' (or null).
-   When it returns one of the household names, that person's ticks and reply voice are used for the command. */
+   When klSpeaker returns one of the household names, that person's ticks and reply voice are used for the command. */
 const VOICE=(()=>{
  const SR=window.SpeechRecognition||window.webkitSpeechRecognition,canTalk='speechSynthesis' in window;
- const st={on:false,awake:0,awakeFor:'kitchen',speaking:false,thinking:false,quiet:0,rec:null,heard:'',state:'off',retry:0,warned:false};
+ const st={on:false,awake:0,awakeFor:'kitchen',follow:false,held:null,asked:false,recent:[],speaking:false,thinking:false,quiet:0,rec:null,heard:'',state:'off',retry:0,warned:false};
  const pref=ls.get('voices',{}),save=()=>ls.set('voices',pref);
  const DEV=(()=>{let d=ls.get('dev','');if(!d){const u=navigator.userAgent;d=(/iPhone/.test(u)?'iPhone':/iPad/.test(u)?'iPad':/Android/.test(u)?'Android':/Mac/.test(u)?'Mac':/Windows/.test(u)?'Windows':'Browser')+' '+Math.random().toString(16).slice(2,6);ls.set('dev',d)}return d})();
  // wake words: defaults by position, then what the household saved in its sheet script, then this browser's own choice
@@ -62,16 +66,16 @@ const VOICE=(()=>{
     const w=WAKE.match(t,words());
     // another person's AI word: that is their phone's to answer
     if(w&&w.who!=='kitchen'&&w.who!==S.who){if(fin&&st.awake){st.awake=0;draw()}continue}
-    if(!fin){if(w&&!(Date.now()<st.awake)){st.awake=Date.now()+8000;st.awakeFor=w.who;chime(w.who!=='kitchen');draw()}continue}
-    if(w){if(w.rest.length>1){st.awake=0;draw();go(w.who,w.rest)}else{st.awake=Date.now()+8000;st.awakeFor=w.who;draw()}}
-    else if(Date.now()<st.awake){const f=st.awakeFor;if(typeof window.klAddressed==='function'&&window.klAddressed(t,{who:f})===false)continue;st.awake=0;draw();go(f,t)}}};
-  r.onerror=e=>{if(e.error==='not-allowed'||e.error==='service-not-allowed'){set(false);HOOK.toast('The microphone is blocked for this page. Allow it in the address bar, then turn Hands-free on again.')}};
+    if(!fin){if(w&&!(Date.now()<st.awake&&!st.follow)){st.awake=Date.now()+8000;st.awakeFor=w.who;st.follow=false;st.held=null;st.asked=false;chime(w.who!=='kitchen');draw()}continue}
+    if(w){st.follow=false;st.held=null;st.asked=false;if(w.rest.length>1){st.awake=0;draw();go(w.who,w.rest)}else{st.awake=Date.now()+8000;st.awakeFor=w.who;draw()}}
+    else if(Date.now()<st.awake)gate(t,st.awakeFor)}};
+  r.onerror=e=>{if(e.error==='audio-capture'&&VID.clash())return;if(e.error==='not-allowed'||e.error==='service-not-allowed'){set(false);HOOK.toast('The microphone is blocked for this page. Allow it in the address bar, then turn Hands-free on again.')}};
   r.onend=()=>{if(st.rec!==r)return;if(st.on){st.retry=Math.min(st.retry+1,6);setTimeout(()=>{if(st.on&&st.rec===r)listen()},st.retry>3?2000:250)}};
   r.onstart=()=>{st.retry=0};
   try{r.start()}catch(e){}}
  let ac;function chime(ai){try{ac=ac||new AudioContext();const o=ac.createOscillator(),g=ac.createGain();o.type='sine';o.frequency.value=ai?660:880;g.gain.setValueAtTime(.0001,ac.currentTime);g.gain.exponentialRampToValueAtTime(.08,ac.currentTime+.02);g.gain.exponentialRampToValueAtTime(.0001,ac.currentTime+.25);o.connect(g).connect(ac.destination);o.start();o.stop(ac.currentTime+.3)}catch(e){}}
  function set(on){if(!SR){HOOK.toast('This browser cannot listen. Chrome or Edge can.');return}st.on=on;ls.set('hf',on);
-  if(on){listen();chime();say(`Hands-free is on. Say “Hey Kitchen”, then what you need${MODE==='sheet'&&S.chef?`, or “${sayWord(wordOf(S.who))}” to talk it through`:''}.`)}else{const r=st.rec;st.rec=null;try{r&&r.abort()}catch(e){}st.awake=0;stopTalk()}draw()}
+  VID.follow(on);if(on){listen();chime();say(`Hands-free is on. Say “Hey Kitchen”, then what you need${MODE==='sheet'&&S.chef?`, or “${sayWord(wordOf(S.who))}” to talk it through`:''}.`)}else{const r=st.rec;st.rec=null;try{r&&r.abort()}catch(e){}st.awake=0;stopTalk()}draw()}
  // ---- commands ----
  const NUM={one:1,two:2,three:3,four:4,five:5,six:6,seven:7,eight:8,nine:9,ten:10,twelve:12,fifteen:15,twenty:20,thirty:30};
  const STN=[[/pantry|grocer|order|shopping|unpack|cart/,'shop'],[/prep|counter|cutting board/,'prep'],[/stove|cook|kitchen dinner/,'cook'],[/fridge|freezer|thaw|pull/,'pull'],[/calendar|this week|week plan|the week/,'glance'],[/board|what changed|changes/,'changes'],[/table|recap/,'done']];
@@ -119,6 +123,24 @@ const VOICE=(()=>{
   const p=first(c.k,raw);
   if(c.once){if(!(await p)){S.say='The other phone has that one.';render();setTimeout(()=>load(),1500);return false}c.go();return true}
   HOLD=p;try{c.go()}finally{setTimeout(()=>{if(HOLD===p)HOLD=null},2500)}return true}
+ // ---- who was that said to? (the gate) ----
+ const YES=/^(yes|yeah|yep|yup|sure|correct|please|uh huh|it was|that was)\b/i,NO=/^(no|nope|nah|not you|never mind)\b/i;
+ const remember=(s,t)=>{st.recent.push({s,t:String(t).slice(0,300)});if(st.recent.length>6)st.recent.shift()};
+ async function addressed(text){const t=String(text||'').trim();if(!t)return'other';
+  if(cmd(t))return'assistant';
+  const first=t.toLowerCase().split(/[\s,.!?]+/)[0];if(NAMES.some(n=>n.toLowerCase()===first))return'other';
+  if(MODE!=='sheet'||!S.chef)return'unclear';
+  try{const j=await Promise.race([api({action:'addressed',text:t,recent:st.recent.slice(-6)}),nap(4000).then(()=>null)]);return j&&['assistant','other','unclear'].includes(j.addressee)?j.addressee:'unclear'}catch(e){return'unclear'}}
+ async function gate(t,f){
+  // after this phone's Chef answered, another person's voice is theirs to follow up on their own phone
+  if(st.follow&&f!=='kitchen'&&VID.enabled){const s=window.klSpeaker();if(s&&s!==S.who){st.awake=0;draw();return}}
+  if(st.held&&Date.now()-st.held.at<=6000){const h=st.held.t;if(YES.test(t)){st.held=null;st.awake=0;draw();return go(f,h)}if(NO.test(t)){st.held=null;st.awake=0;draw();return}}
+  if(!st.follow){st.awake=0;draw();return go(f,t)}            // right after a bare wake word: said to us
+  const a=await window.klAddressed(t,{who:f});
+  if(a==='assistant'){st.held=null;st.asked=false;st.awake=0;draw();return go(f,t)}
+  if(a==='unclear'&&!st.asked){st.asked=true;st.held={t,at:Date.now()};await say('That for me?',S.who);st.held&&(st.held.at=Date.now());st.awake=Date.now()+6000;draw();return}
+  if(a==='other'){st.held=null;remember('other',t)}}
+ window.klAddressed=(text,o)=>addressed(text,o);
  function run(raw,heard){
   const spk=typeof window.klSpeaker==='function'?window.klSpeaker():null;if(spk&&NAMES.includes(spk)&&spk!==S.who){S.who=spk;render()}
   if(heard){S.say='“'+esc(raw)+'”';render()}
@@ -133,14 +155,16 @@ const VOICE=(()=>{
    const tip=`Tip: you can just say “Hey Kitchen, ${clean(text)}”. Kitchen understands that, and it costs nothing.`;S.say=esc(tip);render();return say(tip,who)}
   if(MODE!=='sheet')return reply('Chef works with a connected household sheet that has an AI key. Hey Kitchen works without one.');
   if(!S.chef)return reply('Chef isn’t set up yet: the sheet script needs an AI key. Hey Kitchen still works.');
-  st.thinking=true;draw();let j;
+  st.thinking=true;draw();let j;remember('owner',text);
   try{j=await api({action:'chat',text,who,device:DEV,ctx:context()})}
   catch(e){st.thinking=false;draw();const m={ai_off:'Chef isn’t set up yet: the sheet script needs an AI key.',ai_cap:'Chef has reached today’s limit. Hey Kitchen still works.',busy:'Chef is busy. Try again in a moment.'}[e&&e.code];return reply(m||('Chef didn’t answer'+(e&&e.message?': '+e.message:'.')))}
   st.thinking=false;draw();
   if(j.dup)return;
   const acts=(j.actions||[]).map(a=>cmd(a)).filter(Boolean);
-  if(j.reply){S.say=esc(j.reply);render();await say(j.reply,who)}
-  for(const a of acts){if(a.k==='sleep')continue;a.go();await quiet()}}
+  if(j.reply){S.say=esc(j.reply);render();remember('assistant',j.reply);await say(j.reply,who)}
+  for(const a of acts){if(a.k==='sleep')continue;a.go();await quiet()}
+  // a few seconds to carry on without the wake word; the gate decides whether each line was meant for Chef
+  if(st.on&&!acts.some(a=>a.k==='sleep')){st.awake=Date.now()+8000;st.awakeFor=who;st.follow=true;st.asked=false;st.held=null;draw()}}
  // what the page shows right now, for Chef
  function context(){const m=cur().mode,lines=[`Page: ${({shop:'groceries and orders',prep:'prep day',cook:'cooking dinner',pull:'moving tomorrow’s meat to the fridge',glance:'the week',changes:'what changed',done:'the week is done'})[m]||m}.`,`Screen: ${title()}.`];
   if(D.batch)lines.push(`Batch: ${D.batch}, week of ${D.week}.`);
@@ -170,6 +194,8 @@ const VOICE=(()=>{
   ${NAMES.map(n=>`<label>${esc(n)}'s reply voice<span style="display:flex;gap:8px;margin-top:6px"><select data-vfor="${esc(n)}" style="flex:1;font:inherit;padding:8px;border-radius:12px;background:var(--bg);color:var(--ink);border:1px solid var(--edge)">${opt(n)}</select><button type="button" data-vtest="${esc(n)}">Test</button></span></label>`).join('')}
   <label style="display:flex;gap:10px;align-items:center"><input type="checkbox" id="v11" style="width:auto;margin:0" ${pref.provider==='eleven'?'checked':''} ${PROV.eleven.ok()?'':'disabled'}> Use ElevenLabs voices</label>
   <p class="sm mut" style="margin-top:-6px">${PROV.eleven.ok()?'Through your own sheet script, which holds the ElevenLabs key and a daily limit.':MODE==='sheet'?'Not set up yet: add an ElevenLabs key to your sheet script (see the agents page).':'Only on a connected household sheet.'}</p>
+  <div id="vidsec">${VID.section()}</div>
+  <p class="sm mut">For a few seconds after Chef answers, you can carry on without the wake word. To check that a line was meant for Chef and not for someone in the room, the phone sends it and the last few lines to your sheet script, which asks a small AI model. Nothing from that check is saved.</p>
   <div class="ctl"><button value="ok" class="pri">Done</button></div></form>`;
   d.querySelectorAll('[data-vfor]').forEach(s=>s.onchange=()=>{pref['b:'+s.dataset.vfor]=s.value;save()});
   d.querySelectorAll('[data-vtest]').forEach(x=>x.onclick=()=>say(`Hi ${x.dataset.vtest}, this is how I sound.`,x.dataset.vtest));
@@ -177,7 +203,8 @@ const VOICE=(()=>{
    const all=Object.assign({},words(),{[n]:w});const dup=NAMES.find(o=>o!==n&&WAKE.norm(all[o])===w);if(dup){HOOK.toast(`${dup} already uses “${w}”. Pick another word.`);x.value=wordOf(n);return}
    if(MODE==='sheet'){try{const j=await api({action:'setWake',words:all});S.wake=j.wake||all;if(pref.wake){delete pref.wake;save()}HOOK.toast('Saved for both phones')}catch(e){pref.wake=all;save();HOOK.toast('Saved on this phone only: '+(e.message||'the sheet did not answer'))}}
    else{pref.wake=all;save()}});
+  VID.bind(d,{get on(){return st.on},pause(){const r=st.rec;st.rec=null;try{r&&r.abort()}catch(e){}VID.follow(false)},resume(){if(st.on){VID.follow(true);listen()}}});
   const e=d.querySelector('#v11');e.onchange=()=>{pref.provider=e.checked?'eleven':'browser';save();st.warned=false};
   d.showModal()}
  if(canTalk)speechSynthesis.onvoiceschanged=()=>{};
- return{ui,run,say,set,chef,cmd,words,get on(){return st.on},wake(){st.awake=Date.now()+8000;chime();draw()},resume(){if(ls.get('hf',false)&&SR){st.on=true;listen();draw()}}}})();
+ return{ui,run,say,set,chef,cmd,words,get on(){return st.on},wake(){st.awake=Date.now()+8000;chime();draw()},resume(){if(ls.get('hf',false)&&SR){st.on=true;listen();VID.follow(true);draw()}}}})();

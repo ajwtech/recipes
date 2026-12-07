@@ -1,4 +1,4 @@
--- Household meal plan: Supabase schema 1.1.0 (spec 1.3.0).
+-- Household meal plan: Supabase schema 1.1.0 (spec 1.4.0).
 -- Mirrors the plan sheet's tabs (Dinners, Prep day, Groceries) as tables,
 -- with households and members so each household sees only its own rows.
 -- Explained at https://ajwtech.github.io/recipes/agents/#supabase
@@ -222,6 +222,6 @@ alter table public.plan_meta enable row level security;
 create policy "signed-in users read versions" on public.plan_meta
   for select using (auth.uid() is not null);
 insert into public.plan_meta(key, value) values
-  ('spec_version',   '1.3.0'),
+  ('spec_version',   '1.4.0'),
   ('schema_version', '1.1.0'),
   ('local_changes',  'None');
