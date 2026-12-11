@@ -1,0 +1,97 @@
+{
+ "name": "Pretzel Chicken Scaloppine",
+ "servings": 3,
+ "method": "Air fryer and sheet pan",
+ "adapted": "https://www.homechef.com/meals/pretzel-chicken-scaloppine-a02910dc-4916-41d8-832e-56e7197eae63",
+ "description": "Pretzel-and-panko crusted chicken cutlets with honey butter, cheesy Asiago potatoes and roasted Brussels sprouts. The cutlets are breaded raw on prep day and air-fried at dinner instead of shallow-fried in oil.",
+ "ingredients": [
+  {
+   "line": "510 g (18 oz, about 3) Wellsley Farms boneless skinless chicken breasts",
+   "track": "510 g (18 oz, about 3) raw boneless skinless chicken breasts",
+   "food": "chicken",
+   "g": 510
+  },
+  {
+   "line": "43 g (1 1/2 oz) hard salted pretzels, finely crushed",
+   "food": "pretzels",
+   "g": 43
+  },
+  {
+   "line": "57 g (1 cup) plain panko bread crumbs",
+   "food": "panko",
+   "g": 57
+  },
+  {
+   "line": "1 g (1/4 tsp) ground black pepper",
+   "track": "1 g (1/4 tsp) black pepper"
+  },
+  {
+   "line": "21 g (1 1/2 Tbsp) olive oil, divided",
+   "food": "oil",
+   "g": 21
+  },
+  {
+   "line": "Cooking spray"
+  },
+  {
+   "line": "640 g (3 medium) russet potatoes, peeled and thinly sliced",
+   "food": "potato",
+   "g": 640
+  },
+  {
+   "line": "255 g (9 oz) Brussels sprouts, trimmed and halved",
+   "food": "brussels",
+   "g": 255
+  },
+  {
+   "line": "4 g (3/4 tsp) salt, divided",
+   "food": "salt",
+   "g": 4
+  },
+  {
+   "line": "43 g (1/2 cup) shredded Asiago cheese",
+   "food": "asiago",
+   "g": 43
+  },
+  {
+   "line": "43 g (3 Tbsp) Great Value Sweet Cream Salted Butter, softened",
+   "track": "43 g (3 Tbsp) Land O Lakes Salted Butter, softened",
+   "food": "butter",
+   "g": 43
+  },
+  {
+   "line": "32 g (1 1/2 Tbsp) honey",
+   "food": "honey",
+   "g": 32
+  },
+  {
+   "line": "3 g (1 Tbsp) chopped chives",
+   "food": "chives",
+   "g": 3
+  }
+ ],
+ "ahead": [
+  "Pound the chicken to 6 mm (1/4 in) thick between sheets of plastic wrap, cutting it into 3 cutlets. Mix the crushed pretzels and panko on a plate. Brush the cutlets on both sides with 7 g (1 1/2 tsp) oil, season with the pepper and press them into the crumbs on both sides. Lay them flat in a gallon bag with parchment between them, seal and freeze flat. Thaw in the fridge overnight before cooking.",
+  "Microwave the potato slices covered with 30 g (2 Tbsp) water for 5 to 6 minutes, until just tender. Drain, toss with 7 g (1 1/2 tsp) oil and 3 g (1/2 tsp) salt, cool and refrigerate. Toss the sprouts with 7 g (1 1/2 tsp) oil and the rest of the salt; bag and refrigerate.",
+  "Mix the softened butter and honey into a small container. Bag the Asiago and the chives. Refrigerate."
+ ],
+ "equipment": [
+  "Air fryer",
+  "Sheet pan lined with foil",
+  "Tongs",
+  "Instant-read thermometer",
+  "Microwave and a microwave-safe bowl (only for a boost pack)"
+ ],
+ "dinner": [
+  "Heat the oven to 220 °C / 425 °F and set the honey butter out to soften. Spray the lined sheet pan, spread the potatoes on one half and the sprouts on the other, and roast 12 minutes. Sprinkle the Asiago over the potatoes and roast 6 to 8 minutes more, until the cheese is golden and the sprouts are tender.",
+  "Meanwhile, spray the cutlets lightly with cooking spray and lay them in the air fryer basket with tongs, in one layer (two rounds if they don't fit). Air fry at 200 °C / 400 °F for 10 to 12 minutes, flipping halfway, until golden and cooked through (74 °C / 165 °F).",
+  "Plate the chicken topped with the honey butter, with the potatoes and sprouts. Scatter the chives over the potatoes."
+ ],
+ "boost": {
+  "name": "Turkey boost pack",
+  "line": "80 g (2/3 cup) cooked Farm to Family by Butterball 93% Lean Ground Turkey, from 113 g (4 oz) raw",
+  "food": "turkey",
+  "g": 113,
+  "how": "Made on prep day and frozen in single packs. Microwave a pack from frozen 60 to 90 seconds, stirring once, and stir it into one plate."
+ }
+}

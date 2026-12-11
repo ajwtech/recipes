@@ -1,0 +1,95 @@
+{
+ "name": "Beef & Broccoli Stir-Fry",
+ "servings": 3,
+ "method": "Skillet",
+ "adapted": "https://www.homechef.com/meals/beef-and-broccoli-stir-fry-73c175e9-3a3d-4b43-b3c2-a61e506a76af",
+ "description": "Seared sirloin strips with broccoli and carrots in a glossy garlic sesame sauce, served over rice. The steak, vegetables and sauce are ready in the fridge; dinner is one skillet and a rice pouch.",
+ "ingredients": [
+  {
+   "line": "425 g (15 oz) sirloin steak, sliced into thin strips",
+   "food": "sirloin",
+   "g": 425
+  },
+  {
+   "line": "9 g (1 Tbsp) garlic pepper seasoning, such as McCormick, divided"
+  },
+  {
+   "line": "3 g (1 1/2 tsp) ground black pepper"
+  },
+  {
+   "line": "20 g (4 1/2 tsp) olive oil, divided",
+   "food": "oil",
+   "g": 20
+  },
+  {
+   "line": "340 g (12 oz) broccoli florets, bite-size",
+   "food": "broccoli",
+   "g": 340
+  },
+  {
+   "line": "170 g (6 oz, about 2 medium) carrots, thinly sliced on an angle",
+   "food": "carrot",
+   "g": 170
+  },
+  {
+   "line": "128 g (1/2 cup) Iron Chef Sesame Garlic Sauce & Glaze",
+   "food": "garlicsesame",
+   "g": 128
+  },
+  {
+   "line": "8 g (1 Tbsp) cornstarch",
+   "food": "cornstarch",
+   "g": 8
+  },
+  {
+   "line": "32 g (1 1/2 Tbsp) honey",
+   "food": "honey",
+   "g": 32
+  },
+  {
+   "line": "18 g (1 Tbsp) low-sodium soy sauce, such as Kikkoman Less Sodium",
+   "food": "soysauce_ls",
+   "g": 18
+  },
+  {
+   "line": "180 g (3/4 cup) water, for the sauce"
+  },
+  {
+   "line": "90 g (6 Tbsp) water, for the vegetables"
+  },
+  {
+   "line": "340 g (12 oz, about 1 1/2 pouches) microwave white rice, such as Ben's Original Ready Rice Jasmine (8.5 oz pouches), heated at dinner",
+   "track": "340 g (2 cups) cooked white rice",
+   "food": "rice_cooked",
+   "g": 340
+  },
+  {
+   "line": "4 g (1 1/2 tsp) sesame seeds"
+  }
+ ],
+ "ahead": [
+  "Toss the steak strips with 5 g (1 tsp) oil, half the garlic pepper and the black pepper. Seal flat in a bag and refrigerate; raw steak keeps 3 to 5 days.",
+  "Sauce: whisk the garlic sesame sauce, cornstarch, honey, soy sauce and 180 g (3/4 cup) water in a jar. Refrigerate.",
+  "Bag the broccoli and carrots together with the rest of the garlic pepper. Put the sesame seeds in a small bag. The rice pouches stay in the pantry."
+ ],
+ "equipment": [
+  "Large nonstick skillet with a lid, 30 cm (12 in)",
+  "Spatula or wooden spoon",
+  "A plate for the cooked steak",
+  "Microwave (rice pouches)",
+  "Instant-read thermometer",
+  "Microwave and a microwave-safe bowl (only for a boost pack)"
+ ],
+ "dinner": [
+  "Heat 5 g (1 tsp) oil in the skillet over medium-high. Tip in the steak from the bag and sear 4 to 6 minutes, stirring once it browns, until no pink is left (63 °C / 145 °F). Move to a plate.",
+  "Same pan: add 10 g (2 tsp) oil, the vegetables and 90 g (6 Tbsp) water. Cover and cook 6 to 8 minutes, stirring once, until tender. Meanwhile, heat the rice pouches in the microwave as the package says.",
+  "Return the steak, shake the sauce jar and pour it in. Simmer, stirring, 2 to 3 minutes until thick and glossy. Serve over the rice with the sesame seeds."
+ ],
+ "boost": {
+  "name": "Turkey boost pack",
+  "line": "80 g (2/3 cup) cooked Farm to Family by Butterball 93% Lean Ground Turkey, from 113 g (4 oz) raw",
+  "food": "turkey",
+  "g": 113,
+  "how": "Made on prep day and frozen in single packs. Microwave a pack from frozen 60 to 90 seconds, stirring once, and stir it into one plate."
+ }
+}

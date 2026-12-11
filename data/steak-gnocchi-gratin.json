@@ -1,0 +1,92 @@
+{
+ "name": "Steak Gnocchi Gratin with Mushrooms",
+ "servings": 3,
+ "method": "Skillet",
+ "adapted": "https://www.homechef.com/meals/steak-gnocchi-gratin-afd08f52-f08c-4a75-af0c-7b64c02c1aa1",
+ "description": "Crispy pan-browned gnocchi and seared steak with mushrooms in a creamy mozzarella and dill sauce. The sauce and vegetables are made ahead; the gnocchi browns at dinner so it stays crisp.",
+ "ingredients": [
+  {
+   "line": "425 g (15 oz) sirloin steak strips",
+   "track": "425 g (15 oz) raw beef top sirloin, strips",
+   "food": "sirloin",
+   "g": 425
+  },
+  {
+   "line": "1 g (1/2 tsp) Great Value Garlic Powder",
+   "track": "1 g (1/2 tsp) garlic powder",
+   "food": "gpowder",
+   "g": 1
+  },
+  {
+   "line": "1 g (1/2 tsp) ground black pepper, divided",
+   "track": "1 g (1/2 tsp) black pepper"
+  },
+  {
+   "line": "23 g (5 tsp) olive oil, divided",
+   "food": "oil",
+   "g": 23
+  },
+  {
+   "line": "510 g (18 oz) shelf-stable potato gnocchi",
+   "food": "gnocchi",
+   "g": 510
+  },
+  {
+   "line": "170 g (6 oz, about 2 1/2 cups) sliced cremini mushrooms",
+   "food": "mushroom",
+   "g": 170
+  },
+  {
+   "line": "30 g (3) green onions, thinly sliced, whites and tops kept apart",
+   "food": "greenonion",
+   "g": 30
+  },
+  {
+   "line": "1 g (pinch) salt"
+  },
+  {
+   "line": "120 g (1/2 cup) low-sodium beef broth",
+   "food": "beefbroth_ls",
+   "g": 120
+  },
+  {
+   "line": "43 g (3 Tbsp) Great Value Original Cream Cheese",
+   "track": "43 g (3 Tbsp) Philadelphia Original Cream Cheese",
+   "food": "ccheese",
+   "g": 43
+  },
+  {
+   "line": "85 g (3/4 cup) shredded low-moisture part-skim mozzarella",
+   "food": "mozz",
+   "g": 85
+  },
+  {
+   "line": "0.5 g (1/2 tsp) dried dill"
+  }
+ ],
+ "ahead": [
+  "Toss the steak with the garlic powder, a pinch of pepper and 9 g (2 tsp) oil. Seal in a bag and refrigerate; raw steak keeps 3 to 5 days in the fridge.",
+  "Bag the mushrooms with the green onion whites and the salt. Bag the green onion tops separately.",
+  "Sauce: bring the broth to a simmer, stir in the cream cheese until smooth, then the dill and mozzarella until melted and thick. Add the rest of the pepper. Cool and refrigerate in a jar. Leave the gnocchi in its package."
+ ],
+ "equipment": [
+  "Large skillet, 30 cm (12 in)",
+  "Tongs",
+  "Spatula or wooden spoon",
+  "A plate for the gnocchi",
+  "Instant-read thermometer",
+  "Microwave and a microwave-safe bowl (only for a boost pack)"
+ ],
+ "dinner": [
+  "Heat 14 g (1 Tbsp) oil in a skillet over medium-high. Add the gnocchi and brown 5 to 7 minutes, stirring now and then, until golden. Move to a plate.",
+  "Same pan: tip in the steak and sear 2 to 3 minutes until it starts to brown. Add the mushroom bag and cook 3 to 5 minutes until the mushrooms are tender and the steak reaches 63 °C / 145 °F.",
+  "Turn to low. Add the sauce and the gnocchi and stir 1 to 2 minutes until hot and coated (a splash of water if thick). Top with the green onion tops."
+ ],
+ "boost": {
+  "name": "Turkey boost pack",
+  "line": "80 g (2/3 cup) cooked Farm to Family by Butterball 93% Lean Ground Turkey, from 113 g (4 oz) raw",
+  "food": "turkey",
+  "g": 113,
+  "how": "Made on prep day and frozen in single packs. Microwave a pack from frozen 60 to 90 seconds, stirring once, and stir it into one plate."
+ }
+}

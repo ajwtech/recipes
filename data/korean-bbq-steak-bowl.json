@@ -1,0 +1,104 @@
+{
+ "name": "Korean BBQ Steak Bowl",
+ "servings": 3,
+ "method": "Skillet",
+ "adapted": "https://www.homechef.com/meals/korean-bbq-steak-bowl-family",
+ "description": "Seared top round steak sliced over rice with soy-glazed carrots and broccoli, finished with a sweet Korean BBQ and teriyaki sauce and green onions.",
+ "ingredients": [
+  {
+   "line": "425 g (15 oz) beef top round steaks",
+   "food": "topround",
+   "g": 425
+  },
+  {
+   "line": "1.5 g (1/2 tsp) Great Value Garlic Powder",
+   "track": "1.5 g (1/2 tsp) garlic powder",
+   "food": "gpowder",
+   "g": 1.5
+  },
+  {
+   "line": "3 g (1/2 tsp) salt, divided",
+   "food": "salt",
+   "g": 3
+  },
+  {
+   "line": "0.5 g (1/4 tsp) ground black pepper"
+  },
+  {
+   "line": "14 g (1 Tbsp) olive oil, divided",
+   "food": "oil",
+   "g": 14
+  },
+  {
+   "line": "255 g (9 oz) coin-cut carrots",
+   "food": "carrot",
+   "g": 255
+  },
+  {
+   "line": "128 g (4.5 oz) broccoli florets, bite-size",
+   "food": "broccoli",
+   "g": 128
+  },
+  {
+   "line": "2 g (3/4 tsp) onion powder (in place of Home Chef's umami seasoning)"
+  },
+  {
+   "line": "6 g (1 tsp) low-sodium soy sauce, such as Kikkoman Less Sodium",
+   "food": "soysauce_ls",
+   "g": 6
+  },
+  {
+   "line": "30 g (2) green onions, thinly sliced on an angle, white and green parts kept apart",
+   "food": "greenonion",
+   "g": 30
+  },
+  {
+   "line": "54 g (3 Tbsp) Kikkoman Teriyaki Baste & Glaze",
+   "food": "teriglaze",
+   "g": 54
+  },
+  {
+   "line": "57 g (3 Tbsp) Bibigo Korean BBQ Sauce, Original",
+   "food": "kbbq",
+   "g": 57
+  },
+  {
+   "line": "8 g (1 1/2 tsp) water, for the sauce"
+  },
+  {
+   "line": "45 g (3 Tbsp) water, for the vegetables"
+  },
+  {
+   "line": "340 g (12 oz, about 1 1/2 pouches) microwave white rice, such as Ben's Original Ready Rice Jasmine (8.5 oz pouches), heated at dinner",
+   "track": "340 g (2 cups) cooked white rice",
+   "food": "rice_cooked",
+   "g": 340
+  }
+ ],
+ "ahead": [
+  "Pat the steaks dry and rub with 5 g (1 tsp) oil, the garlic powder, 1.5 g (1/4 tsp) salt and the pepper. Seal in a bag and refrigerate; raw steak keeps 3 to 5 days.",
+  "Bag the carrots and broccoli together. Put the green onion whites and tops in separate small bags.",
+  "Sauce jar: teriyaki glaze, Korean BBQ sauce and 8 g (1 1/2 tsp) water. Refrigerate."
+ ],
+ "equipment": [
+  "Large nonstick skillet with a lid, 30 cm (12 in)",
+  "Tongs",
+  "Cutting board and knife, for slicing the steak",
+  "Spatula or wooden spoon",
+  "Microwave (rice pouches)",
+  "Instant-read thermometer",
+  "Microwave and a microwave-safe bowl (only for a boost pack)"
+ ],
+ "dinner": [
+  "Heat 5 g (1 tsp) oil in the skillet over medium. Lay in the steaks from the bag with tongs and cook 3 to 5 minutes per side (63 °C / 145 °F). Move to a cutting board and rest 3 minutes.",
+  "Same pan, medium-high: add 5 g (1 tsp) oil, the vegetables, the onion powder, the rest of the salt and 45 g (3 Tbsp) water. Cover and cook 5 to 7 minutes until tender and the water is nearly gone. Stir in the green onion whites and soy sauce for 1 minute. Meanwhile, heat the rice pouches.",
+  "Slice the steak across the grain. Serve over the rice with the vegetables, spoon on the sauce and top with the green onion tops."
+ ],
+ "boost": {
+  "name": "Turkey boost pack",
+  "line": "80 g (2/3 cup) cooked Farm to Family by Butterball 93% Lean Ground Turkey, from 113 g (4 oz) raw",
+  "food": "turkey",
+  "g": 113,
+  "how": "Made on prep day and frozen in single packs. Microwave a pack from frozen 60 to 90 seconds, stirring once, and stir it into one plate."
+ }
+}

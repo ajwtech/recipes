@@ -1,0 +1,98 @@
+{
+ "name": "Balsamic Creme Chicken",
+ "servings": 3,
+ "method": "Skillet",
+ "adapted": "https://www.homechef.com/meals/balsamic-creme-chicken",
+ "description": "Seared chicken breasts over penne and butternut squash in a cheddar ranch cream sauce, drizzled with a balsamic Greek yogurt crema. The squash, sauce and crema are made ahead; the penne and chicken cook at dinner.",
+ "ingredients": [
+  {
+   "line": "425 g (15 oz) Wellsley Farms boneless skinless chicken breasts, halved through the middle if thicker than 2 cm (3/4 in)",
+   "track": "425 g (15 oz) raw boneless skinless chicken breast, halved through the middle if thicker than 2 cm (3/4 in)",
+   "food": "chicken",
+   "g": 425
+  },
+  {
+   "line": "2 g (3/4 tsp) poultry seasoning"
+  },
+  {
+   "line": "1.5 g (1/4 tsp) salt",
+   "food": "salt",
+   "g": 1.5
+  },
+  {
+   "line": "0.5 g (1/4 tsp) ground black pepper",
+   "track": "0.5 g (1/4 tsp) black pepper"
+  },
+  {
+   "line": "9 g (2 tsp) olive oil",
+   "food": "oil",
+   "g": 9
+  },
+  {
+   "line": "170 g (6 oz) Rao's Homemade Penne Rigate, dry",
+   "food": "penne",
+   "g": 170
+  },
+  {
+   "line": "170 g (6 oz, about 1 1/3 cups) butternut squash, cubed 2 cm (3/4 in)",
+   "food": "squash",
+   "g": 170
+  },
+  {
+   "line": "120 g (1/2 cup) Wellsley Farms Heavy Whipping Cream",
+   "track": "120 g (1/2 cup) heavy whipping cream",
+   "food": "cream",
+   "g": 120
+  },
+  {
+   "line": "60 g (1/4 cup) Kettle & Fire Chicken Bone Broth",
+   "track": "60 g (1/4 cup) chicken bone broth",
+   "food": "bonebroth",
+   "g": 60
+  },
+  {
+   "line": "64 g (2 1/4 oz, about 2/3 cup) shredded sharp cheddar",
+   "food": "cheddar",
+   "g": 64
+  },
+  {
+   "line": "4 g (1 1/2 tsp) ranch seasoning mix (dry)"
+  },
+  {
+   "line": "21 g (1 1/2 Tbsp) plain nonfat Greek yogurt",
+   "food": "greekyog",
+   "g": 21
+  },
+  {
+   "line": "21 g (1 1/2 Tbsp) bottled balsamic vinaigrette",
+   "food": "balvin",
+   "g": 21
+  }
+ ],
+ "ahead": [
+  "Season the chicken with the poultry seasoning, salt and pepper. Seal in a bag in one layer and freeze; thaw in the fridge overnight before cooking.",
+  "Microwave the squash in a covered bowl 4 to 6 minutes until tender. Cool and refrigerate.",
+  "Sauce: mix the cream, broth, cheddar and ranch seasoning in a container and refrigerate. Crema: stir the yogurt, vinaigrette and 5 g (1 tsp) water in a small jar. Weigh the penne into a bag."
+ ],
+ "equipment": [
+  "Large pot and a colander, for the pasta",
+  "Large skillet, 30 cm (12 in)",
+  "Tongs",
+  "A plate for the cooked chicken",
+  "Spatula or wooden spoon",
+  "Instant-read thermometer",
+  "Microwave and a microwave-safe bowl (only for a boost pack)"
+ ],
+ "dinner": [
+  "Bring a large pot of salted water to a boil and cook the penne for the time on the box. Drain.",
+  "While it cooks, heat the oil in a skillet over medium-high. Lay in the chicken with tongs and sear 5 to 7 minutes per side until cooked through (74 °C / 165 °F). Move to a plate.",
+  "Same pan over medium: add the sauce and squash and stir until it simmers and the cheese melts, 2 to 3 minutes. Stir in the penne until hot. Slice the chicken over the pasta and drizzle with the crema."
+ ],
+ "boost": {
+  "name": "Turkey boost pack",
+  "line": "80 g (2/3 cup) cooked Farm to Family by Butterball 93% Lean Ground Turkey, from 113 g (4 oz) raw",
+  "food": "turkey",
+  "g": 113,
+  "how": "Made on prep day and frozen in single packs. Microwave a pack from frozen 60 to 90 seconds, stirring once, and stir it into one plate."
+ }
+}

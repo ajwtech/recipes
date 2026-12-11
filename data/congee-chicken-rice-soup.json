@@ -1,0 +1,107 @@
+{
+ "name": "Congee-Inspired Chicken & Rice Soup",
+ "servings": 3,
+ "method": "Pressure cooker",
+ "adapted": "https://www.homechef.com/meals/congee-inspired-chicken-and-rice-soup",
+ "description": "A thick, gingery chicken and rice soup with spinach, lime and green onions. The chicken is seared on Sauté, then pressure-cooked with the rice and broth and shredded back in.",
+ "ingredients": [
+  {
+   "line": "510 g (18 oz) Wellsley Farms boneless skinless chicken breasts, left whole",
+   "track": "510 g (18 oz) raw boneless skinless chicken breast, left whole",
+   "food": "chicken",
+   "g": 510
+  },
+  {
+   "line": "1.5 g (1/2 tsp) Great Value Garlic Powder",
+   "track": "1.5 g (1/2 tsp) garlic powder",
+   "food": "gpowder",
+   "g": 1.5
+  },
+  {
+   "line": "0.5 g (1/4 tsp) red pepper flakes"
+  },
+  {
+   "line": "1 g (1/2 tsp) ground ginger"
+  },
+  {
+   "line": "27 g (2 Tbsp) olive oil, divided",
+   "food": "oil",
+   "g": 27
+  },
+  {
+   "line": "230 g (1 1/4 cups) jasmine rice, dry",
+   "food": "jrice",
+   "g": 230
+  },
+  {
+   "line": "15 g (1 Tbsp) Great Value Minced Garlic in Water",
+   "track": "15 g (1 Tbsp) minced garlic",
+   "food": "garlic",
+   "g": 15
+  },
+  {
+   "line": "15 g (1 Tbsp) jarred minced ginger",
+   "food": "ginger",
+   "g": 15
+  },
+  {
+   "line": "45 g (3) green onions, sliced on an angle, white and green parts kept apart",
+   "food": "greenonion",
+   "g": 45
+  },
+  {
+   "line": "960 g (4 cups) Kettle & Fire Chicken Bone Broth",
+   "track": "960 g (4 cups) chicken bone broth",
+   "food": "bonebroth",
+   "g": 960
+  },
+  {
+   "line": "660 g (2 3/4 cups) water"
+  },
+  {
+   "line": "18 g (1 Tbsp) low-sodium soy sauce, such as Kikkoman Less Sodium",
+   "food": "soysauce_ls",
+   "g": 18
+  },
+  {
+   "line": "3 g (1/2 tsp) salt",
+   "food": "salt",
+   "g": 3
+  },
+  {
+   "line": "85 g (3 oz, about 3 cups) baby spinach, chopped",
+   "food": "spinach",
+   "g": 85
+  },
+  {
+   "line": "1 lime: 8 g (1 1/2 tsp) juice, the rest in wedges"
+  }
+ ],
+ "ahead": [
+  "Season the chicken with the garlic powder, pepper flakes, ground ginger and 9 g (2 tsp) oil. Seal in a bag in one layer and freeze; thaw in the fridge overnight before cooking.",
+  "Weigh the rice into a bag. In a small container: the minced garlic, minced ginger, green onion whites and soy sauce. Refrigerate.",
+  "Bag the chopped spinach and the green onion tops. Keep the lime whole. Nothing is cooked ahead."
+ ],
+ "equipment": [
+  "Pressure cooker with a Sauté setting (6 qt or larger)",
+  "Tongs",
+  "A plate for the chicken",
+  "Wooden spoon",
+  "Two forks, for shredding",
+  "Ladle",
+  "Instant-read thermometer",
+  "Microwave and a microwave-safe bowl (only for a boost pack)"
+ ],
+ "dinner": [
+  "Pressure cooker on Sauté with 9 g (2 tsp) oil. Lay in the chicken from the bag with tongs and sear 3 to 4 minutes per side until browned. Move to a plate.",
+  "Add 9 g (2 tsp) oil, the garlic-ginger container and the rice; stir 1 minute. Pour in the broth, water and salt and scrape the bottom clean. Set the chicken on top, seal, and cook on high pressure 15 minutes. Let the pressure drop on its own 10 minutes, then vent.",
+  "Lift out the chicken (74 °C / 165 °F) and shred it with two forks. Stir it back in with the spinach and the lime juice until the spinach wilts; thin with water if needed. Top with the green onion tops and lime wedges."
+ ],
+ "boost": {
+  "name": "Turkey boost pack",
+  "line": "80 g (2/3 cup) cooked Farm to Family by Butterball 93% Lean Ground Turkey, from 113 g (4 oz) raw",
+  "food": "turkey",
+  "g": 113,
+  "how": "Made on prep day and frozen in single packs. Microwave a pack from frozen 60 to 90 seconds, stirring once, and stir it into one plate."
+ }
+}

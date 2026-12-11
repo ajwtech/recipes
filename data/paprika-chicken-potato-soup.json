@@ -1,0 +1,111 @@
+{
+ "name": "Paprika Chicken & Potato Soup",
+ "servings": 3,
+ "method": "Soup pot",
+ "adapted": "https://www.homechef.com/meals/paprika-chicken-and-potato-soup",
+ "description": "A creamy potato and mushroom soup with seared smoky paprika chicken, topped with bacon, green onions and a Greek yogurt crema. The soup base is made ahead without the meat; the chicken is seared in the pot at dinner.",
+ "ingredients": [
+  {
+   "line": "425 g (15 oz) Wellsley Farms boneless skinless chicken breast, diced 2 cm (3/4 in)",
+   "track": "425 g (15 oz) raw boneless skinless chicken breast, diced 2 cm (3/4 in)",
+   "food": "chicken",
+   "g": 425
+  },
+  {
+   "line": "10 g (2 tsp) Great Value Minced Garlic in Water, divided",
+   "track": "10 g (2 tsp) minced garlic, divided",
+   "food": "garlic",
+   "g": 10
+  },
+  {
+   "line": "2 g (3/4 tsp) smoked paprika"
+  },
+  {
+   "line": "3 g (1/2 tsp) salt",
+   "food": "salt",
+   "g": 3
+  },
+  {
+   "line": "1 g (1/2 tsp) ground black pepper",
+   "track": "1 g (1/2 tsp) black pepper"
+  },
+  {
+   "line": "14 g (1 Tbsp) olive oil",
+   "food": "oil",
+   "g": 14
+  },
+  {
+   "line": "340 g (12 oz, about 1 1/2 medium) russet potatoes, diced 1.5 cm (1/2 in)",
+   "food": "potato",
+   "g": 340
+  },
+  {
+   "line": "255 g (9 oz) cremini mushrooms, sliced",
+   "food": "mushroom",
+   "g": 255
+  },
+  {
+   "line": "45 g (3) green onions, sliced, whites and greens kept apart",
+   "food": "greenonion",
+   "g": 45
+  },
+  {
+   "line": "14 g (1 Tbsp) Great Value Sweet Cream Salted Butter",
+   "track": "14 g (1 Tbsp) Land O Lakes Salted Butter",
+   "food": "butter",
+   "g": 14
+  },
+  {
+   "line": "10 g (4 tsp) all-purpose flour",
+   "food": "flour",
+   "g": 10
+  },
+  {
+   "line": "120 g (1/2 cup) Wellsley Farms Heavy Whipping Cream",
+   "track": "120 g (1/2 cup) heavy whipping cream",
+   "food": "cream",
+   "g": 120
+  },
+  {
+   "line": "360 g (1 1/2 cups) Kettle & Fire Chicken Bone Broth",
+   "track": "360 g (1 1/2 cups) chicken bone broth",
+   "food": "bonebroth",
+   "g": 360
+  },
+  {
+   "line": "21 g (3/4 oz, about 3 Tbsp) Hormel Real Bacon Bits",
+   "food": "bacon",
+   "g": 21
+  },
+  {
+   "line": "43 g (3 Tbsp) plain nonfat Greek yogurt",
+   "food": "greekyog",
+   "g": 43
+  }
+ ],
+ "ahead": [
+  "Toss the chicken with 5 g (1 tsp) garlic, the paprika, salt and pepper. Seal flat in a bag and freeze; thaw in the fridge overnight before cooking.",
+  "Microwave the potatoes in a covered bowl 4 to 6 minutes until tender. In the soup pot, toast the bacon bits in the dry pot 1 to 2 minutes; cool and bag them.",
+  "Soup base: melt the butter in the pot over medium-high. Cook the mushrooms and green onion whites 4 to 6 minutes until browned, adding the rest of the garlic for the last minute. Stir in the flour until no dry flour is left. Add the potatoes, cream, broth and 240 g (1 cup) water; simmer 3 to 4 minutes until slightly thick. Cool and refrigerate.",
+  "Crema: stir the yogurt with 15 g (1 Tbsp) water in a small jar and refrigerate. Bag the green onion greens."
+ ],
+ "equipment": [
+  "Soup pot, or a pressure cooker on Sauté",
+  "Tongs or a wooden spoon",
+  "Ladle",
+  "Instant-read thermometer",
+  "Microwave and a microwave-safe bowl (only for a boost pack)"
+ ],
+ "dinner": [
+  "Heat the oil in the pot over medium-high (or the pressure cooker on Sauté). Tip in the chicken and sear 5 to 7 minutes, stirring once golden, until cooked through (74 °C / 165 °F).",
+  "Add the soup base and 60 g (1/4 cup) water; simmer, stirring, 5 to 8 minutes until hot. Thin with a little more water if it is too thick, and salt to taste.",
+  "Top bowls with the bacon, crema and green onion greens."
+ ],
+ "boost": {
+  "name": "Turkey boost pack",
+  "line": "80 g (2/3 cup) cooked Farm to Family by Butterball 93% Lean Ground Turkey, from 113 g (4 oz) raw",
+  "food": "turkey",
+  "g": 113,
+  "how": "Made on prep day and frozen in single packs. Microwave a pack from frozen 60 to 90 seconds, stirring once, and stir it into one plate."
+ }
+}

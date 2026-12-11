@@ -1,0 +1,126 @@
+{
+ "name": "Chicken Yum Yum Bowl",
+ "servings": 3,
+ "method": "Skillet",
+ "adapted": "https://www.homechef.com/meals/chicken-yum-yum-bowl",
+ "description": "Crispy cornstarch-coated chicken with broccoli and carrots in a sweet orange-soy glaze, over buttered rice with shredded cabbage and a creamy-sweet yum yum sauce. Everything but the sear and the rice is made ahead.",
+ "ingredients": [
+  {
+   "line": "425 g (15 oz) Wellsley Farms boneless skinless chicken breasts, diced 2 cm (3/4 in)",
+   "track": "425 g (15 oz) raw boneless skinless chicken breast, diced 2 cm (3/4 in)",
+   "food": "chicken",
+   "g": 425
+  },
+  {
+   "line": "24 g (3 Tbsp) cornstarch",
+   "food": "cornstarch",
+   "g": 24
+  },
+  {
+   "line": "1.5 g (1/4 tsp) salt",
+   "food": "salt",
+   "g": 1.5
+  },
+  {
+   "line": "0.5 g (1/8 tsp) ground black pepper"
+  },
+  {
+   "line": "14 g (1 Tbsp) olive oil",
+   "food": "oil",
+   "g": 14
+  },
+  {
+   "line": "115 g (4 oz) broccoli florets, bite-size",
+   "food": "broccoli",
+   "g": 115
+  },
+  {
+   "line": "60 g (1 small) carrot, thinly sliced",
+   "food": "carrot",
+   "g": 60
+  },
+  {
+   "line": "30 g (2) green onions, sliced, white and green parts kept apart",
+   "food": "greenonion",
+   "g": 30
+  },
+  {
+   "line": "40 g (3 Tbsp) orange juice, from 1/2 navel orange",
+   "food": "orangejuice",
+   "g": 40
+  },
+  {
+   "line": "32 g (2 Tbsp) low-sodium soy sauce, such as Kikkoman Less Sodium",
+   "food": "soysauce_ls",
+   "g": 32
+  },
+  {
+   "line": "21 g (1 Tbsp) honey",
+   "food": "honey",
+   "g": 21
+  },
+  {
+   "line": "7 g (1 1/2 tsp) toasted sesame oil",
+   "food": "sesameoil",
+   "g": 7
+  },
+  {
+   "line": "32 g (2 Tbsp) Iron Chef Sesame Garlic Sauce & Glaze",
+   "food": "garlicsesame",
+   "g": 32
+  },
+  {
+   "line": "27 g (1 1/2 Tbsp) ketchup",
+   "food": "ketchup",
+   "g": 27
+  },
+  {
+   "line": "5 g (1 tsp) sambal oelek, optional, to taste"
+  },
+  {
+   "line": "70 g (1 cup) green cabbage, finely shredded",
+   "food": "cabbage",
+   "g": 70
+  },
+  {
+   "line": "340 g (12 oz, about 1 1/2 pouches) microwave white rice, such as Ben's Original Ready Rice Jasmine (8.5 oz pouches), heated at dinner",
+   "track": "340 g (2 cups) cooked white rice",
+   "food": "rice_cooked",
+   "g": 340
+  },
+  {
+   "line": "14 g (1 Tbsp) Great Value Sweet Cream Salted Butter",
+   "track": "14 g (1 Tbsp) Land O Lakes Salted Butter",
+   "food": "butter",
+   "g": 14
+  },
+  {
+   "line": "30 g (2 Tbsp) water, for the vegetables"
+  }
+ ],
+ "ahead": [
+  "Pat the chicken dry. Shake it in a bag with the salt, pepper and cornstarch until coated. Seal in one layer and freeze; thaw in the fridge overnight before cooking.",
+  "Bag the broccoli and carrot together. Put the green onion whites in a small bag, and the green onion tops with the cabbage in another.",
+  "Pan sauce jar: orange juice, soy sauce, honey and sesame oil (the honey and soy stand in for Home Chef's sweet thick soy sauce). Yum yum sauce jar: garlic sesame sauce, ketchup and sambal to taste. Refrigerate both."
+ ],
+ "equipment": [
+  "Large nonstick skillet, 30 cm (12 in)",
+  "Spatula or wooden spoon",
+  "Microwave-safe bowl with a cover or plate, for the vegetables",
+  "Microwave (rice pouches)",
+  "Instant-read thermometer",
+  "Microwave and a microwave-safe bowl (only for a boost pack)"
+ ],
+ "dinner": [
+  "Heat the oil in the skillet over medium-high. Tip in the chicken from the bag and sear 5 to 7 minutes, stirring once golden, until cooked through (74 °C / 165 °F). Meanwhile, microwave the broccoli and carrot covered with 30 g (2 Tbsp) water for 4 minutes.",
+  "Add the vegetables, green onion whites and the pan sauce to the chicken. Simmer, stirring, 2 to 3 minutes until slightly thick (add water 1 tsp at a time if it gets too thick). Meanwhile, heat the rice pouches and stir in the butter.",
+  "Serve the chicken over the rice. Top with the cabbage, green onion tops and yum yum sauce."
+ ],
+ "boost": {
+  "name": "Turkey boost pack",
+  "line": "80 g (2/3 cup) cooked Farm to Family by Butterball 93% Lean Ground Turkey, from 113 g (4 oz) raw",
+  "food": "turkey",
+  "g": 113,
+  "how": "Made on prep day and frozen in single packs. Microwave a pack from frozen 60 to 90 seconds, stirring once, and stir it into one plate."
+ }
+}
