@@ -4,48 +4,48 @@
  "servings": 3,
  "method": "Skillet",
  "adapted": "https://www.homechef.com/meals/balsamic-chicken-standard",
- "description": "Seared chicken breasts over creamy orzo with Brussels sprouts and Parmesan, finished with balsamic glaze and chives. The sprouts are made ahead; the chicken and orzo cook in one skillet at dinner.",
+ "description": "Seared chicken cutlets over creamy orzo with Brussels sprouts and Parmesan, finished with balsamic glaze and chives. The sprouts are made ahead; the chicken and orzo cook in one skillet at dinner. Sized for three real plates.",
  "ingredients": [
   {
-   "line": "657 g (23.2 oz) Wellsley Farms boneless skinless chicken breasts, halved through the middle if thicker than 2 cm (3/4 in)",
-   "track": "657 g (23.2 oz) raw boneless skinless chicken breast, halved through the middle if thicker than 2 cm (3/4 in)",
+   "line": "345 g (12 oz) Wellsley Farms boneless skinless chicken breast, cut into 3 cutlets of about 115 g (4 oz), halved through the middle if thicker than 2 cm (3/4 in)",
+   "track": "345 g (12 oz) raw boneless skinless chicken breast, cut into 3 cutlets of about 115 g (4 oz)",
    "food": "chicken",
-   "g": 657
+   "g": 345
   },
   {
-   "line": "3 g (1 1/4 tsp) poultry seasoning"
+   "line": "2 g (3/4 tsp) poultry seasoning"
   },
   {
-   "line": "4 g (3/4 tsp) salt",
+   "line": "3 g (1/2 tsp) salt",
    "food": "salt",
-   "g": 4
+   "g": 3
   },
   {
-   "line": "23 g (5 tsp) olive oil, divided",
+   "line": "10 g (2 tsp) olive oil, divided",
    "food": "oil",
-   "g": 23
+   "g": 10
   },
   {
-   "line": "170 g (6 oz) Barilla Orzo pasta, dry",
+   "line": "100 g (3.5 oz) Barilla Orzo pasta, dry",
    "food": "orzo",
-   "g": 170
+   "g": 100
   },
   {
-   "line": "360 g (1 1/2 cups) Kettle & Fire Chicken Bone Broth",
-   "track": "360 g (1 1/2 cups) chicken bone broth",
+   "line": "300 g (1 1/4 cups) Kettle & Fire Chicken Bone Broth",
+   "track": "300 g (1 1/4 cups) chicken bone broth",
    "food": "bonebroth",
-   "g": 360
+   "g": 300
   },
   {
-   "line": "60 g (1/4 cup) Wellsley Farms Heavy Whipping Cream",
-   "track": "60 g (1/4 cup) heavy whipping cream",
+   "line": "30 g (2 Tbsp) Wellsley Farms Heavy Whipping Cream",
+   "track": "30 g (2 Tbsp) heavy whipping cream",
    "food": "cream",
-   "g": 60
+   "g": 30
   },
   {
-   "line": "170 g (6 oz) Brussels sprouts, thinly sliced",
+   "line": "120 g (4 oz) Brussels sprouts, thinly sliced",
    "food": "brussels",
-   "g": 170
+   "g": 120
   },
   {
    "line": "10 g (2 tsp) Great Value Minced Garlic in Water",
@@ -54,30 +54,30 @@
    "g": 10
   },
   {
-   "line": "28 g (2 Tbsp) Great Value Sweet Cream Salted Butter, divided",
-   "track": "28 g (2 Tbsp) Land O Lakes Salted Butter, divided",
+   "line": "14 g (1 Tbsp) Great Value Sweet Cream Salted Butter, divided",
+   "track": "14 g (1 Tbsp) Land O Lakes Salted Butter, divided",
    "food": "butter",
-   "g": 28
+   "g": 14
   },
   {
-   "line": "30 g (1/3 cup) BelGioioso Grated Parmesan Cheese",
+   "line": "20 g (3 Tbsp) BelGioioso Grated Parmesan Cheese",
    "food": "parm",
-   "g": 30
+   "g": 20
   },
   {
-   "line": "60 g (3 Tbsp) Bertolli Balsamic Glaze",
+   "line": "40 g (2 Tbsp) Bertolli Balsamic Glaze",
    "food": "glaze",
-   "g": 60
+   "g": 40
   },
   {
-   "line": "5 g (2 Tbsp) chopped chives",
+   "line": "4 g (1 1/2 Tbsp) chopped chives",
    "food": "chives",
-   "g": 5
+   "g": 4
   }
  ],
  "ahead": [
-  "Season the chicken with the poultry seasoning, salt and 18 g (1 1/4 Tbsp) oil. Seal in a bag in one layer and freeze; thaw in the fridge overnight before cooking.",
-  "Sauté the Brussels sprouts with the garlic in 14 g (1 Tbsp) butter until tender. Cool, and refrigerate with the Parmesan and the rest of the butter.",
+  "Season the chicken with the poultry seasoning, salt and 5 g (1 tsp) oil. Seal in a bag in one layer and freeze; thaw in the fridge overnight before cooking.",
+  "Sauté the Brussels sprouts with the garlic in 7 g (1/2 Tbsp) butter until tender. Cool, and refrigerate with the Parmesan and the rest of the butter.",
   "Mix the broth and cream in a container and refrigerate. Weigh the orzo into a bag."
  ],
  "equipment": [
@@ -89,7 +89,7 @@
   "Microwave and a microwave-safe bowl (only for a boost pack)"
  ],
  "dinner": [
-  "Heat 5 g (1 tsp) oil in a skillet over medium-high. Lay in the chicken with tongs and sear 5 to 7 minutes per side until cooked through (74 °C / 165 °F). Move to a plate.",
+  "Heat 5 g (1 tsp) oil in a skillet over medium-high. Lay in the chicken with tongs and sear 4 to 6 minutes per side until cooked through (74 °C / 165 °F). Move to a plate.",
   "Same pan: add the orzo and the broth mixture and bring to a simmer. Turn to medium-low and cook 10 to 12 minutes, stirring often, until the orzo is tender (a splash of water if it gets dry).",
   "Stir in the sprouts mixture until hot. Plate with the chicken, glaze and chives."
  ],

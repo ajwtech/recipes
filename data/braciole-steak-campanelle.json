@@ -3,12 +3,13 @@
  "servings": 3,
  "method": "Skillet",
  "adapted": "https://www.homechef.com/meals/braciole-style-steak-strips-and-campanelle-standard",
- "description": "Seared sirloin strips and broccolini tossed with campanelle in a garlic sage Parmesan cream sauce, topped with buttery sage cracker crumbs. The sauce, broccolini and crumbs are made ahead; the pasta and steak cook at dinner.",
+ "description": "Seared lean sirloin strips and broccolini tossed with campanelle in a garlic sage Parmesan sauce, topped with buttery sage cracker crumbs. Sized for three real plates; the sauce, broccolini and crumbs are made ahead, and the pasta and steak cook at dinner.",
  "ingredients": [
   {
-   "line": "425 g (15 oz) sirloin steak, cut in strips about 1 cm (1/2 in) wide",
+   "line": "255 g (9 oz) lean top sirloin steak, trimmed of visible fat, cut in strips about 1 cm (1/2 in) wide",
+   "track": "255 g (9 oz) raw beef top sirloin, trimmed, strips",
    "food": "sirloin",
-   "g": 425
+   "g": 255
   },
   {
    "line": "1 g (1/4 tsp) Great Value Garlic Powder",
@@ -17,34 +18,34 @@
    "g": 1
   },
   {
-   "line": "3 g (1/2 tsp) salt",
+   "line": "2 g (1/3 tsp) salt",
    "food": "salt",
-   "g": 3
+   "g": 2
   },
   {
-   "line": "1 g (1/2 tsp) ground black pepper",
-   "track": "1 g (1/2 tsp) black pepper"
+   "line": "0.5 g (1/4 tsp) ground black pepper",
+   "track": "0.5 g (1/4 tsp) black pepper"
   },
   {
-   "line": "19 g (4 tsp) olive oil, divided",
+   "line": "10 g (2 tsp) olive oil, divided",
    "food": "oil",
-   "g": 19
+   "g": 10
   },
   {
-   "line": "170 g (6 oz) campanelle pasta, dry",
+   "line": "100 g (3.5 oz) campanelle pasta, dry",
    "food": "pasta_dry",
-   "g": 170
+   "g": 100
   },
   {
-   "line": "170 g (6 oz) broccolini, ends trimmed",
+   "line": "120 g (4 oz) broccolini, ends trimmed",
    "food": "broccoli",
-   "g": 170
+   "g": 120
   },
   {
-   "line": "15 g (1 Tbsp) Great Value Minced Garlic in Water",
-   "track": "15 g (1 Tbsp) minced garlic",
+   "line": "10 g (2 tsp) Great Value Minced Garlic in Water",
+   "track": "10 g (2 tsp) minced garlic",
    "food": "garlic",
-   "g": 15
+   "g": 10
   },
   {
    "line": "10 g (4 tsp) all-purpose flour",
@@ -52,42 +53,42 @@
    "g": 10
   },
   {
-   "line": "120 g (1/2 cup) Wellsley Farms Heavy Whipping Cream",
-   "track": "120 g (1/2 cup) heavy whipping cream",
+   "line": "30 g (2 Tbsp) Wellsley Farms Heavy Whipping Cream",
+   "track": "30 g (2 Tbsp) heavy whipping cream",
    "food": "cream",
-   "g": 120
+   "g": 30
   },
   {
-   "line": "60 g (1/4 cup) Kettle & Fire Chicken Bone Broth",
-   "track": "60 g (1/4 cup) chicken bone broth",
+   "line": "135 g (1/2 cup + 1 Tbsp) Kettle & Fire Chicken Bone Broth",
+   "track": "135 g (1/2 cup + 1 Tbsp) chicken bone broth",
    "food": "bonebroth",
-   "g": 60
+   "g": 135
   },
   {
    "line": "2 g (2 sprigs, about 1 Tbsp minced) fresh sage, divided"
   },
   {
-   "line": "43 g (7 Tbsp) BelGioioso Grated Parmesan Cheese",
+   "line": "25 g (1/4 cup) BelGioioso Grated Parmesan Cheese",
    "food": "parm",
-   "g": 43
+   "g": 25
   },
   {
-   "line": "40 g (12 crackers) Nabisco Ritz Original Crackers, crushed",
+   "line": "24 g (7 crackers) Nabisco Ritz Original Crackers, crushed",
    "food": "ritz",
-   "g": 40
+   "g": 24
   },
   {
-   "line": "10 g (2 tsp) Great Value Sweet Cream Salted Butter",
-   "track": "10 g (2 tsp) Land O Lakes Salted Butter",
+   "line": "5 g (1 tsp) Great Value Sweet Cream Salted Butter",
+   "track": "5 g (1 tsp) Land O Lakes Salted Butter",
    "food": "butter",
-   "g": 10
+   "g": 5
   }
  ],
  "ahead": [
   "Toss the steak with the garlic powder, salt and pepper. Seal flat in a bag and refrigerate; it keeps 3 to 5 days.",
-  "Broccolini: heat 5 g (1 tsp) oil in a skillet over medium, cook the broccolini 2 minutes, add 60 g (1/4 cup) water, cover and cook 6 to 8 minutes until tender. Cool and refrigerate.",
-  "Sauce: heat 5 g (1 tsp) oil in a small pot over medium. Cook the garlic 30 seconds, stir in the flour, then whisk in the cream, broth and a third of the sage. Simmer 1 to 2 minutes until thick. Off the heat, stir in the Parmesan. Cool and refrigerate in a jar.",
-  "Crumbs: melt the butter with 5 g (1 tsp) oil in a small pan over medium. Cook the rest of the sage with a pinch of salt about 1 minute, add the crackers and toast 1 to 2 minutes until golden. Cool and bag. Weigh the campanelle into a bag."
+  "Broccolini: heat 5 g (1 tsp) oil in a skillet over medium, cook the broccolini 2 minutes, add 45 g (3 Tbsp) water, cover and cook 5 to 7 minutes until tender. Cool and refrigerate.",
+  "Sauce: in a small pot over medium, whisk the flour into the cream until smooth, then whisk in the bone broth, garlic and a third of the sage. Simmer 2 to 3 minutes, whisking, until thick. Off the heat, stir in the Parmesan, cool and jar.",
+  "Crumbs: melt the butter in a small pan over medium. Cook the rest of the sage with a pinch of salt about 1 minute, add the crackers and toast 1 to 2 minutes until golden. Cool and bag the crumbs, and weigh the campanelle into a bag."
  ],
  "equipment": [
   "Large pot and a colander, for the pasta",
@@ -98,9 +99,9 @@
   "Microwave and a microwave-safe bowl (only for a boost pack)"
  ],
  "dinner": [
-  "Bring a large pot of salted water to a boil and cook the campanelle for the time on the box. Save 120 g (1/2 cup) of the pasta water, then drain.",
-  "While it cooks, heat 5 g (1 tsp) oil in a skillet over high. Tip in the steak and sear 4 to 6 minutes until browned and no pink is left (63 °C / 145 °F).",
-  "Turn to medium. Add the pasta, broccolini, sauce and 90 g (6 Tbsp) of the pasta water; stir 2 to 3 minutes until hot and glossy, adding more pasta water if thick. Top with the crumbs."
+  "Bring a large pot of salted water to a boil and cook the campanelle for the time on the box. Save 90 g (6 Tbsp) of the pasta water, then drain.",
+  "While it cooks, heat 5 g (1 tsp) oil in a skillet over high. Tip in the steak and sear 3 to 5 minutes until browned and no pink is left (63 °C / 145 °F).",
+  "Turn to medium. Add the pasta, broccolini, sauce and 60 g (1/4 cup) of the pasta water; stir 2 to 3 minutes until hot and glossy, adding more pasta water if thick. Top with the crumbs."
  ],
  "boost": {
   "name": "Turkey boost pack",

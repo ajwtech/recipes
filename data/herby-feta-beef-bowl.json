@@ -3,63 +3,63 @@
  "servings": 3,
  "method": "Skillet",
  "adapted": "https://www.homechef.com/meals/build-your-own-herby-feta-beef-bowl",
- "description": "Chimichurri steak over buttered rice with roasted butternut squash, a chimichurri yogurt crema, quick-pickled red onion and feta. The squash, chimichurri, crema and onions are made ahead; the rice and steak cook at dinner.",
+ "description": "Chimichurri lean sirloin over buttered rice with roasted butternut squash, a chimichurri yogurt crema, quick-pickled red onion and feta. Sized for three real plates; the squash, chimichurri, crema and onions are made ahead, and the rice and steak cook at dinner.",
  "ingredients": [
   {
-   "line": "425 g (15 oz) sirloin steak strips",
-   "track": "425 g (15 oz) raw beef top sirloin, strips",
+   "line": "255 g (9 oz) lean top sirloin steak strips, trimmed of visible fat",
+   "track": "255 g (9 oz) raw beef top sirloin, trimmed, strips",
    "food": "sirloin",
-   "g": 425
+   "g": 255
   },
   {
-   "line": "2 g (3/4 tsp) Great Value Garlic Powder, divided",
-   "track": "2 g (3/4 tsp) garlic powder, divided",
+   "line": "1.5 g (1/2 tsp) Great Value Garlic Powder, divided",
+   "track": "1.5 g (1/2 tsp) garlic powder, divided",
    "food": "gpowder",
-   "g": 2
+   "g": 1.5
   },
   {
-   "line": "1.5 g (3/4 tsp) ground black pepper, divided",
-   "track": "1.5 g (3/4 tsp) black pepper"
+   "line": "1 g (1/2 tsp) ground black pepper, divided",
+   "track": "1 g (1/2 tsp) black pepper"
   },
   {
-   "line": "4 g (3/4 tsp) salt, divided",
+   "line": "3 g (1/2 tsp) salt, divided",
    "food": "salt",
-   "g": 4
+   "g": 3
   },
   {
-   "line": "63 g (4 1/2 Tbsp) olive oil, divided",
+   "line": "24 g (5 tsp) olive oil, divided",
    "food": "oil",
-   "g": 63
+   "g": 24
   },
   {
-   "line": "300 g (about 2 cups) cubed butternut squash, 2.5 cm (1 in)",
+   "line": "200 g (about 1 1/3 cups) cubed butternut squash, 2.5 cm (1 in)",
    "food": "squash",
-   "g": 300
+   "g": 200
   },
   {
-   "line": "233 g (1 1/4 cups) long-grain white rice, dry",
+   "line": "100 g (1/2 cup) long-grain white rice, dry",
    "food": "rice",
-   "g": 233
+   "g": 100
   },
   {
-   "line": "10 g (2 tsp) Great Value Sweet Cream Salted Butter",
-   "track": "10 g (2 tsp) Land O Lakes Salted Butter",
+   "line": "5 g (1 tsp) Great Value Sweet Cream Salted Butter",
+   "track": "5 g (1 tsp) Land O Lakes Salted Butter",
    "food": "butter",
-   "g": 10
+   "g": 5
   },
   {
-   "line": "15 g (1/2 cup) chopped fresh flat-leaf parsley",
+   "line": "12 g (6 Tbsp) chopped fresh flat-leaf parsley",
    "food": "parsley",
-   "g": 15
+   "g": 12
   },
   {
    "line": "1 g (1 tsp) dried oregano"
   },
   {
-   "line": "10 g (2 tsp) Great Value Minced Garlic in Water",
-   "track": "10 g (2 tsp) minced garlic",
+   "line": "7.5 g (1 1/2 tsp) Great Value Minced Garlic in Water",
+   "track": "7.5 g (1 1/2 tsp) minced garlic",
    "food": "garlic",
-   "g": 10
+   "g": 7.5
   },
   {
    "line": "15 g (1 Tbsp) red wine vinegar"
@@ -73,12 +73,12 @@
    "g": 43
   },
   {
-   "line": "80 g (1/2 medium) red onion, thinly sliced",
+   "line": "55 g (1/3 medium) red onion, thinly sliced",
    "food": "onion",
-   "g": 80
+   "g": 55
   },
   {
-   "line": "45 g (3 Tbsp) seasoned rice vinegar (drained off)"
+   "line": "30 g (2 Tbsp) seasoned rice vinegar (drained off)"
   },
   {
    "line": "21 g (3 Tbsp) crumbled feta",
@@ -87,10 +87,10 @@
   }
  ],
  "ahead": [
-  "Toss the steak with 1 g (1/2 tsp) garlic powder, 0.5 g (1/4 tsp) pepper, 2 g (1/3 tsp) salt and 5 g (1 tsp) oil. Seal in a bag and refrigerate; raw steak keeps 3 to 5 days in the fridge.",
-  "Toss the squash with 14 g (1 Tbsp) oil and the rest of the garlic powder and pepper. Roast at 220 °C / 425 °F for 20 to 25 minutes until tender and browned. Cool and refrigerate. Weigh the rice into a bag.",
-  "Chimichurri: stir the parsley, oregano, garlic, red wine vinegar, pepper flakes, a pinch of salt and 40 g (3 Tbsp) oil. Put half in a jar for the steak; stir the other half into the yogurt with 5 g (1 tsp) water for the crema.",
-  "Pickled onion: microwave the onion with the seasoned rice vinegar, 30 g (2 Tbsp) water and a pinch of salt 1 to 2 minutes. Cool, drain and jar. Bag the feta."
+  "Toss the steak with 0.75 g (1/4 tsp) garlic powder, 0.5 g (1/4 tsp) pepper and 1.5 g (1/4 tsp) salt. Seal in a bag and refrigerate; raw steak keeps 3 to 5 days in the fridge.",
+  "Toss the squash with 5 g (1 tsp) oil and the rest of the garlic powder and pepper. Roast on parchment at 220 °C / 425 °F for 20 to 25 minutes until tender and browned. Cool and refrigerate, and weigh the rice into a bag.",
+  "Chimichurri: stir the parsley, oregano, garlic, red wine vinegar, pepper flakes, a pinch of salt, 14 g (1 Tbsp) oil and 15 g (1 Tbsp) water. Put half in a jar for the steak; stir the other half into the yogurt for the crema.",
+  "Pickled onion: microwave the onion with the seasoned rice vinegar, 20 g (4 tsp) water and a pinch of salt 1 to 2 minutes. Cool, drain and jar. Bag the feta."
  ],
  "equipment": [
   "Large skillet, 30 cm (12 in)",
@@ -100,8 +100,8 @@
   "Instant-read thermometer"
  ],
  "dinner": [
-  "Bring the rice, 450 g (1 3/4 cups + 2 Tbsp) water and a pinch of salt to a boil. Cover, turn to low and cook 15 to 18 minutes. Off the heat, stir in the butter.",
-  "Meanwhile, heat 5 g (1 tsp) oil in a skillet over high. Tip in the steak and sear 4 to 6 minutes until no pink is left (63 °C / 145 °F). Off the heat, stir in the steak's chimichurri. Microwave the squash 2 to 3 minutes.",
+  "Bring the rice, 190 g (3/4 cup + 1 Tbsp) water and a pinch of salt to a boil. Cover, turn to low and cook 15 to 18 minutes. Off the heat, stir in the butter.",
+  "Meanwhile, heat 5 g (1 tsp) oil in a skillet over high. Tip in the steak and sear 3 to 5 minutes until no pink is left (63 °C / 145 °F). Off the heat, stir in the steak's chimichurri, and microwave the squash 2 minutes.",
   "Top the rice with the squash and steak, then the crema, pickled onion and feta."
  ],
  "boost": {

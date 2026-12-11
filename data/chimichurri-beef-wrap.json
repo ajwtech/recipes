@@ -3,13 +3,13 @@
  "servings": 3,
  "method": "Skillet",
  "adapted": "https://www.homechef.com/meals/chimichurri-beef-wrap-72c68d14-682b-422f-b776-df491027c527",
- "description": "Herb-seasoned steak strips in garlic-buttered naan with romaine, a Greek yogurt tzatziki and feta. The tzatziki, lettuce and buttered naan are made ahead; the steak sears from its bag at dinner.",
+ "description": "Herb-seasoned lean steak strips in garlic-buttered mini naan with romaine, a Greek yogurt tzatziki and feta. Sized for three real plates; the tzatziki, lettuce and buttered naan are made ahead, and the steak sears from its bag at dinner.",
  "ingredients": [
   {
-   "line": "425 g (15 oz) sirloin steak strips",
-   "track": "425 g (15 oz) raw beef top sirloin, strips",
+   "line": "255 g (9 oz) lean top sirloin steak strips, trimmed of visible fat",
+   "track": "255 g (9 oz) raw beef top sirloin, trimmed, strips",
    "food": "sirloin",
-   "g": 425
+   "g": 255
   },
   {
    "line": "2 g (2 tsp) dried parsley"
@@ -18,18 +18,18 @@
    "line": "1 g (1 tsp) dried oregano"
   },
   {
-   "line": "1.5 g (1/2 tsp) Great Value Garlic Powder",
-   "track": "1.5 g (1/2 tsp) garlic powder",
+   "line": "1 g (1/3 tsp) Great Value Garlic Powder",
+   "track": "1 g (1/3 tsp) garlic powder",
    "food": "gpowder",
-   "g": 1.5
+   "g": 1
   },
   {
    "line": "0.5 g (1/4 tsp) red pepper flakes"
   },
   {
-   "line": "3 g (1/2 tsp) salt",
+   "line": "2 g (1/3 tsp) salt",
    "food": "salt",
-   "g": 3
+   "g": 2
   },
   {
    "line": "10 g (2 tsp) olive oil, divided",
@@ -37,51 +37,51 @@
    "g": 10
   },
   {
-   "line": "270 g (3 pieces) plain naan",
-   "track": "270 g (3 pieces) plain naan bread",
+   "line": "165 g (3 mini naan, about 55 g each) plain naan",
+   "track": "165 g plain naan bread",
    "food": "naan",
-   "g": 270
+   "g": 165
   },
   {
-   "line": "28 g (2 Tbsp) Great Value Sweet Cream Salted Butter",
-   "track": "28 g (2 Tbsp) Land O Lakes Salted Butter",
+   "line": "7 g (1/2 Tbsp) Great Value Sweet Cream Salted Butter",
+   "track": "7 g (1/2 Tbsp) Land O Lakes Salted Butter",
    "food": "butter",
-   "g": 28
+   "g": 7
   },
   {
-   "line": "10 g (2 tsp) Great Value Minced Garlic in Water, divided",
-   "track": "10 g (2 tsp) minced garlic, divided",
+   "line": "7.5 g (1 1/2 tsp) Great Value Minced Garlic in Water, divided",
+   "track": "7.5 g (1 1/2 tsp) minced garlic, divided",
    "food": "garlic",
-   "g": 10
+   "g": 7.5
   },
   {
-   "line": "150 g (3 cups) chopped romaine (about 1 1/2 hearts)",
+   "line": "105 g (2 cups) chopped romaine (about 1 heart)",
    "food": "romaine",
-   "g": 150
+   "g": 105
   },
   {
-   "line": "130 g (1 cup) diced cucumber (about 1 1/2 Persian cucumbers)",
+   "line": "90 g (2/3 cup) diced cucumber (about 1 Persian cucumber)",
    "food": "cucumber",
-   "g": 130
+   "g": 90
   },
   {
-   "line": "85 g (1/3 cup) plain nonfat Greek yogurt",
+   "line": "70 g (1/4 cup + 1 Tbsp) plain nonfat Greek yogurt",
    "food": "greekyog",
-   "g": 85
+   "g": 70
   },
   {
-   "line": "1 g (1 tsp) dried dill"
+   "line": "0.75 g (3/4 tsp) dried dill"
   },
   {
-   "line": "43 g (1/3 cup) crumbled feta",
+   "line": "30 g (1/4 cup) crumbled feta",
    "food": "feta",
-   "g": 43
+   "g": 30
   }
  ],
  "ahead": [
   "Toss the steak with the parsley, oregano, garlic powder, pepper flakes, salt and 5 g (1 tsp) oil. Seal in a bag and refrigerate; raw steak keeps 3 to 5 days in the fridge.",
   "Tzatziki: stir the yogurt, cucumber, dill and 5 g (1 tsp) garlic together in a jar and refrigerate. Bag the romaine with a paper towel, and the feta in a small bag.",
-  "Mix the soft butter with 5 g (1 tsp) garlic and spread it on the naan. Stack and bag."
+  "Mix the soft butter with the rest of the garlic, 2.5 g (1/2 tsp), and spread it thinly on the naan. Stack and bag."
  ],
  "equipment": [
   "Large skillet, 30 cm (12 in)",
@@ -91,7 +91,7 @@
   "Microwave and a microwave-safe bowl (only for a boost pack)"
  ],
  "dinner": [
-  "Heat the oven or toaster oven to 200 °C / 400 °F. Heat 5 g (1 tsp) oil in a skillet over high. Tip in the steak and sear 4 to 6 minutes, stirring once browned, until no pink is left (63 °C / 145 °F).",
+  "Heat the oven or toaster oven to 200 °C / 400 °F. Heat 5 g (1 tsp) oil in a skillet over high. Tip in the steak and sear 3 to 5 minutes, stirring once browned, until no pink is left (63 °C / 145 °F).",
   "Meanwhile, warm the naan 2 to 3 minutes until lightly toasted.",
   "Fill each naan with steak, romaine, tzatziki and feta."
  ],

@@ -118,6 +118,7 @@ These come from the owner. Follow them unless an issue or the owner says otherwi
 ### Portions and units
 - **Serves 3, as real plates.** The first batch ran large: recipes sized with the rules as first written (57 g dry pasta and 110 to 170 g raw meat per serving, plus vegetables and sauce) fed about 5, not 3. Size new recipes smaller, at roughly 60% of those amounts. `data/sausage-broccoli-pasta.json` is the model: 200 g raw meat, 100 g dry pasta and about 185 g of sauce for 3.
 - Meal-kit recipes are often for 2 or 4 servings and are generous; scale them to 3 real plates, not to 3 kit portions.
+- Rough sizes for 3 plates: about 200 to 255 g raw meat in a mixed dish, 3 cutlets of about 115 g (4 oz), or 3 fish fillets of about 115 to 130 g; about 100 g dry pasta or rice, or 300 g cooked rice; generous sauce. Every recipe on the site was resized to this in December 2026.
 - **Grams first, volume beside it:** "120 g (1/2 cup) heavy whipping cream". Both, always.
 - **Pasta: about 33 g dry per serving** in a dish with meat, vegetables and sauce. (The first rule, 57 g / 2 oz, fed about 5 people from a recipe for 3.)
 - **Garlic: jarred minced, 5 g (1 tsp) per clove.**

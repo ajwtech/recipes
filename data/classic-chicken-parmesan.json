@@ -3,70 +3,70 @@
  "servings": 3,
  "method": "Air fryer",
  "adapted": "https://www.homechef.com/meals/classic-chicken-parmesan-d92f5d2d-b361-44dc-9749-3466e3f61b75",
- "description": "Breaded chicken cutlets air-fried until golden, topped with marinara and melted mozzarella, with garlicky broccoli on the side. The cutlets are pounded and breaded raw on prep day and frozen flat; at dinner they go in the air fryer instead of a pan of oil.",
+ "description": "Breaded chicken cutlets, about 115 g (4 oz) each, air-fried until golden, topped with marinara and melted mozzarella, with garlicky broccoli on the side. The cutlets are pounded and breaded raw on prep day and frozen flat; at dinner they go in the air fryer instead of a pan of oil.",
  "ingredients": [
   {
-   "line": "510 g (18 oz, about 3) Wellsley Farms boneless skinless chicken breasts",
-   "track": "510 g (18 oz, about 3) raw boneless skinless chicken breasts",
+   "line": "345 g (12 oz) Wellsley Farms boneless skinless chicken breasts, cut into 3 cutlets of about 115 g (4 oz)",
+   "track": "345 g (12 oz) raw boneless skinless chicken breasts",
    "food": "chicken",
-   "g": 510
+   "g": 345
   },
   {
-   "line": "3 g (1/2 tsp) salt, divided",
+   "line": "2.5 g (1/2 tsp, scant) salt, divided",
    "food": "salt",
-   "g": 3
+   "g": 2.5
   },
   {
    "line": "1 g (1/4 tsp) ground black pepper",
    "track": "1 g (1/4 tsp) black pepper"
   },
   {
-   "line": "14 g (1 Tbsp) olive oil, divided",
+   "line": "10 g (2 tsp) olive oil, divided",
    "food": "oil",
-   "g": 14
+   "g": 10
   },
   {
-   "line": "64 g (2/3 cup) plain dry breadcrumbs",
+   "line": "48 g (1/2 cup) plain dry breadcrumbs",
    "food": "breadcrumbs",
-   "g": 64
+   "g": 48
   },
   {
-   "line": "43 g (1/2 cup) BelGioioso Grated Parmesan Cheese",
+   "line": "22 g (1/4 cup) BelGioioso Grated Parmesan Cheese",
    "food": "parm",
-   "g": 43
+   "g": 22
   },
   {
    "line": "Cooking spray"
   },
   {
-   "line": "170 g (2/3 cup) marinara sauce, a lower-sodium jar",
+   "line": "128 g (1/2 cup) marinara sauce, a lower-sodium jar",
    "food": "marinara",
-   "g": 170
+   "g": 128
   },
   {
    "line": "0.3 g (1/8 tsp) red pepper flakes"
   },
   {
-   "line": "85 g (3/4 cup) shredded part-skim mozzarella",
+   "line": "57 g (1/2 cup) shredded part-skim mozzarella",
    "food": "mozz",
-   "g": 85
+   "g": 57
   },
   {
-   "line": "454 g (1 lb) broccoli florets",
+   "line": "300 g (10.5 oz) broccoli florets",
    "food": "broccoli",
-   "g": 454
+   "g": 300
   },
   {
-   "line": "1.5 g (1/2 tsp) Great Value Garlic Powder",
-   "track": "1.5 g (1/2 tsp) garlic powder",
+   "line": "1 g (1/4 tsp, heaping) Great Value Garlic Powder",
+   "track": "1 g (1/4 tsp, heaping) garlic powder",
    "food": "gpowder",
-   "g": 1.5
+   "g": 1
   }
  ],
  "ahead": [
-  "Pound the chicken to 6 mm (1/4 in) thick between sheets of plastic wrap, cutting it into 3 cutlets. Season with 2 g (1/3 tsp) salt and the pepper. Mix the breadcrumbs and Parmesan on a plate. Brush the cutlets on both sides with 9 g (2 tsp) oil and press them into the crumbs on both sides.",
+  "Pound the cutlets 6 mm (1/4 in) thick between sheets of plastic wrap. Season with 1.5 g (1/4 tsp) salt and the pepper; mix the breadcrumbs and Parmesan on a plate. Brush the cutlets with 5 g (1 tsp) oil and press both sides into the crumbs.",
   "Lay the cutlets flat in a gallon bag with parchment between them, seal and freeze flat. Thaw in the fridge overnight before cooking.",
-  "Stir the red pepper flakes into the marinara and jar it. Bag the mozzarella. Bag the broccoli with the garlic powder, the rest of the salt and 5 g (1 tsp) oil. Refrigerate."
+  "Stir the red pepper flakes into the marinara and jar it. Bag the mozzarella. Bag the broccoli with the garlic powder, the rest of the salt and 5 g (1 tsp) oil; refrigerate."
  ],
  "equipment": [
   "Air fryer",
@@ -76,7 +76,8 @@
   "Spoon for the sauce"
  ],
  "dinner": [
-  "Spray the cutlets lightly with cooking spray and lay them in the air fryer basket with tongs, in one layer (two rounds if they don't fit). Air fry at 200 °C / 400 °F for 10 to 12 minutes, flipping halfway, until golden. Meanwhile, microwave the broccoli covered with 30 g (2 Tbsp) water for 4 minutes.",
+  "Spray the cutlets lightly with cooking spray and lay them in the air fryer basket in one layer (two rounds if needed). Air fry at 200 °C / 400 °F for 10 to 12 minutes, flipping halfway, until golden.",
+  "Meanwhile, microwave the broccoli covered with 20 g (4 tsp) water for 4 minutes.",
   "Spoon the marinara over the cutlets and top with the mozzarella. Air fry 2 to 3 minutes more, until the cheese melts and the chicken reaches 74 °C / 165 °F. Serve with the broccoli."
  ],
  "boost": {
