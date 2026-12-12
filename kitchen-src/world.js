@@ -542,7 +542,7 @@ function start() {
   let lastHud = 0, lastBot = 0;
   const watchBars = () => { const h = Math.round($('.wrap').getBoundingClientRect().height), b = phone() ? Math.round(jumps.getBoundingClientRect().height) : 0; if (Math.abs(h - lastHud) > 2 || Math.abs(b - lastBot) > 2) { lastHud = h; lastBot = b; relayout(); } };
   new ResizeObserver(watchBars).observe($('.wrap')); new ResizeObserver(watchBars).observe(jumps);
-  new ResizeObserver(() => { const h = screen.offsetHeight; if (h && h !== Hs) { Hs = h; place(); applyLook(); dirty = true; } }).observe(screen);
+  new ResizeObserver(() => { const h = screen.offsetHeight; if (h && h !== Hs) { fit(false); Hs = screen.offsetHeight; place(); applyLook(); dirty = true; } }).observe(screen);
   addEventListener('resize', relayout);
   matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => { mats(); build(); showMode(true); });
   // prep and cook steps: a small push sideways, so a step change feels like moving along the counter
@@ -553,7 +553,7 @@ function start() {
     el.animate([{ opacity: 0, transform: `translateX(${d * 24}px)` }, { opacity: 1, transform: 'none' }], { duration: 220, easing: 'ease-out' });
   });
   // the cook and prep screens fit the view with no dragging: long steps get smaller type
-  const stage = $('#stage'); let fitF = 1;
+  const stage = screen.querySelector('#stage'); let fitF = 1; // the screen isn't in the page until the first render
   const setFit = f => { fitF = f; screen.style.setProperty('--fit', f); };
   const fit = reset => {
     if (!/^(cook|prep)$/.test(body.dataset.mode || '')) { if (fitF !== 1) setFit(1); return; }
