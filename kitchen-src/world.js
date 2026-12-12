@@ -297,7 +297,9 @@ function start() {
   for (const k in ST) {
     const el = document.createElement('button'); el.type = 'button'; el.className = 'wlab'; el.dataset.station = k;
     el.innerHTML = `<b>${ST[k].name}</b><span class="sl">${LINE[k]}</span><span class="sn"></span>`;
-    el.addEventListener('click', () => window.KL && window.KL.go(k));
+    // the station you're already on: fly back in to it (after zooming out or going to the room view the
+    // page's own mode hasn't changed, so asking the page to go there again would do nothing)
+    el.addEventListener('click', () => { if (k === mode) home(); else if (window.KL) window.KL.go(k); });
     lab.append(el); labels[k] = el;
   }
   const hb = document.createElement('div'); hb.className = 'wbtns';
@@ -420,6 +422,7 @@ function start() {
     const r = look.d / P(); look.lx -= dx * r; look.cy += dy * r; applyLook();
   };
   const reset = () => { Object.assign(look, base(mode)); applyLook(); };
+  const home = () => { if (view !== 'station') { setView('station'); return; } if (fly) return; Object.assign(look, base(mode)); flyTo(poseOf(mode, look)); };
   addEventListener('wheel', e => {
     if (e.target.closest('dialog,.wrap,#jumps,#tour')) return;
     e.preventDefault();
@@ -431,27 +434,33 @@ function start() {
   // taps on a touch screen: the page decides what was tapped and presses it on pointerup, instead of
   // trusting the browser's own click. Android Chrome moves taps to a "nearby" target and hit-tests the
   // 3D screen differently from iPhone Safari, so its clicks on the screen's buttons could get lost.
-  const CTL = 'button,a[href],a[data-pi],a[data-go]';
+  const CTL = 'button,a[href],a[data-pi],a[data-go],input:not([type=range]),textarea,select';
   const tapZone = t => !t.closest('dialog,input,select,textarea,label,[contenteditable]');
   const ctlAt = (t, x, y) => {
     const c = t.closest(CTL); if (c) return c;
     if (screen.classList.contains('moving') || t.closest('.screen,.wrap,#jumps,.wlabels,dialog,#tour')) return null;
     // the tap missed the 3D screen in the browser's own hit test: look for a control under the finger
+    if (y < hud || y > hud + VH) return null; // under the header or the bottom bar, where the screen is hidden
     for (const el of screen.querySelectorAll(CTL)) { const r = el.getBoundingClientRect(); if (r.width && x >= r.left && x <= r.right && y >= r.top && y <= r.bottom) return el; }
     return null;
   };
+  // a mouse click is left to the browser, except when its own hit test missed the 3D screen (the click
+  // lands on the 3D canvas behind it): then the page finds the button under the pointer and presses it
   let tap = null, synth = 0;
+  const mouseMiss = e => e.button === 0 && !e.target.closest('.screen,.wrap,#jumps,.wlabels,dialog,#tour,.wbtns');
   addEventListener('pointerdown', e => {
-    tap = e.pointerType !== 'mouse' && e.isPrimary && tapZone(e.target) ? { id: e.pointerId, x: e.clientX, y: e.clientY, el: ctlAt(e.target, e.clientX, e.clientY) } : null;
+    tap = e.isPrimary && tapZone(e.target) && (e.pointerType !== 'mouse' || mouseMiss(e)) ? { id: e.pointerId, x: e.clientX, y: e.clientY, mouse: e.pointerType === 'mouse', el: ctlAt(e.target, e.clientX, e.clientY) } : null;
+    if (tap && tap.mouse && !tap.el) tap = null;
     // a new gesture starts clean: no click swallowed for an old drag, no finger left over from one
     moved = false; synth = 0; if (e.isPrimary) { ptr.clear(); pinch = null; drag = null; }
   }, true);
   addEventListener('pointerup', e => {
     const t = tap; tap = null;
-    if (!t || t.id !== e.pointerId || moved || Math.hypot(e.clientX - t.x, e.clientY - t.y) > 14) return;
+    if (!t || t.id !== e.pointerId || moved || Math.hypot(e.clientX - t.x, e.clientY - t.y) > (t.mouse ? 8 : 14)) return;
     const el = ctlAt(e.target, e.clientX, e.clientY) || t.el;
     if (!el || el !== t.el || el.disabled || !el.isConnected) return;
-    synth = performance.now(); el.click();
+    synth = performance.now();
+    if (el.matches('input,textarea,select') && !/^(checkbox|radio|button|submit)$/.test(el.type)) el.focus(); else el.click();
   }, true);
   addEventListener('pointercancel', () => { tap = null; }, true);
   addEventListener('pointerdown', e => {
@@ -520,7 +529,7 @@ function start() {
   const applyState = st => { if (!st) return; const s = STATUS(st); for (const k in labels) labels[k].querySelector('.sn').textContent = s[k] || ''; drawIngredients(st); dirty = true; };
   addEventListener('kl:state', e => applyState(e.detail));
   // the HUD, the bottom bar or the page can change size
-  const relayout = () => { size(); place(); if (view === 'station') showMode(true); else if (view === 'room' && !fly) { const t = roomPose(); cam.position.copy(t.p); cam.quaternion.copy(t.q); } dirty = true; };
+  const relayout = () => { size(); fit(true); place(); if (view === 'station') showMode(true); else if (view === 'room' && !fly) { const t = roomPose(); cam.position.copy(t.p); cam.quaternion.copy(t.q); } dirty = true; };
   let lastHud = 0, lastBot = 0;
   const watchBars = () => { const h = Math.round($('.wrap').getBoundingClientRect().height), b = phone() ? Math.round(jumps.getBoundingClientRect().height) : 0; if (Math.abs(h - lastHud) > 2 || Math.abs(b - lastBot) > 2) { lastHud = h; lastBot = b; relayout(); } };
   new ResizeObserver(watchBars).observe($('.wrap')); new ResizeObserver(watchBars).observe(jumps);
@@ -528,12 +537,21 @@ function start() {
   addEventListener('resize', relayout);
   matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => { mats(); build(); showMode(true); });
   // prep and cook steps: a small push sideways, so a step change feels like moving along the counter
+  // the camera stays put (no jump back to the top); only the new step's words slide in
   addEventListener('kl:step', e => {
-    if (view !== 'station' || fly) return;
-    Object.assign(look, base(mode));
-    const to = poseOf(mode, look), d = (e.detail || 1) > 0 ? 1 : -1;
-    cam.position.copy(to.p).addScaledVector(ST[mode].right, d * 260); flyTo(to, 520);
+    const el = $('#cstep') || $('.screen .step h2'); if (!el || !el.animate || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const d = (e.detail || 1) > 0 ? 1 : -1;
+    el.animate([{ opacity: 0, transform: `translateX(${d * 24}px)` }, { opacity: 1, transform: 'none' }], { duration: 220, easing: 'ease-out' });
   });
+  // the cook and prep screens fit the view with no dragging: long steps get smaller type
+  const stage = $('#stage'); let fitF = 1;
+  const setFit = f => { fitF = f; screen.style.setProperty('--fit', f); };
+  const fit = reset => {
+    if (!/^(cook|prep)$/.test(body.dataset.mode || '')) { if (fitF !== 1) setFit(1); return; }
+    if (reset && fitF !== 1) setFit(1);
+    while (screen.offsetHeight > AV && fitF > .6) setFit(+(fitF - .05).toFixed(2));
+  };
+  new MutationObserver(recs => fit(recs.some(r => r.target === stage))).observe(stage, { childList: true, subtree: true });
 
   // ---------- loop ----------
   const v3 = new THREE.Vector3();
@@ -599,7 +617,7 @@ function start() {
     }
     requestAnimationFrame(frame);
   };
-  size(); build(); place(); showMode(true); applyState(window.KL_STATE);
+  size(); fit(true); build(); place(); showMode(true); applyState(window.KL_STATE);
   lastHud = hud; lastBot = bot;
   requestAnimationFrame(frame);
   window.KL_WORLD = { setView, get view() { return view; }, get mode() { return mode; } };

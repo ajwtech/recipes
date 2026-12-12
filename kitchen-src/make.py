@@ -79,6 +79,29 @@ html.world,html.world body{overflow:hidden;height:100%;overscroll-behavior:none;
 .phone .tour{bottom:calc(var(--bot,0px) + 10px)}
 .phone .screen{padding:16px 14px 20px;border-radius:18px}
 .phone .screen .head h1{font-size:28px}
+/* phone cook and prep: everything on one screen, no dragging; world.js lowers --fit until it fits */
+.phone body[data-mode=cook] #foot,.phone body[data-mode=prep] #foot,.phone body[data-mode=prep] .big>aside{display:none}
+.phone body[data-mode=cook] .screen .head,.phone body[data-mode=prep] .screen .head{margin-bottom:8px;gap:6px}
+.phone body[data-mode=cook] .screen .head h1,.phone body[data-mode=prep] .screen .head h1{font-size:calc(24px * var(--fit,1));flex-basis:auto}
+.phone body[data-mode=cook] .screen .head p,.phone body[data-mode=prep] .screen .head p{font-size:13px;margin-top:2px}
+.phone .screen .panel{padding:14px}
+.phone .screen .note{font-size:14px;padding:8px 12px;margin-bottom:8px}
+.phone .screen .kit{gap:6px;margin-bottom:10px}
+.phone .screen .bub{padding:4px 12px 4px 4px;gap:8px}.phone .screen .bub b{width:28px;height:28px;font-size:13px}
+.phone .screen .bub.hot{transform:none}
+.phone .screen .cookstep{font-size:calc(26px * var(--fit,1));margin:2px 0}
+.phone .screen .ctl{gap:6px;margin-top:12px}.phone .screen .ctl button{min-height:40px;padding:6px 12px;font-size:14px}
+.phone .screen .panel:not(.last)>.nut{display:none}.phone .screen .nut{margin-top:10px;gap:14px}.phone .screen .nut b{font-size:18px}
+.phone .screen .timer svg{width:56px;height:56px}
+.phone .screen .track{margin-bottom:10px}
+.phone .screen .step h2{font-size:calc(24px * var(--fit,1));margin:4px 0 8px}
+.phone .screen .step .det{font-size:calc(16px * var(--fit,1))}
+/* cook and prep on a bigger screen: the same fitting, from the usual sizes */
+html.world body[data-mode=cook] #foot,html.world body[data-mode=prep] #foot{display:none}
+html.world:not(.phone) body[data-mode=cook] .screen .head h1,html.world:not(.phone) body[data-mode=prep] .screen .head h1{font-size:calc(clamp(26px,2.8vw,42px) * var(--fit,1))}
+html.world:not(.phone) .screen .cookstep{font-size:calc(clamp(24px,3vw,36px) * var(--fit,1))}
+html.world:not(.phone) .screen .step h2{font-size:calc(clamp(24px,3vw,36px) * var(--fit,1))}
+html.world:not(.phone) .screen .step .det{font-size:calc(clamp(16px,1.5vw,19px) * var(--fit,1))}
 .phone .wlab{padding:6px 10px 7px;border-radius:12px}.phone .wlab b{font-size:18px}.phone .wlab .sl,.phone .wlab .sn{display:none}
 '''
 p = rep(p, '</style>', rd('demo.css') + REFINED + DEPTH + WORLD + '</style>')

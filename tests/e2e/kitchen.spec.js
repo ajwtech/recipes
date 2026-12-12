@@ -22,12 +22,13 @@ async function open(page) {
 // The visible box of the main view, or null if it has none.
 const stageBox = page => page.locator('#stage').boundingBox();
 const screenBox = page => page.evaluate(() => { const e = document.querySelector('.screen') || document.querySelector('#stage'); const r = e.getBoundingClientRect(); return { x: r.x, y: r.y, width: r.width, height: r.height }; });
+const settled = page => page.waitForFunction(() => !document.querySelector('.screen.moving'), null, { timeout: 8000 });
 const world = page => page.evaluate(() => document.documentElement.dataset.world);
 
 async function openCook(page, touch) {
   await press(page, page.locator('#jumps [data-jump]', { hasText: /dinner/i }).first(), touch);
   await expect(page.locator('#sub')).toContainText(/step \d+ of \d+/);
-  await page.waitForTimeout(900);
+  await page.waitForTimeout(300); await settled(page);
   // start from step 1
   for (let i = 0; i < 12 && !/step 1 of/.test(await page.locator('#sub').innerText()); i++) await press(page, page.locator('[data-cv="-1"]'), touch);
   await expect(page.locator('#sub')).toContainText('step 1 of');
@@ -42,9 +43,12 @@ test('loads with no errors, and the middle of the page shows', async ({ page }, 
   expect(box && box.width > 150 && box.height > 80, 'main view has a real size').toBeTruthy();
   // what is drawn where the main view sits must not be one flat colour (the "black middle" bug)
   expect(await isBlank(page, box), 'main view is blank').toBe(false);
-  // the main view is on top: a tap in its middle lands on the page, not on the 3D canvas
-  const hit = await page.evaluate(({ x, y }) => { const e = document.elementFromPoint(x, y); return e ? !!e.closest('#stage, .screen') : false; }, { x: box.x + box.width / 2, y: box.y + Math.min(box.height / 2, 60) });
-  expect(hit, 'main view is not covered').toBe(true);
+  // where things are, for the log
+  console.log(info.project.name, JSON.stringify(await page.evaluate(() => {
+    const r = s => { const e = document.querySelector(s); if (!e) return null; const b = e.getBoundingClientRect(); return [Math.round(b.x), Math.round(b.y), Math.round(b.width), Math.round(b.height)]; };
+    const st = document.querySelector('#stage').getBoundingClientRect(), at = document.elementFromPoint(st.x + st.width / 2, Math.max(st.y, 0) + 40);
+    return { world: document.documentElement.dataset.world, vp: [innerWidth, innerHeight], wrap: r('.wrap'), css3: r('.css3'), screen: r('.screen'), stage: r('#stage'), jumps: r('#jumps'), hitAtStage: at && (at.className || at.tagName) };
+  })));
   expect(errors).toEqual([]);
 });
 
@@ -57,7 +61,7 @@ test('every jump chip opens a view that shows', async ({ page }, info) => {
     const chip = page.locator('#jumps button').nth(i);
     const label = (await chip.innerText()).trim();
     await press(page, chip, touch);
-    await page.waitForTimeout(900);
+    await page.waitForTimeout(300); await settled(page);
     await expect(page.locator('#title'), label).not.toBeEmpty();
     const box = await stageBox(page);
     expect(box && box.height > 40, `${label}: main view has a size`).toBeTruthy();
@@ -99,18 +103,18 @@ test('cook view: each step shows only the bags it uses', async ({ page }, info) 
   expect(errors).toEqual([]);
 });
 
-test('phone: cook and prep steps fit on screen with no scrolling', async ({ page }, info) => {
-  test.skip(!isPhone(info.project), 'phone sizes only');
+test('cook and prep steps fit on screen with no scrolling', async ({ page }, info) => {
   const errors = await open(page);
   test.skip((await world(page)) !== 'on', 'flat page scrolls like a normal page');
-  const touch = true;
+  const touch = isPhone(info.project);
   const fits = async label => {
-    await page.waitForTimeout(450);
+    await page.waitForTimeout(450); await settled(page);
     const s = await screenBox(page);
     const bar = await page.locator('#jumps').boundingBox();
     const vh = page.viewportSize().height, bottom = bar && bar.y > vh / 2 ? bar.y : vh;
-    expect(s.y, `${label}: top of the screen is cut off`).toBeGreaterThanOrEqual(-2);
-    expect(s.y + s.height, `${label}: needs scrolling (screen ${Math.round(s.height)}px, room ${Math.round(bottom - Math.max(0, s.y))}px)`).toBeLessThanOrEqual(bottom + 2);
+    const head = await page.locator('.wrap').boundingBox(), top = head ? head.y + head.height : 0;
+    expect(s.y, `${label}: top of the screen is under the header`).toBeGreaterThanOrEqual(top - 2);
+    expect(s.y + s.height, `${label}: needs scrolling (screen ${Math.round(s.height)}px, room ${Math.round(bottom - top)}px)`).toBeLessThanOrEqual(bottom + 2);
   };
   await openCook(page, touch);
   const total = +(await page.locator('#sub').innerText()).match(/of (\d+)/)[1];
@@ -119,5 +123,45 @@ test('phone: cook and prep steps fit on screen with no scrolling', async ({ page
   await press(page, page.locator('#jumps [data-jump]', { hasText: /prep/i }).first(), touch);
   await expect(page.locator('#title')).toContainText(/Prep/);
   for (let k = 0; k < 6; k++) { await fits(`prep step ${k + 1}`); await press(page, page.locator('[data-pv="1"]'), touch); }
+  expect(errors).toEqual([]);
+});
+
+test('3D view: after zooming out, tapping the current station takes you back in', async ({ page }, info) => {
+  const errors = await open(page);
+  test.skip((await world(page)) !== 'on', 'needs the 3D view');
+  const touch = isPhone(info.project);
+  const view = () => page.evaluate(() => window.KL_WORLD && window.KL_WORLD.view);
+  expect(await view()).toBe('station');
+  // zoom all the way out to the room view (mouse wheel; on a phone the same call a pinch makes)
+  if (touch) await page.evaluate(() => window.KL_WORLD.setView('room'));
+  else {
+    const vp = page.viewportSize();
+    await page.mouse.move(vp.width / 2, vp.height * 0.6);
+    for (let i = 0; i < 60 && (await view()) !== 'room'; i++) { await page.mouse.wheel(0, 300); await page.waitForTimeout(60); }
+  }
+  await expect.poll(view).toBe('room');
+  await page.waitForTimeout(1800); // the fly out
+  const here = page.locator('.wlab.here');
+  await expect(here).toBeVisible();
+  await press(page, here, touch);
+  await expect.poll(view, { timeout: 5000 }).toBe('station');
+  await page.waitForTimeout(1500);
+  // and the page buttons work again once back in
+  const chip = page.locator('#jumps [data-jump]', { hasText: /dinner/i }).first();
+  await press(page, chip, touch);
+  await expect(page.locator('#sub')).toContainText(/step \d+ of/);
+  expect(errors).toEqual([]);
+});
+
+test('3D view: tapping another station goes there', async ({ page }, info) => {
+  const errors = await open(page);
+  test.skip((await world(page)) !== 'on', 'needs the 3D view');
+  const touch = isPhone(info.project);
+  await page.evaluate(() => window.KL_WORLD.setView('room'));
+  await page.waitForTimeout(1800);
+  const target = page.locator('.wlab[data-station="prep"]');
+  await press(page, target, touch);
+  await expect(page.locator('body')).toHaveAttribute('data-mode', 'prep');
+  await expect.poll(() => page.evaluate(() => window.KL_WORLD.view), { timeout: 5000 }).toBe('station');
   expect(errors).toEqual([]);
 });

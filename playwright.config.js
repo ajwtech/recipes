@@ -8,9 +8,10 @@ const gl = ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swifts
 
 module.exports = defineConfig({
   testDir: 'tests/e2e',
-  timeout: 60_000,
-  expect: { timeout: 10_000 },
-  retries: process.env.CI ? 1 : 0,
+  timeout: 45_000,
+  expect: { timeout: 6_000 },
+  retries: 0,
+  workers: process.env.CI ? 4 : undefined,
   reporter: process.env.CI ? [['list'], ['html', { open: 'never' }], ['github']] : 'list',
   use: {
     baseURL: 'http://localhost:4173/recipes/',
