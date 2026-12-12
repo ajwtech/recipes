@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-11",
+ "updated": "2026-12-12",
  "timezone": "America/New_York",
  "days": {
   "2026-12-07": {
@@ -12,16 +12,16 @@
     "sat": 7,
     "trans": 0.0,
     "chol": 95,
-    "na": 1210,
+    "na": 1240,
     "carb": 35,
     "fib": 4,
     "sug": 3,
     "add": 0,
-    "pro": 40,
+    "pro": 41,
     "vd": 0.2,
     "ca": 130,
-    "fe": 2.5,
-    "k": 760
+    "fe": 2.6,
+    "k": 780
    },
    "proteinFloor": 30,
    "belowFloor": false,
@@ -37,16 +37,16 @@
      "sat": 11,
      "trans": 0.0,
      "chol": 175,
-     "na": 1310,
+     "na": 1330,
      "carb": 35,
      "fib": 4,
      "sug": 3,
      "add": 0,
-     "pro": 62,
+     "pro": 63,
      "vd": 0.6,
-     "ca": 150,
+     "ca": 160,
      "fe": 3.7,
-     "k": 1030
+     "k": 1050
     }
    }
   },
@@ -55,21 +55,21 @@
    "url": "https://ajwtech.github.io/recipes/balsamic-chicken-brussels-orzo/",
    "servings": 3,
    "perServing": {
-    "kcal": 410,
+    "kcal": 420,
     "fat": 15,
     "sat": 7,
     "trans": 0.5,
     "chol": 95,
-    "na": 810,
+    "na": 840,
     "carb": 35,
     "fib": 4,
     "sug": 7,
     "add": 5,
-    "pro": 36,
+    "pro": 37,
     "vd": 0.3,
     "ca": 140,
     "fe": 2.5,
-    "k": 840
+    "k": 860
    },
    "proteinFloor": 30,
    "belowFloor": false,
@@ -80,12 +80,12 @@
      "pro": 22
     },
     "perServing": {
-     "kcal": 560,
+     "kcal": 570,
      "fat": 23,
      "sat": 10,
      "trans": 0.5,
      "chol": 175,
-     "na": 910,
+     "na": 940,
      "carb": 35,
      "fib": 4,
      "sug": 7,
@@ -94,7 +94,7 @@
      "vd": 0.7,
      "ca": 160,
      "fe": 3.6,
-     "k": 1100
+     "k": 1130
     }
    }
   },
