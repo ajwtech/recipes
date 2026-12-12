@@ -152,7 +152,7 @@ These come from the owner. Follow them unless an issue or the owner says otherwi
 - Soup potatoes: Yukon Gold.
 - Regular pasta is the default. No off-brand (store-brand) pasta and no Barilla Protein Plus. Chickpea pasta (Banza) was just okay: list it only as an option.
 - Artichoke hearts: quartered, in water, not Great Value.
-- Bone broth is liked, and is the usual swap for a meal kit's broth concentrate.
+- Use bone broth (Kettle & Fire Chicken Bone Broth) whenever a recipe calls for broth, never regular broth or stock. It is also the usual swap for a meal kit's broth concentrate.
 - Lean toward in-season produce.
 
 ### Nutrition
