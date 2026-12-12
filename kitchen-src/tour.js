@@ -24,7 +24,7 @@ const STEPS=[
  {cap:'After dinner it reminds you which frozen bag moves to the fridge for tomorrow.',d:5200,go:async()=>{J(4)()}},
  {cap:'Ask it anything. “What did Theo change?” builds that view from every tick.',d:7400,go:typeAsk('what did Theo change')},
  {cap:'By Thursday night it is a recap of the week. That is the tour. Everything is yours to tap.',d:5600,go:async()=>{J(6)()}}];
-function drawTour(){const b=$('#tour');if(!b)return;b.hidden=MODE!=='demo';if(b.hidden)return;const n=STEPS.length;
+function drawTour(){const b=$('#tour');if(!b)return;b.hidden=MODE!=='demo';if(b.hidden)return;b.classList.toggle('mini',!TOUR.on);const n=STEPS.length;
  b.innerHTML=`<div class="tcap">${TOUR.on?esc(STEPS[TOUR.i].cap):'A made-up household, Jules and Theo, on a sample week. Play the tour, or tap around.'}</div>
  <div class="tbar"><button id="tourbtn" class="pri">${TOUR.on?'Pause tour':'▶ Play the tour'}</button>${TOUR.on?`<button id="tprev" aria-label="Back">←</button><button id="tnext" aria-label="Next">→</button>`:''}
  <span class="tdots">${STEPS.map((_,i)=>`<i class="${TOUR.on&&i<=TOUR.i?'on':''}"></i>`).join('')}</span>

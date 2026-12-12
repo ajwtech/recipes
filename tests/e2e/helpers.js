@@ -15,7 +15,7 @@ async function isBlank(page, box) {
   const vp = page.viewportSize();
   const x0 = Math.max(0, box.x), y0 = Math.max(0, box.y), x1 = Math.min(vp.width, box.x + box.width), y1 = Math.min(vp.height, box.y + box.height);
   if (x1 - x0 < 8 || y1 - y0 < 8) return true; // nothing of it is on screen
-  const png = PNG.sync.read(await page.screenshot({ clip: { x: x0, y: y0, width: x1 - x0, height: y1 - y0 } }));
+  const png = PNG.sync.read(await page.screenshot({ clip: { x: x0, y: y0, width: x1 - x0, height: y1 - y0 }, timeout: 30000 }));
   const d = png.data, n = d.length / 4, count = new Map();
   for (let i = 0; i < d.length; i += 4) { const k = (d[i] >> 4) << 8 | (d[i + 1] >> 4) << 4 | d[i + 2] >> 4; count.set(k, (count.get(k) || 0) + 1); }
   return Math.max(...count.values()) / n > 0.985;

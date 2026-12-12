@@ -7,3 +7,7 @@ html:not(.world) body.demo .wrap{padding-bottom:150px}
 .tprog{height:3px;border-radius:2px;overflow:hidden;margin-top:9px;background:color-mix(in srgb,var(--ink) 10%,transparent)}.tprog i{display:block;height:100%;width:0;background:var(--acc)}.tprog i.run{animation:tp linear forwards}
 @keyframes tp{to{width:100%}}
 .flash{animation:fl 1.2s ease-out}@keyframes fl{0%{box-shadow:0 0 0 0 var(--teal)}100%{box-shadow:0 0 0 16px transparent}}
+/* on a phone, a paused tour shrinks to a slim bar above the bottom bar, out of the way of the step buttons */
+.phone .tour.mini{bottom:calc(var(--jh,0px) + 6px);left:10px;right:10px;width:auto;transform:none;padding:6px 8px;border-radius:14px;box-shadow:0 6px 18px rgba(0,0,0,.25)}
+.phone .tour.mini .tcap{display:none}
+.phone .tour.mini .tprog,.phone .tour.mini .tdots{display:none}
