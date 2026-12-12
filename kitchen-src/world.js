@@ -640,6 +640,7 @@ function start() {
     }
     requestAnimationFrame(frame);
   };
+  css3.render(dom, cam); // puts the screen (title, steps, buttons) in the page now, before the first frame
   size(); fit(true); build(); place(); showMode(true); applyState(window.KL_STATE);
   lastHud = hud; lastBot = bot;
   requestAnimationFrame(frame);
