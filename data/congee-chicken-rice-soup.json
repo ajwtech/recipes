@@ -1,89 +1,89 @@
 {
  "name": "Congee-Inspired Chicken & Rice Soup",
- "servings": 3,
+ "servings": 5,
  "method": "Pressure cooker",
  "adapted": "https://www.homechef.com/meals/congee-inspired-chicken-and-rice-soup",
- "description": "A thick, gingery chicken and rice soup with spinach, lime and green onions. The chicken is seared on Sauté, then pressure-cooked with the rice and broth and shredded back in. Sized for three real bowls; add a boost pack for more protein.",
+ "description": "A thick, gingery chicken and rice soup with spinach, lime and green onions. The chicken is seared on Sauté, then pressure-cooked with the rice and broth and shredded back in. Sized for five real bowls; add a boost pack for more protein.",
  "ingredients": [
   {
-   "line": "383 g (13.5 oz) Wellsley Farms boneless skinless chicken breasts, left whole",
-   "track": "383 g (13.5 oz) raw boneless skinless chicken breast, left whole",
+   "line": "640 g (22.5 oz) Wellsley Farms boneless skinless chicken breasts, left whole",
+   "track": "640 g (22.5 oz) raw boneless skinless chicken breast, left whole",
    "food": "chicken",
-   "g": 383
+   "g": 640
   },
   {
-   "line": "1 g (1/3 tsp) Great Value Garlic Powder",
-   "track": "1 g (1/3 tsp) garlic powder",
+   "line": "1.5 g (1/2 tsp) Great Value Garlic Powder",
+   "track": "1.5 g (1/2 tsp) garlic powder",
    "food": "gpowder",
-   "g": 1
+   "g": 1.5
   },
   {
-   "line": "0.5 g (1/4 tsp) red pepper flakes"
+   "line": "1 g (1/2 tsp, scant) red pepper flakes"
   },
   {
-   "line": "0.7 g (1/3 tsp) ground ginger"
+   "line": "1.2 g (1/2 tsp) ground ginger"
   },
   {
-   "line": "15 g (3 tsp) olive oil, divided",
+   "line": "25 g (5 tsp) olive oil, divided",
    "food": "oil",
+   "g": 25
+  },
+  {
+   "line": "290 g (1 1/2 cups plus 1 Tbsp) jasmine rice, dry",
+   "food": "jrice",
+   "g": 290
+  },
+  {
+   "line": "15 g (1 Tbsp) Great Value Minced Garlic in Water",
+   "track": "15 g (1 Tbsp) minced garlic",
+   "food": "garlic",
    "g": 15
   },
   {
-   "line": "175 g (1 cup less 1 Tbsp) jasmine rice, dry",
-   "food": "jrice",
-   "g": 175
-  },
-  {
-   "line": "10 g (2 tsp) Great Value Minced Garlic in Water",
-   "track": "10 g (2 tsp) minced garlic",
-   "food": "garlic",
-   "g": 10
-  },
-  {
-   "line": "10 g (2 tsp) jarred minced ginger",
+   "line": "15 g (1 Tbsp) jarred minced ginger",
    "food": "ginger",
-   "g": 10
+   "g": 15
   },
   {
-   "line": "30 g (2) green onions, sliced on an angle, white and green parts kept apart",
+   "line": "50 g (3) green onions, sliced on an angle, white and green parts kept apart",
    "food": "greenonion",
-   "g": 30
+   "g": 50
   },
   {
-   "line": "720 g (3 cups) Kettle & Fire Chicken Bone Broth",
-   "track": "720 g (3 cups) chicken bone broth",
+   "line": "1200 g (5 cups) Kettle & Fire Chicken Bone Broth",
+   "track": "1200 g (5 cups) chicken bone broth",
    "food": "bonebroth",
-   "g": 720
+   "g": 1200
   },
   {
-   "line": "480 g (2 cups) water"
+   "line": "800 g (3 1/3 cups) water"
   },
   {
-   "line": "12 g (2 tsp) low-sodium soy sauce, such as Kikkoman Less Sodium",
+   "line": "20 g (1 1/4 Tbsp) low-sodium soy sauce, such as Kikkoman Less Sodium",
    "food": "soysauce_ls",
-   "g": 12
+   "g": 20
   },
   {
-   "line": "2 g (1/3 tsp) salt",
+   "line": "3.5 g (1/2 tsp, heaping) salt",
    "food": "salt",
-   "g": 2
+   "g": 3.5
   },
   {
-   "line": "64 g (2 1/4 oz, about 2 1/4 cups) baby spinach, chopped",
+   "line": "105 g (3 3/4 oz, about 3 3/4 cups) baby spinach, chopped",
    "food": "spinach",
-   "g": 64
+   "g": 105
   },
   {
-   "line": "1 lime: 6 g (1 tsp) juice, the rest in wedges"
+   "line": "2 limes: 10 g (2 tsp) juice, the rest in wedges"
   }
  ],
  "ahead": [
-  "Season the chicken with the garlic powder, pepper flakes, ground ginger and 5 g (1 tsp) oil. Seal in a bag in one layer and freeze; thaw in the fridge overnight before cooking.",
+  "Season the chicken with the garlic powder, pepper flakes, ground ginger and 7.5 g (1 1/2 tsp) oil. Seal in a bag in one layer and freeze; thaw in the fridge overnight before cooking.",
   "Weigh the rice into a bag. In a small container: the minced garlic, minced ginger, green onion whites and soy sauce. Refrigerate.",
-  "Bag the chopped spinach and the green onion tops. Keep the lime whole. Nothing is cooked ahead."
+  "Bag the chopped spinach and the green onion tops. Keep the limes whole. Nothing is cooked ahead."
  ],
  "equipment": [
-  "Pressure cooker with a Sauté setting (6 qt or larger)",
+  "Pressure cooker with a Sauté setting, 6 qt or larger (this fills a 6 qt to about half, the most it should hold for rice)",
   "Tongs",
   "A plate for the chicken",
   "Wooden spoon",
@@ -93,9 +93,9 @@
   "Microwave and a microwave-safe bowl (only for a boost pack)"
  ],
  "dinner": [
-  "Pressure cooker on Sauté with 5 g (1 tsp) oil. Lay in the chicken from the bag with tongs and sear 3 to 4 minutes per side until browned. Move to a plate.",
-  "Add 5 g (1 tsp) oil, the garlic-ginger container and the rice; stir 1 minute. Pour in the broth, water and salt and scrape the bottom clean. Set the chicken on top, seal, and cook on high pressure 15 minutes.",
-  "Let the pressure drop on its own 10 minutes, then vent. Lift out the chicken (74 °C / 165 °F) and shred it with two forks.",
+  "Pressure cooker on Sauté with 10 g (2 tsp) oil. Lay in the chicken from the bag with tongs, in two batches if crowded, and sear 3 to 4 minutes per side until browned. Move to a plate.",
+  "Add 7.5 g (1 1/2 tsp) oil, the garlic-ginger container and the rice; stir 1 minute. Pour in the broth, water and salt and scrape the bottom clean. Set the chicken on top, seal, and cook on high pressure 15 minutes.",
+  "Let the pressure drop on its own 12 minutes, then vent. Lift out the chicken (74 °C / 165 °F) and shred it with two forks.",
   "Stir the chicken back in with the spinach and the lime juice until the spinach wilts; thin with water if needed. Top with the green onion tops and lime wedges."
  ],
  "boost": {

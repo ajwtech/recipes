@@ -1,91 +1,91 @@
 {
  "name": "Pretzel Chicken Scaloppine",
- "servings": 3,
+ "servings": 5,
  "method": "Air fryer and sheet pan",
  "adapted": "https://www.homechef.com/meals/pretzel-chicken-scaloppine-a02910dc-4916-41d8-832e-56e7197eae63",
- "description": "Pretzel-and-panko crusted chicken cutlets, about 115 g (4 oz) each, with a little honey butter, cheesy Asiago potatoes and roasted Brussels sprouts. The cutlets are breaded raw on prep day and air-fried at dinner instead of shallow-fried in oil.",
+ "description": "Five pretzel-and-panko crusted chicken cutlets, about 115 g (4 oz) each, with a little honey butter, cheesy Asiago potatoes and roasted Brussels sprouts. The cutlets are breaded raw on prep day and air-fried at dinner instead of shallow-fried in oil.",
  "ingredients": [
   {
-   "line": "345 g (12 oz) Wellsley Farms boneless skinless chicken breasts, cut into 3 cutlets of about 115 g (4 oz)",
-   "track": "345 g (12 oz) raw boneless skinless chicken breasts",
+   "line": "575 g (1 1/4 lb) Wellsley Farms boneless skinless chicken breasts, cut into 5 cutlets of about 115 g (4 oz)",
+   "track": "575 g (1 1/4 lb) raw boneless skinless chicken breasts",
    "food": "chicken",
-   "g": 345
+   "g": 575
   },
   {
-   "line": "30 g (1 oz) hard salted pretzels, finely crushed",
+   "line": "50 g (1 3/4 oz) hard salted pretzels, finely crushed",
    "food": "pretzels",
-   "g": 30
+   "g": 50
   },
   {
-   "line": "38 g (2/3 cup) plain panko bread crumbs",
+   "line": "65 g (1 cup plus 2 Tbsp) plain panko bread crumbs",
    "food": "panko",
-   "g": 38
+   "g": 65
   },
   {
-   "line": "1 g (1/4 tsp) ground black pepper",
-   "track": "1 g (1/4 tsp) black pepper"
+   "line": "1.5 g (1/2 tsp, scant) ground black pepper",
+   "track": "1.5 g (1/2 tsp, scant) black pepper"
   },
   {
-   "line": "15 g (1 Tbsp) olive oil, divided",
+   "line": "22.5 g (1 1/2 Tbsp) olive oil, divided",
    "food": "oil",
-   "g": 15
+   "g": 22.5
   },
   {
    "line": "Cooking spray"
   },
   {
-   "line": "385 g (13.5 oz, 2 small) russet potatoes, peeled and thinly sliced",
+   "line": "640 g (1 lb 6.5 oz, about 3 small) russet potatoes, peeled and thinly sliced",
    "food": "potato",
-   "g": 385
+   "g": 640
   },
   {
-   "line": "170 g (6 oz) Brussels sprouts, trimmed and halved",
+   "line": "285 g (10 oz) Brussels sprouts, trimmed and halved",
    "food": "brussels",
-   "g": 170
+   "g": 285
   },
   {
-   "line": "3 g (1/2 tsp) salt, divided",
+   "line": "5 g (1 tsp, scant) salt, divided",
    "food": "salt",
-   "g": 3
+   "g": 5
   },
   {
-   "line": "28 g (1/3 cup) shredded Asiago cheese",
+   "line": "45 g (1/2 cup) shredded Asiago cheese",
    "food": "asiago",
-   "g": 28
+   "g": 45
   },
   {
-   "line": "21 g (1 1/2 Tbsp) Great Value Sweet Cream Salted Butter, softened",
-   "track": "21 g (1 1/2 Tbsp) Land O Lakes Salted Butter, softened",
+   "line": "35 g (2 1/2 Tbsp) Great Value Sweet Cream Salted Butter, softened",
+   "track": "35 g (2 1/2 Tbsp) Land O Lakes Salted Butter, softened",
    "food": "butter",
-   "g": 21
+   "g": 35
   },
   {
-   "line": "21 g (1 Tbsp) honey",
+   "line": "35 g (1 Tbsp plus 2 tsp) honey",
    "food": "honey",
-   "g": 21
+   "g": 35
   },
   {
-   "line": "2 g (2 tsp) chopped chives",
+   "line": "3 g (1 Tbsp) chopped chives",
    "food": "chives",
-   "g": 2
+   "g": 3
   }
  ],
  "ahead": [
-  "Pound the cutlets 6 mm (1/4 in) thick between sheets of plastic wrap. Mix the crushed pretzels and panko on a plate. Brush the cutlets with 5 g (1 tsp) oil, season with the pepper and press both sides into the crumbs.",
-  "Lay the cutlets flat in a gallon bag with parchment between them, seal and freeze flat. Thaw in the fridge overnight before cooking.",
-  "Microwave the potato slices covered with 20 g (4 tsp) water 4 to 5 minutes, until tender. Drain, toss with 5 g (1 tsp) oil and 2 g (1/3 tsp) salt; chill. Toss the sprouts with 5 g (1 tsp) oil and the rest of the salt; bag and chill.",
-  "Mix the softened butter and honey into a small container. Bag the Asiago and the chives. Refrigerate."
+  "Pound the cutlets 6 mm (1/4 in) thick between sheets of plastic wrap. Mix the crushed pretzels and panko on a plate. Brush the cutlets with 7.5 g (1 1/2 tsp) oil, season with the pepper and press both sides into the crumbs.",
+  "Lay the 5 cutlets flat in a gallon bag (two if they overlap) with parchment between them, seal and freeze flat. Thaw in the fridge overnight before cooking.",
+  "Microwave the potato slices covered with 35 g (2 Tbsp plus 1 tsp) water 6 to 8 minutes, until tender. Drain, toss with 7.5 g (1 1/2 tsp) oil and 3 g (1/2 tsp) salt; chill.",
+  "Toss the sprouts with 7.5 g (1 1/2 tsp) oil and the rest of the salt; bag. Mix the softened butter and honey into a small container. Bag the Asiago and the chives; refrigerate everything."
  ],
  "equipment": [
   "Air fryer",
-  "Sheet pan lined with foil",
+  "Large sheet pan lined with foil (or two, so the vegetables sit in one layer)",
   "Tongs",
   "Instant-read thermometer",
   "Microwave and a microwave-safe bowl (only for a boost pack)"
  ],
  "dinner": [
-  "Heat the oven to 220 °C / 425 °F and set the honey butter out to soften. Spray the lined sheet pan, spread the potatoes on one half and the sprouts on the other, and roast 12 minutes.",
-  "Sprinkle the Asiago over the potatoes and roast 6 to 8 minutes more, until the cheese is golden and the sprouts are tender. Meanwhile, spray the cutlets lightly with cooking spray and lay them in the air fryer basket in one layer (two rounds if needed).",
+  "Heat the oven to 220 °C / 425 °F and set the honey butter out to soften. Spray the lined pan, spread the potatoes on one half and the sprouts on the other (use a second pan if crowded), and roast 12 minutes.",
+  "Sprinkle the Asiago over the potatoes and roast 6 to 8 minutes more, until the cheese is golden and the sprouts are tender. Meanwhile, spray the cutlets lightly with cooking spray and lay them in the air fryer basket in one layer, in batches if needed.",
   "Air fry the cutlets at 200 °C / 400 °F for 10 to 12 minutes, flipping halfway, until golden and cooked through (74 °C / 165 °F).",
   "Plate the chicken topped with the honey butter, with the potatoes and sprouts. Scatter the chives over the potatoes."
  ],

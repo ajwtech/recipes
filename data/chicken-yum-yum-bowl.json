@@ -1,101 +1,102 @@
 {
  "name": "Chicken Yum Yum Bowl",
- "servings": 3,
+ "batch": "cozy-weeknight-tour",
+ "servings": 5,
  "method": "Skillet",
  "adapted": "https://www.homechef.com/meals/chicken-yum-yum-bowl",
- "description": "Crispy cornstarch-coated chicken with broccoli and carrots in a sweet orange-soy glaze, over buttered rice with shredded cabbage and a creamy-sweet yum yum sauce. Sized for three real plates; everything but the sear and the rice is made ahead.",
+ "description": "Crispy cornstarch-coated chicken with broccoli and carrots in a sweet orange-soy glaze, over buttered rice with shredded cabbage and a creamy-sweet yum yum sauce. Sized for five real plates; everything but the sear and the rice is made ahead.",
  "ingredients": [
   {
-   "line": "255 g (9 oz) Wellsley Farms boneless skinless chicken breasts, diced 2 cm (3/4 in)",
-   "track": "255 g (9 oz) raw boneless skinless chicken breast, diced 2 cm (3/4 in)",
+   "line": "425 g (15 oz) Wellsley Farms boneless skinless chicken breasts, diced 2 cm (3/4 in)",
+   "track": "425 g (15 oz) raw boneless skinless chicken breast, diced 2 cm (3/4 in)",
    "food": "chicken",
-   "g": 255
+   "g": 425
   },
   {
-   "line": "16 g (2 Tbsp) cornstarch",
+   "line": "27 g (3 Tbsp plus 1 tsp) cornstarch",
    "food": "cornstarch",
-   "g": 16
+   "g": 27
   },
   {
-   "line": "1 g (1/8 tsp, heaping) salt",
+   "line": "1.5 g (1/4 tsp) salt",
    "food": "salt",
-   "g": 1
+   "g": 1.5
   },
   {
-   "line": "0.5 g (1/8 tsp) ground black pepper"
+   "line": "1 g (1/4 tsp) ground black pepper"
   },
   {
-   "line": "14 g (1 Tbsp) olive oil",
+   "line": "22.5 g (1 1/2 Tbsp) olive oil",
    "food": "oil",
-   "g": 14
+   "g": 22.5
   },
   {
-   "line": "85 g (3 oz) broccoli florets, bite-size",
+   "line": "140 g (5 oz) broccoli florets, bite-size",
    "food": "broccoli",
-   "g": 85
+   "g": 140
   },
   {
-   "line": "40 g (1/2 small) carrot, thinly sliced",
+   "line": "65 g (1 small) carrot, thinly sliced",
    "food": "carrot",
-   "g": 40
+   "g": 65
   },
   {
-   "line": "20 g (1 1/2) green onions, sliced, white and green parts kept apart",
+   "line": "35 g (2 1/2) green onions, sliced, white and green parts kept apart",
    "food": "greenonion",
-   "g": 20
+   "g": 35
   },
   {
-   "line": "30 g (2 Tbsp) orange juice, from 1/2 navel orange",
+   "line": "50 g (3 Tbsp plus 1 tsp) orange juice, from 1 navel orange",
    "food": "orangejuice",
-   "g": 30
-  },
-  {
-   "line": "24 g (1 1/2 Tbsp) low-sodium soy sauce, such as Kikkoman Less Sodium",
-   "food": "soysauce_ls",
-   "g": 24
-  },
-  {
-   "line": "16 g (2 1/4 tsp) honey",
-   "food": "honey",
-   "g": 16
-  },
-  {
-   "line": "5 g (1 tsp) toasted sesame oil",
-   "food": "sesameoil",
-   "g": 5
-  },
-  {
-   "line": "24 g (1 1/2 Tbsp) Iron Chef Sesame Garlic Sauce & Glaze",
-   "food": "garlicsesame",
-   "g": 24
-  },
-  {
-   "line": "20 g (1 Tbsp plus 1 tsp) ketchup",
-   "food": "ketchup",
-   "g": 20
-  },
-  {
-   "line": "4 g (3/4 tsp) sambal oelek, optional, to taste"
-  },
-  {
-   "line": "50 g (3/4 cup) green cabbage, finely shredded",
-   "food": "cabbage",
    "g": 50
   },
   {
-   "line": "300 g (10.5 oz, about 1 1/4 pouches) microwave white rice, such as Ben's Original Ready Rice Jasmine (8.5 oz pouches), heated at dinner",
-   "track": "300 g (1 3/4 cups) cooked white rice",
+   "line": "40 g (2 1/2 Tbsp) low-sodium soy sauce, such as Kikkoman Less Sodium",
+   "food": "soysauce_ls",
+   "g": 40
+  },
+  {
+   "line": "27 g (1 1/4 Tbsp) honey",
+   "food": "honey",
+   "g": 27
+  },
+  {
+   "line": "8 g (2 tsp, scant) toasted sesame oil",
+   "food": "sesameoil",
+   "g": 8
+  },
+  {
+   "line": "40 g (2 1/2 Tbsp) Iron Chef Sesame Garlic Sauce & Glaze",
+   "food": "garlicsesame",
+   "g": 40
+  },
+  {
+   "line": "35 g (2 Tbsp plus 1 tsp) ketchup",
+   "food": "ketchup",
+   "g": 35
+  },
+  {
+   "line": "7 g (1 1/4 tsp) sambal oelek, optional, to taste"
+  },
+  {
+   "line": "85 g (1 1/4 cups) green cabbage, finely shredded",
+   "food": "cabbage",
+   "g": 85
+  },
+  {
+   "line": "480 g (17 oz, 2 pouches) microwave white rice, such as Ben's Original Ready Rice Jasmine (8.5 oz pouches), heated at dinner",
+   "track": "480 g (2 3/4 cups) cooked white rice",
    "food": "rice_cooked",
-   "g": 300
+   "g": 480
   },
   {
-   "line": "14 g (1 Tbsp) Great Value Sweet Cream Salted Butter",
-   "track": "14 g (1 Tbsp) Land O Lakes Salted Butter",
+   "line": "21 g (1 1/2 Tbsp) Great Value Sweet Cream Salted Butter",
+   "track": "21 g (1 1/2 Tbsp) Land O Lakes Salted Butter",
    "food": "butter",
-   "g": 14
+   "g": 21
   },
   {
-   "line": "20 g (4 tsp) water, for the vegetables"
+   "line": "35 g (2 Tbsp plus 1 tsp) water, for the vegetables"
   }
  ],
  "ahead": [
@@ -112,8 +113,8 @@
   "Microwave and a microwave-safe bowl (only for a boost pack)"
  ],
  "dinner": [
-  "Heat the oil in the skillet over medium-high. Tip in the chicken from the bag and sear 5 to 7 minutes, stirring once golden, until cooked through (74 °C / 165 °F). Meanwhile, microwave the broccoli and carrot covered with 20 g (4 tsp) water for 3 to 4 minutes.",
-  "Add the vegetables, green onion whites and the pan sauce to the chicken. Simmer, stirring, 2 to 3 minutes until slightly thick (add water 1 tsp at a time if it gets too thick). Meanwhile, heat the rice pouches and stir in the butter.",
+  "Heat the oil in the skillet over medium-high. Sear the chicken from the bag, in two batches if crowded, 5 to 7 minutes, stirring once golden, until cooked through (74 °C / 165 °F). Meanwhile, heat the 2 rice pouches and stir in the butter.",
+  "Microwave the broccoli and carrot covered with 35 g (2 Tbsp plus 1 tsp) water 4 to 5 minutes. Add them, the green onion whites and the pan sauce to the chicken. Simmer, stirring, 3 to 4 minutes until slightly thick, adding water 1 tsp at a time if needed.",
   "Serve the chicken over the rice. Top with the cabbage, green onion tops and yum yum sauce."
  ],
  "boost": {

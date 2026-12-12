@@ -95,6 +95,19 @@ section,.dish,.kit,.plans li,.stage,.list li{scroll-margin-top:16px}
 .list li.has-photo{justify-content:flex-start}.list-photo{flex:0 0 auto;width:56px;height:56px;object-fit:cover;border-radius:12px;background:var(--line)}
 .list li.has-photo span{flex-basis:100%;margin-left:72px;margin-top:-10px}
 @media print{.hero-photo,.dish-photo,.list-photo{display:none}}
+/* menu-first "served to us" cards */
+.courses{list-style:none;padding:0;margin:1rem 0;display:grid;gap:1rem;grid-template-columns:repeat(auto-fill,minmax(260px,1fr))}
+.courses li{border:1px solid var(--line,#ddd);border-radius:14px;overflow:hidden;background:var(--card,#fff)}
+.courses a{display:block;color:inherit;text-decoration:none;padding:0 0 1rem}
+.courses .course-photo{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;margin:0 0 .75rem}
+.courses li:not(.has-photo) a{padding-top:1rem}
+.courses .cday,.courses h3,.courses p{margin-left:1rem;margin-right:1rem}
+.courses .cday{display:block;font-size:.8rem;letter-spacing:.06em;text-transform:uppercase;opacity:.7}
+.courses h3{margin-top:.2rem;margin-bottom:.35rem}
+.courses p{margin-top:0;margin-bottom:.4rem}
+.courses .cnut{font-size:.9rem;opacity:.8}
+.courses a:hover h3{text-decoration:underline}
+@media print{.courses{display:none}}
 </style></head><body data-mode="agents"><div class="aura" aria-hidden="true"></div><header class="site noprint"><a class="brand" href="../"><i></i>Recipes<span>.</span></a><nav aria-label="Site"><a href="../#plans">Plans</a><a href="../agents/">For AI agents</a></nav></header><main><p class="crumb"><a href="../">Recipes</a></p>
 <h1>For AI agents: start here</h1>
 <p class="lede">Someone pointed you at this site to help their household run weekly meal prep with these plans. Read this page before you do anything else. It says what the system is, how to set it up for one person or two, how a week runs, and how two people and their agents share one plan without getting in each other's way.</p>
@@ -163,7 +176,7 @@ section,.dish,.kit,.plans li,.stage,.list li{scroll-margin-top:16px}
 <li><b>Next week:</b> append new rows below. Never delete or overwrite old weeks.</li>
 </ol>
 <h3>Plans on this site</h3>
-<ul><li><a href="../batches/creamy-italian-trattoria/">Creamy Italian Trattoria</a>: 4 dinners. Data: <a href="../data/batches/creamy-italian-trattoria.json">creamy-italian-trattoria.json</a></li></ul>
+<ul><li><a href="../batches/cozy-weeknight-tour/">Cozy Weeknight Tour</a>: 4 dinners. Data: <a href="../data/batches/cozy-weeknight-tour.json">cozy-weeknight-tour.json</a></li><li><a href="../batches/creamy-italian-trattoria/">Creamy Italian Trattoria</a>: 4 dinners. Data: <a href="../data/batches/creamy-italian-trattoria.json">creamy-italian-trattoria.json</a></li></ul>
 <p class="mute">Each plan's data is also served as JSON (menu, shopping list, prep stages, kit cards), which is easier to copy into a sheet than the page.</p>
 </section>
 

@@ -211,7 +211,7 @@ for r in recipes:
     inb=""
     if r.get("batch"):
         bb=BY[r["batch"]]
-        inb=f'<p class="inbatch">Dinner {r["dinner_no"]} of <a href="../batches/{bb["slug"]}/">{html.escape(bb["name"])}</a>, a {len(bb["recipes"])}-dinner meal-prep plan</p>'
+        inb=f'<p class="inbatch">{"Proposed: dinner" if bb.get("proposed") else "Dinner"} {r["dinner_no"]} of <a href="../batches/{bb["slug"]}/">{html.escape(bb["name"])}</a>, a {len(bb["recipes"])}-dinner meal-prep plan</p>'
     body=(f'<p class="crumb"><a href="../">All recipes</a></p>{inb}<h1>{html.escape(r["name"])}</h1>'+img(r["slug"],"hero","../",r["name"],"hero-photo",False)+f'<p class="lede">{html.escape(r["description"])}</p>'
           f'<p class="meta"><b>{r["servings"]} servings</b> · {html.escape(r["method"])} · amounts by weight, with cups and spoons in brackets</p>'
           f'<ul class="stats rstats noprint"><li><b>{n["pro"]} g</b>protein per serving</li><li><b>{n["kcal"]:,}</b>calories per serving</li>'
@@ -241,12 +241,24 @@ def rich(t):
         out.append(f"<span class={'dh' if ln.endswith(':') else 'dp'}>{E(ln)}</span>")
     if ul: out.append("<ul class=dl>"+"".join(ul)+"</ul>")
     return "".join(out)
+DAYN={"Mon":"Monday","Tue":"Tuesday","Wed":"Wednesday","Thu":"Thursday","Fri":"Friday","Sat":"Saturday","Sun":"Sunday"}
+WK=["Mon","Tue","Wed","Thu","Fri","Sat","Sun"]
+def night_before(dy):
+    return WK[WK.index(dy)-1] if dy in WK else None
+def first_sentence(t):
+    m=re.match(r'(.+?[.!?])(\s|$)',t.strip()); return m.group(1) if m else t
 def batch_page(b):
     rs=[BYR[x] for x in b["recipes"]]; n=len(rs)
     avgp=round(sum(r["nut"]["pro"] for r in rs)/n); avgk=int(rnd(sum(r["nut"]["kcal"] for r in rs)/n,10))
     nsteps=sum(len(st["steps"]) for st in b["stages"])
-    menu="".join(f'<li class="dish{" has-photo" if photo(r["slug"]) else ""}">'+img(r["slug"],"thumb","../../","","dish-photo")+f'<span class="dno">Dinner {i}</span><h3><a href="../../{r["slug"]}/">{E(r["name"])}</a></h3><p>{E(r["description"])}</p>'
-        f'<p class="mute">{r["nut"]["kcal"]:,} cal · {r["nut"]["pro"]} g protein per serving · meat {"in the fridge" if b["kits"][r["slug"]]["meat"]=="fridge" else "frozen, thawed overnight"}</p></li>' for i,r in enumerate(rs,1))
+    days=b.get("days") or [f"Dinner {i}" for i in range(1,n+1)]; dates=b.get("dates") or days
+    proposed=bool(b.get("proposed"))
+    menu=""
+    for i,r in enumerate(rs,1):
+        bp=f' · {r["bnut"]["pro"]} g with a boost pack' if r.get("bnut") else ""
+        menu+=(f'<li class="course{" has-photo" if photo(r["slug"]) else ""}"><a href="../../{r["slug"]}/">'+img(r["slug"],"hero","../../",r["name"],"course-photo")
+               +f'<span class="cday">{E(dates[i-1])}</span><h3>{E(r["name"])}</h3><p>{E(first_sentence(r["description"]))}</p>'
+               f'<p class="cnut">{r["nut"]["kcal"]:,} cal · {r["nut"]["pro"]} g protein per plate{bp}</p></a></li>')
     shop=""
     for sec in b["shopping"]:
         rows="".join(f'<tr><td>{E(it[0])}{bought(it[3] if len(it)>3 else "")}{offlink(it[3] if len(it)>3 else "")}</td><td class="w">{E(it[1])}</td><td>{E(it[2])}</td></tr>' for it in sec["items"])
@@ -265,7 +277,9 @@ def batch_page(b):
         kt=b["kits"][r["slug"]]; fz=kt["meat"]=="freezer"
         parts="".join(f'<li><span class="n">{j}</span><span>{E(p[0])}<span class="pk">{E(p[1])}{", stored outside the kit" if j==1 else ", in the kit"}</span></span></li>' for j,p in enumerate(kt["parts"],1))
         nxt=rs[i] if i<n else None
-        after=f'<p class="after">After dinner: move Dinner {i+1}\'s meat bag from the freezer to the fridge.</p>' if nxt and b["kits"][nxt["slug"]]["meat"]=="freezer" else ""
+        nb=night_before(days[i]) if nxt else None
+        after=(f'<p class="after">After dinner: move Dinner {i+1}\'s meat bag from the freezer to the fridge.</p>' if nxt and b["kits"][nxt["slug"]]["meat"]=="freezer" and (nb is None or nb==days[i-1]) else
+               f'<p class="after">{E(DAYN.get(nb,nb))} night: move Dinner {i+1}\'s meat bag from the freezer to the fridge.</p>' if nxt and b["kits"][nxt["slug"]]["meat"]=="freezer" else "")
         bst=f'<p class="bst">Optional: stir in a protein boost pack (+{r["badds"]["pro"]} g protein, +{r["badds"]["kcal"]} cal per plate).</p>' if r.get("badds") else ""
         eqk=f'<div class="kiteq"><strong>What you\'ll need</strong><ul>{"".join(f"<li>{E(x)}</li>" for x in r.get("equipment",[]))}</ul></div>' if r.get("equipment") else ""
         kits+=(f'<article class="kit" id="kit{i}"><div class="kh"><div><span class="dno">Dinner {i}</span><h3><a href="../../{r["slug"]}/">{E(r["name"])}</a></h3></div>'
@@ -279,11 +293,17 @@ def batch_page(b):
         boost=(f'<section><h2>Optional protein boost</h2><p>{E(bb["name"])}: {E(bb["line"])}. Each pack adds about {br["badds"]["pro"]} g protein and {br["badds"]["kcal"]} calories to one plate. {E(bb["how"])}</p>'
                '<p class="mute">The boost is never part of a recipe. Nutrition Facts on the kit cards show each dinner without it.</p></section>')
     hl="".join(f"<li>{E(x)}</li>" for x in b.get("highlights",[]))
-    body=(f'<p class="crumb noprint"><a href="../../">All recipes</a></p>'
-      f'<header class="hero noprint"><p class="eyebrow">Meal-prep plan</p><h1>{E(b["name"])}</h1><p class="lede big">{E(b["tagline"])}</p>'
-      f'<ul class="stats"><li><b>{n}</b>dinners</li><li><b>{b["servings"]}</b>servings each</li><li><b>{avgp} g</b>protein per serving, on average</li><li><b>{avgk:,}</b>calories per serving, on average</li><li><b>{nsteps}</b>prep steps</li></ul></header>'
-      f'<section class="noprint"><p>{E(b["description"])}</p><ul class="ticks">{hl}</ul></section>'
-      f'<section class="noprint"><h2>The menu</h2><ol class="menu">{menu}</ol></section>'
+    head=(f'<p class="crumb noprint"><a href="../../">All recipes</a></p>'
+      f'<header class="hero noprint"><p class="eyebrow">{"Proposed menu, not yet approved" if proposed else "Meal-prep plan"}</p><h1>{E(b["name"])}</h1><p class="lede big">{E(b["tagline"])}</p></header>'
+      f'<section class="noprint"><h2>{"On the menu" if not proposed else "Proposed dinners"}</h2><ol class="courses">{menu}</ol>'
+      f'<ul class="stats"><li><b>{n}</b>dinners</li><li><b>{b["servings"]}</b>plates each</li><li><b>{avgp} g</b>protein per plate, on average</li><li><b>{avgk:,}</b>calories per plate, on average</li>'
+      +("" if proposed else f'<li><b>{nsteps}</b>prep steps</li>')+'</ul></section>')
+    if proposed:
+        body=head+(f'<section class="noprint"><p>{E(b["description"])}</p><p class="mute">This menu is a proposal. The shopping list, prep steps and kit cards appear here once it is approved.</p></section>')
+        out=page(b["name"]+" (proposed menu)",body,None,b["tagline"],"prep","../../")
+        os.makedirs(os.path.join(ROOT,"batches",b["slug"]),exist_ok=True)
+        open(os.path.join(ROOT,"batches",b["slug"],"index.html"),"w").write(out); return
+    body=(head+f'<section class="noprint"><p>{E(b["description"])}</p><ul class="ticks">{hl}</ul></section>'
       f'<section class="noprint"><h2>What you need</h2><div class="two"><div><h3>Equipment</h3><ul>{"".join(f"<li>{E(x)}</li>" for x in b["equipment"])}</ul></div>'
       f'<div><h3>Bags and containers</h3><ul>{"".join(f"<li>{E(x)}</li>" for x in b["packaging"])}</ul></div></div></section>'
       f'<section class="noprint"><h2>Shopping list</h2><p class="mute">Totals for the whole plan. Weights first, cups and spoons in brackets.</p><div class="shop">{shop}</div></section>'
@@ -325,12 +345,11 @@ if _le: raise SystemExit("Step readability check failed:\n- "+"\n- ".join(_le))
 for b in batches: batch_page(b)
 
 # Bag tags: letter paper, black on white, dashed cut lines. RAW tags 4 to a page, kit tags 2 to a page.
-DAYN={"Mon":"Monday","Tue":"Tuesday","Wed":"Wednesday","Thu":"Thursday","Fri":"Friday","Sat":"Saturday","Sun":"Sunday"}
 def labels_page(b):
     days=b.get("days") or [str(i) for i in range(1,len(b["recipes"])+1)]
     raw=[]; kit=[]
     for i,s in enumerate(b["recipes"]):
-        r=BYR[s]; k=b["kits"][s]; dy=days[i]; prev=days[i-1] if i else "prep"
+        r=BYR[s]; k=b["kits"][s]; dy=days[i]; prev=(night_before(dy) or days[i-1]) if i else "prep"
         meat=k["parts"][0][0]
         if k["meat"]=="fridge": where=f"<p class=big>FRIDGE</p><p>Cook {E(DAYN.get(dy,dy))}.</p>"
         else: where=f"<p class=big>FREEZER</p><p>Move to the fridge {E(DAYN.get(prev,prev))} night. Thaw in the fridge, never on the counter.</p>"
@@ -356,11 +375,12 @@ ol{margin:0;padding-left:1.2em;font-size:15px}.parts{list-style:none;padding:0}.
            f'<div class="bar"><a href="../">Back to {E(b["name"])}</a><button onclick="window.print()">Print</button> Letter paper, 100% scale. Cut on the dashed lines.</div>{body}</body></html>')
     os.makedirs(os.path.join(ROOT,"batches",b["slug"],"labels"),exist_ok=True)
     open(os.path.join(ROOT,"batches",b["slug"],"labels","index.html"),"w").write(html_)
-for b in batches: labels_page(b)
+for b in batches:
+    if not b.get("proposed"): labels_page(b)
 lis=""
 if batches:
     lis+='<h2 id="plans">Meal-prep plans</h2><ul class="plans">'+"".join(
-        f'<li><a class="pl" href="batches/{b["slug"]}/">{E(b["name"])}</a><p>{E(b["tagline"])}</p><p class="mute">{len(b["recipes"])} dinners: '
+        f'<li><a class="pl" href="batches/{b["slug"]}/">{E(b["name"])}</a>{" <span class=tag>proposed</span>" if b.get("proposed") else ""}<p>{E(b["tagline"])}</p><p class="mute">{len(b["recipes"])} dinners: '
         +", ".join(f'<a href="{s}/">{E(BYR[s]["name"])}</a>' for s in b["recipes"])+'</p></li>' for b in batches)+"</ul>"
 loose=[r for r in recipes if not r.get("batch")]
 def rli(r): return ('<li class="has-photo">' if photo(r["slug"]) else '<li>')+img(r["slug"],"thumb","","","list-photo")+f'<a href="{r["slug"]}/">{E(r["name"])}</a><span>{r["nut"]["kcal"]:,} cal · {r["nut"]["pro"]} g protein per serving{(" · "+str(r["bnut"]["pro"])+" g with a boost pack") if r.get("bnut") else ""}</span></li>'
