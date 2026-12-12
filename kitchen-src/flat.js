@@ -54,8 +54,8 @@ cook(m){const i=m.day??0,d=D.dinners[i];const steps=[...(d.steps.length?d.steps:
  const dr=dinRow(i),ck=cooked(i);const meatOk=!/freez/i.test(dr?.g('Meat is in')||'')||i===0||moved(i);
  return{title:`${dname(i)}: ${d.name}`,sub:`Kit ${i+1} · step ${k+1} of ${steps.length}${ck?' · cooked'+(dr.g('Cooked by')?' by '+dr.g('Cooked by'):''):''}`,
  x:/^https:\/\//.test(d.url)?`<a href="${esc(d.url)}" target="_blank" rel="noopener">Full recipe</a>`:'',
- html:`${!meatOk?`<div class="note raw">Bag 1 should have moved to the fridge last night, and nothing here says it did. Check that it's thawed before you start.</div>`:''}${refs.size?`<div class="kit">${d.parts.map((p,j)=>refs.has(j+1)?`<div class="bub hot"><b>${j+1}</b><span>${esc(p[0])}<small>${esc(p[1])}${j===0?', kept outside the kit':''}</small></span></div>`:'').join('')}</div>`:''}
- <section class="panel${k===steps.length-1?' last':''}"><div class="cookstep" id="cstep">${body}</div>
+ html:`${!meatOk?`<div class="note raw">Bag 1 should have moved to the fridge last night, and nothing here says it did. Check that it's thawed before you start.</div>`:''}<div class="kit">${d.parts.map((p,j)=>`<div class="bub ${refs.has(j+1)?'hot':''}"><b>${j+1}</b><span>${esc(p[0])}<small>${esc(p[1])}${j===0?', kept outside the kit':''}</small></span></div>`).join('')}</div>
+ <section class="panel"><div class="cookstep" id="cstep">${body}</div>
  <div class="ctl"><button data-cv="-1">← Back</button><button class="pri" data-cv="1" ${k===steps.length-1?'disabled':''}>Next →</button>
  ${tts?`<button id="read">🔊 Read it</button>`:''}${dict?`<button id="cmic" aria-pressed="${VOICE.on}">${VOICE.on?'Hands-free is on':'🎙 Hands-free'}</button>`:''}
  ${mins?`<button id="tmr" data-m="${mins}">Start ${mins}:00 timer</button>`:''}

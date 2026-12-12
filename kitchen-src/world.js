@@ -520,7 +520,7 @@ function start() {
   const applyState = st => { if (!st) return; const s = STATUS(st); for (const k in labels) labels[k].querySelector('.sn').textContent = s[k] || ''; drawIngredients(st); dirty = true; };
   addEventListener('kl:state', e => applyState(e.detail));
   // the HUD, the bottom bar or the page can change size
-  const relayout = () => { size(); fit(true); place(); if (view === 'station') showMode(true); else if (view === 'room' && !fly) { const t = roomPose(); cam.position.copy(t.p); cam.quaternion.copy(t.q); } dirty = true; };
+  const relayout = () => { size(); place(); if (view === 'station') showMode(true); else if (view === 'room' && !fly) { const t = roomPose(); cam.position.copy(t.p); cam.quaternion.copy(t.q); } dirty = true; };
   let lastHud = 0, lastBot = 0;
   const watchBars = () => { const h = Math.round($('.wrap').getBoundingClientRect().height), b = phone() ? Math.round(jumps.getBoundingClientRect().height) : 0; if (Math.abs(h - lastHud) > 2 || Math.abs(b - lastBot) > 2) { lastHud = h; lastBot = b; relayout(); } };
   new ResizeObserver(watchBars).observe($('.wrap')); new ResizeObserver(watchBars).observe(jumps);
@@ -528,21 +528,12 @@ function start() {
   addEventListener('resize', relayout);
   matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => { mats(); build(); showMode(true); });
   // prep and cook steps: a small push sideways, so a step change feels like moving along the counter
-  // the camera stays put (no jump back to the top); only the new step's words slide in
   addEventListener('kl:step', e => {
-    const el = $('#cstep') || $('.screen .step h2'); if (!el || !el.animate || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    const d = (e.detail || 1) > 0 ? 1 : -1;
-    el.animate([{ opacity: 0, transform: `translateX(${d * 24}px)` }, { opacity: 1, transform: 'none' }], { duration: 220, easing: 'ease-out' });
+    if (view !== 'station' || fly) return;
+    Object.assign(look, base(mode));
+    const to = poseOf(mode, look), d = (e.detail || 1) > 0 ? 1 : -1;
+    cam.position.copy(to.p).addScaledVector(ST[mode].right, d * 260); flyTo(to, 520);
   });
-  // on a phone the cook and prep screens fit the view with no dragging: long steps get smaller type
-  const stage = $('#stage'); let fitF = 1;
-  const setFit = f => { fitF = f; screen.style.setProperty('--fit', f); };
-  const fit = reset => {
-    if (!(phone() && /^(cook|prep)$/.test(body.dataset.mode || ''))) { if (fitF !== 1) setFit(1); return; }
-    if (reset && fitF !== 1) setFit(1);
-    while (screen.offsetHeight > AV && fitF > .6) setFit(+(fitF - .05).toFixed(2));
-  };
-  new MutationObserver(recs => fit(recs.some(r => r.target === stage))).observe(stage, { childList: true, subtree: true });
 
   // ---------- loop ----------
   const v3 = new THREE.Vector3();
@@ -608,7 +599,7 @@ function start() {
     }
     requestAnimationFrame(frame);
   };
-  size(); fit(true); build(); place(); showMode(true); applyState(window.KL_STATE);
+  size(); build(); place(); showMode(true); applyState(window.KL_STATE);
   lastHud = hud; lastBot = bot;
   requestAnimationFrame(frame);
   window.KL_WORLD = { setView, get view() { return view; }, get mode() { return mode; } };
