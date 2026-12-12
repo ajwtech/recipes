@@ -428,6 +428,32 @@ function start() {
   }, { passive: false });
   const ptr = new Map(); let drag = null, pinch = null, moved = false, walkDrag = null, walkPush = 0;
   const free = t => !t.closest('dialog,.wrap,#jumps,#tour,input,select,textarea,[contenteditable]');
+  // taps on a touch screen: the page decides what was tapped and presses it on pointerup, instead of
+  // trusting the browser's own click. Android Chrome moves taps to a "nearby" target and hit-tests the
+  // 3D screen differently from iPhone Safari, so its clicks on the screen's buttons could get lost.
+  const CTL = 'button,a[href],a[data-pi],a[data-go]';
+  const tapZone = t => !t.closest('dialog,input,select,textarea,label,[contenteditable]');
+  const ctlAt = (t, x, y) => {
+    const c = t.closest(CTL); if (c) return c;
+    if (screen.classList.contains('moving') || t.closest('.screen,.wrap,#jumps,.wlabels,dialog,#tour')) return null;
+    // the tap missed the 3D screen in the browser's own hit test: look for a control under the finger
+    for (const el of screen.querySelectorAll(CTL)) { const r = el.getBoundingClientRect(); if (r.width && x >= r.left && x <= r.right && y >= r.top && y <= r.bottom) return el; }
+    return null;
+  };
+  let tap = null, synth = 0;
+  addEventListener('pointerdown', e => {
+    tap = e.pointerType !== 'mouse' && e.isPrimary && tapZone(e.target) ? { id: e.pointerId, x: e.clientX, y: e.clientY, el: ctlAt(e.target, e.clientX, e.clientY) } : null;
+    // a new gesture starts clean: no click swallowed for an old drag, no finger left over from one
+    moved = false; synth = 0; if (e.isPrimary) { ptr.clear(); pinch = null; drag = null; }
+  }, true);
+  addEventListener('pointerup', e => {
+    const t = tap; tap = null;
+    if (!t || t.id !== e.pointerId || moved || Math.hypot(e.clientX - t.x, e.clientY - t.y) > 14) return;
+    const el = ctlAt(e.target, e.clientX, e.clientY) || t.el;
+    if (!el || el !== t.el || el.disabled || !el.isConnected) return;
+    synth = performance.now(); el.click();
+  }, true);
+  addEventListener('pointercancel', () => { tap = null; }, true);
   addEventListener('pointerdown', e => {
     if (view === 'walk') { if (!e.target.closest('.wlab,.wrap,#jumps,dialog,#tour')) walkDrag = { x: e.clientX, y: e.clientY, touch: e.pointerType !== 'mouse' }; return; }
     if (!free(e.target)) return;
@@ -450,13 +476,17 @@ function start() {
       panBy(mx - pinch.mx, my - pinch.my); pinch = { d, mx, my }; return;
     }
     if (!drag) return;
-    if (!moved && Math.hypot(e.clientX - drag.sx, e.clientY - drag.sy) < 8) return;
+    if (!moved && Math.hypot(e.clientX - drag.sx, e.clientY - drag.sy) < (e.pointerType === 'mouse' ? 8 : 14)) return;
     moved = true; panBy(e.clientX - drag.x, e.clientY - drag.y); drag.x = e.clientX; drag.y = e.clientY;
   });
   const up = e => { walkDrag = null; ptr.delete(e.pointerId); if (ptr.size < 2) pinch = null; if (!ptr.size) drag = null; };
   addEventListener('pointerup', up); addEventListener('pointercancel', up);
   // a drag is not a tap: swallow the click that ends it
-  addEventListener('click', e => { if (moved) { moved = false; e.preventDefault(); e.stopImmediatePropagation(); } }, true);
+  // and the browser's own click after a tap the page already pressed is dropped, so nothing fires twice
+  addEventListener('click', e => {
+    if (!e.isTrusted) return;
+    if (moved || (synth && performance.now() - synth < 800 && tapZone(e.target))) { moved = false; synth = 0; e.preventDefault(); e.stopImmediatePropagation(); }
+  }, true);
   addEventListener('dblclick', e => { if (view === 'station' && free(e.target) && !e.target.closest('button,a')) reset(); });
   // keyboard: Page Up and Down, Up and Down and Space move along the screen, + and - zoom, 0 resets
   addEventListener('keydown', e => {
