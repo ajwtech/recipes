@@ -1,0 +1,12 @@
+{
+  "name": "recipes-site-tests",
+  "private": true,
+  "description": "End-to-end checks for the recipe site and Kitchen Live. Run: npm install && npx playwright install --with-deps chromium webkit && npm test",
+  "scripts": {
+    "test": "playwright test"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.66.0",
+    "pngjs": "7.0.0"
+  }
+}

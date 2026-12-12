@@ -1,3 +1,6 @@
 # local 1Password settings for tools/off_auth.py (account, vault, item title)
 tools/off_auth.local.json
 __pycache__/
+node_modules/
+test-results/
+playwright-report/
