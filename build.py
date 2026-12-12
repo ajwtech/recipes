@@ -28,6 +28,51 @@ for k,v in VF.items():
     if v.get("verified") or v.get("use"): F[k]=[v["per100"].get(x) or 0 for x in K]   # best available is used too
     if v.get("verified"): VERIFIED.add(k)   # only label-checked products count as verified on the page
 OFFP=json.load(open(os.path.join(ROOT,"off-products.json")))
+
+# Meal photos: images/meals/<slug>.png (made on the owner's PC and committed there; never
+# edit that folder here). Where Pillow is installed, the build writes small WebP copies to
+# images/web/ (1200 px hero, 480 px thumbnail) and the pages use them; without Pillow they
+# use committed WebP copies if present, else the PNG. No photo: the page has no image.
+import struct
+try:
+    from PIL import Image
+except ImportError:
+    Image=None
+def _pngsize(fp):
+    with open(fp,"rb") as fh: h=fh.read(24)
+    return struct.unpack(">II",h[16:24]) if h[:8]==b"\x89PNG\r\n\x1a\n" else (1200,900)
+def _webp(src,dst,w):
+    if Image and (not os.path.exists(dst) or os.path.getmtime(dst)<os.path.getmtime(src)):
+        os.makedirs(os.path.dirname(dst),exist_ok=True)
+        im=Image.open(src).convert("RGB")
+        if im.width>w: im=im.resize((w,round(im.height*w/im.width)),Image.LANCZOS)
+        im.save(dst,"WEBP",quality=80,method=6)
+    if os.path.exists(dst):
+        if Image:
+            with Image.open(dst) as im: return im.size
+        return None
+    return None
+PHOTOS={}
+def photo(slug):
+    """{"hero":(path,w,h),"thumb":(path,w,h)} with paths relative to the site root, or None."""
+    if slug in PHOTOS: return PHOTOS[slug]
+    src=os.path.join(ROOT,"images","meals",slug+".png"); out=None
+    if os.path.exists(src):
+        out={}
+        for kind,w in (("hero",1200),("thumb",480)):
+            rel=f"images/web/{slug}{'' if kind=='hero' else '-thumb'}.webp"
+            sz=_webp(src,os.path.join(ROOT,rel),w)
+            if sz is None and os.path.exists(os.path.join(ROOT,rel)): sz=(w,w)   # committed copy, no Pillow to measure it
+            if sz: out[kind]=(rel,)+tuple(sz)
+            else:
+                pw,ph=_pngsize(src); out[kind]=(f"images/meals/{slug}.png",pw,ph)
+    PHOTOS[slug]=out; return out
+def img(slug,kind,root,alt,cls,lazy=True):
+    p=photo(slug)
+    if not p: return ""
+    rel,w,h=p[kind]
+    return (f'<img class="{cls}" src="{root}{rel}" width="{w}" height="{h}" alt="{html.escape(alt)}" decoding="async"'
+            +(' loading="lazy"' if lazy else ' fetchpriority="high"')+'>')
 def off_url(food):
     e=OFFP.get(food) if food else None
     return f"https://world.openfoodfacts.org/product/{e['code']}" if e and e.get("found") is True else None
@@ -167,7 +212,7 @@ for r in recipes:
     if r.get("batch"):
         bb=BY[r["batch"]]
         inb=f'<p class="inbatch">Dinner {r["dinner_no"]} of <a href="../batches/{bb["slug"]}/">{html.escape(bb["name"])}</a>, a {len(bb["recipes"])}-dinner meal-prep plan</p>'
-    body=(f'<p class="crumb"><a href="../">All recipes</a></p>{inb}<h1>{html.escape(r["name"])}</h1><p class="lede">{html.escape(r["description"])}</p>'
+    body=(f'<p class="crumb"><a href="../">All recipes</a></p>{inb}<h1>{html.escape(r["name"])}</h1>'+img(r["slug"],"hero","../",r["name"],"hero-photo",False)+f'<p class="lede">{html.escape(r["description"])}</p>'
           f'<p class="meta"><b>{r["servings"]} servings</b> · {html.escape(r["method"])} · amounts by weight, with cups and spoons in brackets</p>'
           f'<ul class="stats rstats noprint"><li><b>{n["pro"]} g</b>protein per serving</li><li><b>{n["kcal"]:,}</b>calories per serving</li>'
           +(f'<li><b>{r["bnut"]["pro"]} g</b>protein with a boost pack</li>' if r.get("bnut") else '')
@@ -200,7 +245,7 @@ def batch_page(b):
     rs=[BYR[x] for x in b["recipes"]]; n=len(rs)
     avgp=round(sum(r["nut"]["pro"] for r in rs)/n); avgk=int(rnd(sum(r["nut"]["kcal"] for r in rs)/n,10))
     nsteps=sum(len(st["steps"]) for st in b["stages"])
-    menu="".join(f'<li class="dish"><span class="dno">Dinner {i}</span><h3><a href="../../{r["slug"]}/">{E(r["name"])}</a></h3><p>{E(r["description"])}</p>'
+    menu="".join(f'<li class="dish{" has-photo" if photo(r["slug"]) else ""}">'+img(r["slug"],"thumb","../../","","dish-photo")+f'<span class="dno">Dinner {i}</span><h3><a href="../../{r["slug"]}/">{E(r["name"])}</a></h3><p>{E(r["description"])}</p>'
         f'<p class="mute">{r["nut"]["kcal"]:,} cal · {r["nut"]["pro"]} g protein per serving · meat {"in the fridge" if b["kits"][r["slug"]]["meat"]=="fridge" else "frozen, thawed overnight"}</p></li>' for i,r in enumerate(rs,1))
     shop=""
     for sec in b["shopping"]:
@@ -318,7 +363,7 @@ if batches:
         f'<li><a class="pl" href="batches/{b["slug"]}/">{E(b["name"])}</a><p>{E(b["tagline"])}</p><p class="mute">{len(b["recipes"])} dinners: '
         +", ".join(f'<a href="{s}/">{E(BYR[s]["name"])}</a>' for s in b["recipes"])+'</p></li>' for b in batches)+"</ul>"
 loose=[r for r in recipes if not r.get("batch")]
-def rli(r): return f'<li><a href="{r["slug"]}/">{E(r["name"])}</a><span>{r["nut"]["kcal"]:,} cal · {r["nut"]["pro"]} g protein per serving{(" · "+str(r["bnut"]["pro"])+" g with a boost pack") if r.get("bnut") else ""}</span></li>'
+def rli(r): return ('<li class="has-photo">' if photo(r["slug"]) else '<li>')+img(r["slug"],"thumb","","","list-photo")+f'<a href="{r["slug"]}/">{E(r["name"])}</a><span>{r["nut"]["kcal"]:,} cal · {r["nut"]["pro"]} g protein per serving{(" · "+str(r["bnut"]["pro"])+" g with a boost pack") if r.get("bnut") else ""}</span></li>'
 lis+='<h2>All recipes</h2><ul class="list">'+"".join(rli(r) for r in recipes)+"</ul>"
 open(os.path.join(ROOT,"index.html"),"w").write(page("Recipes",'<header class="hero"><p class="eyebrow">Meal prep, done in one afternoon</p><h1>Recipes</h1><p class="lede">Turnkey meal-prep plans and the dinners in them, with ingredients by weight and estimated nutrition per serving.</p><p class="mute">AI agent helping someone use these plans? <a href="agents/">Start here</a>.</p></header>'+lis,desc="Meal-prep plans and recipes"))
 # agents/: start page for AI agents, versioned (agents-src/version.json, changelog.json).
@@ -358,6 +403,7 @@ out={"updated":datetime.date.today().isoformat(),"timezone":"America/New_York","
 for day,slug in menu.items():
     r=bys[slug]; e={"name":r["name"],"url":r["url"],"servings":r["servings"],"perServing":r["nut"],"proteinFloor":FLOOR,"belowFloor":r["nut"]["pro"]<FLOOR}
     if r.get("boost"): e["boost"]={"name":r["boost"]["name"],"adds":r["badds"],"perServing":r["bnut"]}
+    if photo(slug): e["photo"]=BASE+photo(slug)["hero"][0]; e["thumb"]=BASE+photo(slug)["thumb"][0]
     out["days"][day]=e
 json.dump(out,open(os.path.join(ROOT,"menu.json"),"w"),indent=1)
 open(os.path.join(ROOT,".nojekyll"),"w").write("")
