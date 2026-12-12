@@ -45,7 +45,7 @@ Example (trimmed):
 {
  "name": "Sausage & Broccoli Pasta",
  "batch": "creamy-italian-trattoria",
- "servings": 3,
+ "servings": 5,
  "method": "Skillet",
  "adapted": "https://www.homechef.com/meals/easy-sausage-and-broccoli-pasta",
  "description": "One or two sentences that sell the dish.",
@@ -122,9 +122,9 @@ python3 build.py
 These come from the owner. Follow them unless an issue or the owner says otherwise for a specific recipe.
 
 ### Portions and units
-- **Serves 3, as real plates.** The first batch ran large: recipes sized with the rules as first written (57 g dry pasta and 110 to 170 g raw meat per serving, plus vegetables and sauce) fed about 5, not 3. Size new recipes smaller, at roughly 60% of those amounts. `data/sausage-broccoli-pasta.json` is the model: 200 g raw meat, 100 g dry pasta and about 185 g of sauce for 3.
-- Meal-kit recipes are often for 2 or 4 servings and are generous; scale them to 3 real plates, not to 3 kit portions.
-- Rough sizes for 3 plates: about 200 to 255 g raw meat in a mixed dish, 3 cutlets of about 115 g (4 oz), or 3 fish fillets of about 115 to 130 g; about 100 g dry pasta or rice, or 300 g cooked rice; generous sauce. Every recipe on the site was resized to this in December 2026.
+- **Serves 5, as real plates.** Leftovers become lunches, or feed the whole family when everyone is home. A plate is about 60% of the first batch's portions (57 g dry pasta and 110 to 170 g raw meat per serving fed about 5 from a recipe "for 3"). `data/sausage-broccoli-pasta.json` is the model: 335 g raw meat, 165 g dry pasta and generous sauce for 5.
+- Meal-kit recipes are often for 2 or 4 servings and are generous; scale them to 5 real plates, not to 5 kit portions.
+- Rough sizes for 5 plates: about 335 to 425 g raw meat in a mixed dish, 5 cutlets of about 115 g (4 oz), or 5 fish fillets of about 115 to 130 g; about 165 g dry pasta or rice, or about 480 g cooked rice (2 microwave pouches); generous sauce. Every recipe on the site was set to this in December 2026.
 - **Grams first, volume beside it:** "120 g (1/2 cup) heavy whipping cream". Both, always.
 - **Pasta: about 33 g dry per serving** in a dish with meat, vegetables and sauce. (The first rule, 57 g / 2 oz, fed about 5 people from a recipe for 3.)
 - **Garlic: jarred minced, 5 g (1 tsp) per clove.**

@@ -1,73 +1,73 @@
 {
  "name": "Steak Gnocchi Gratin with Mushrooms",
- "servings": 3,
+ "servings": 5,
  "method": "Skillet",
  "adapted": "https://www.homechef.com/meals/steak-gnocchi-gratin-afd08f52-f08c-4a75-af0c-7b64c02c1aa1",
- "description": "Crispy pan-browned gnocchi and seared lean steak with mushrooms in a creamy mozzarella and dill sauce. Sized for three real plates; the sauce and vegetables are made ahead, and the gnocchi browns at dinner so it stays crisp.",
+ "description": "Crispy pan-browned gnocchi and seared lean steak with mushrooms in a creamy mozzarella and dill sauce. Sized for five real plates; the sauce and vegetables are made ahead, and the gnocchi browns at dinner so it stays crisp.",
  "ingredients": [
   {
-   "line": "255 g (9 oz) lean top sirloin steak strips, trimmed of visible fat",
-   "track": "255 g (9 oz) raw beef top sirloin, trimmed, strips",
+   "line": "425 g (15 oz) lean top sirloin steak strips, trimmed of visible fat",
+   "track": "425 g (15 oz) raw beef top sirloin, trimmed, strips",
    "food": "sirloin",
-   "g": 255
+   "g": 425
   },
   {
-   "line": "1 g (1/2 tsp) Great Value Garlic Powder",
-   "track": "1 g (1/2 tsp) garlic powder",
+   "line": "1.5 g (3/4 tsp) Great Value Garlic Powder",
+   "track": "1.5 g (3/4 tsp) garlic powder",
    "food": "gpowder",
-   "g": 1
+   "g": 1.5
   },
   {
-   "line": "1 g (1/2 tsp) ground black pepper, divided",
-   "track": "1 g (1/2 tsp) black pepper"
+   "line": "1.5 g (3/4 tsp) ground black pepper, divided",
+   "track": "1.5 g (3/4 tsp) black pepper"
   },
   {
-   "line": "9 g (2 tsp) olive oil, divided",
+   "line": "13.5 g (1 Tbsp) olive oil, divided",
    "food": "oil",
-   "g": 9
+   "g": 13.5
   },
   {
-   "line": "300 g (10.5 oz, about 3/5 of an 18 oz package) shelf-stable potato gnocchi",
+   "line": "510 g (18 oz, one package) shelf-stable potato gnocchi",
    "food": "gnocchi",
-   "g": 300
+   "g": 510
   },
   {
-   "line": "120 g (4 oz, about 1 3/4 cups) sliced cremini mushrooms",
+   "line": "200 g (7 oz, about 3 cups) sliced cremini mushrooms",
    "food": "mushroom",
-   "g": 120
+   "g": 200
   },
   {
-   "line": "20 g (2) green onions, thinly sliced, whites and tops kept apart",
+   "line": "35 g (3) green onions, thinly sliced, whites and tops kept apart",
    "food": "greenonion",
-   "g": 20
-  },
-  {
-   "line": "1 g (pinch) salt"
-  },
-  {
-   "line": "120 g (1/2 cup) low-sodium beef broth",
-   "food": "beefbroth_ls",
-   "g": 120
-  },
-  {
-   "line": "35 g (2 1/2 Tbsp) Great Value Original Cream Cheese",
-   "track": "35 g (2 1/2 Tbsp) Philadelphia Original Cream Cheese",
-   "food": "ccheese",
    "g": 35
   },
   {
-   "line": "60 g (1/2 cup) shredded low-moisture part-skim mozzarella",
-   "food": "mozz",
-   "g": 60
+   "line": "1.5 g (1/4 tsp) salt"
   },
   {
-   "line": "0.5 g (1/2 tsp) dried dill"
+   "line": "200 g (3/4 cup plus 1 Tbsp) low-sodium beef broth",
+   "food": "beefbroth_ls",
+   "g": 200
+  },
+  {
+   "line": "58 g (1/4 cup) Great Value Original Cream Cheese",
+   "track": "58 g (1/4 cup) Philadelphia Original Cream Cheese",
+   "food": "ccheese",
+   "g": 58
+  },
+  {
+   "line": "100 g (about 7/8 cup) shredded low-moisture part-skim mozzarella",
+   "food": "mozz",
+   "g": 100
+  },
+  {
+   "line": "0.8 g (3/4 tsp) dried dill"
   }
  ],
  "ahead": [
   "Toss the steak with the garlic powder and a pinch of pepper. Seal in a bag and refrigerate; raw steak keeps 3 to 5 days in the fridge.",
   "Bag the mushrooms with the green onion whites and the salt. Bag the green onion tops separately.",
-  "Sauce: bring the broth to a simmer, stir in the cream cheese until smooth, then the dill and mozzarella until melted and thick. Add the rest of the pepper, cool and jar. Weigh 300 g (10.5 oz) gnocchi into a bag; save the rest for another meal."
+  "Sauce: bring the broth to a simmer, stir in the cream cheese until smooth, then the dill and mozzarella until melted and thick. Add the rest of the pepper, cool and jar. Keep the whole 510 g (18 oz) gnocchi package for dinner."
  ],
  "equipment": [
   "Large nonstick skillet, 30 cm (12 in)",
@@ -78,9 +78,9 @@
   "Microwave and a microwave-safe bowl (only for a boost pack)"
  ],
  "dinner": [
-  "Heat 7 g (1 1/2 tsp) oil in a nonstick skillet over medium-high. Add the gnocchi and brown 5 to 7 minutes, stirring now and then, until golden. Move to a plate.",
-  "Same pan: add 2 g (1/2 tsp) oil, tip in the steak and sear 2 to 3 minutes until it starts to brown. Add the mushroom bag and cook 3 to 5 minutes until the mushrooms are tender and the steak reaches 63 °C / 145 °F.",
-  "Turn to low. Add the sauce and the gnocchi and stir 1 to 2 minutes until hot and coated (a splash of water if thick). Top with the green onion tops."
+  "Heat 11 g (2 1/2 tsp) oil in a nonstick skillet over medium-high. Add the gnocchi and brown 6 to 8 minutes, stirring now and then, until golden (in two batches if needed). Move to a plate.",
+  "Same pan: add 2.5 g (1/2 tsp) oil, tip in the steak and sear 2 to 3 minutes until it starts to brown. Add the mushroom bag and cook 4 to 6 minutes until the mushrooms are tender and the steak reaches 63 °C / 145 °F.",
+  "Turn to low. Add the sauce and the gnocchi and stir 2 to 3 minutes until hot and coated (a splash of water if thick). Top with the green onion tops."
  ],
  "boost": {
   "name": "Turkey boost pack",
