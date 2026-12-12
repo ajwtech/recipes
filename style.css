@@ -95,16 +95,28 @@ section,.dish,.kit,.plans li,.stage,.list li{scroll-margin-top:16px}
 .list li.has-photo{justify-content:flex-start}.list-photo{flex:0 0 auto;width:56px;height:56px;object-fit:cover;border-radius:12px;background:var(--line)}
 .list li.has-photo span{flex-basis:100%;margin-left:72px;margin-top:-10px}
 @media print{.hero-photo,.dish-photo,.list-photo{display:none}}
-/* menu-first "served to us" cards */
-.courses{list-style:none;padding:0;margin:1rem 0;display:grid;gap:1rem;grid-template-columns:repeat(auto-fill,minmax(260px,1fr))}
-.courses li{border:1px solid var(--line,#ddd);border-radius:14px;overflow:hidden;background:var(--card,#fff)}
-.courses a{display:block;color:inherit;text-decoration:none;padding:0 0 1rem}
-.courses .course-photo{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;margin:0 0 .75rem}
-.courses li:not(.has-photo) a{padding-top:1rem}
-.courses .cday,.courses h3,.courses p{margin-left:1rem;margin-right:1rem}
-.courses .cday{display:block;font-size:.8rem;letter-spacing:.06em;text-transform:uppercase;opacity:.7}
-.courses h3{margin-top:.2rem;margin-bottom:.35rem}
-.courses p{margin-top:0;margin-bottom:.4rem}
-.courses .cnut{font-size:.9rem;opacity:.8}
-.courses a:hover h3{text-decoration:underline}
+/* menu-first "served to us" cards: whole photo on top, text below on a solid card */
+.courses{list-style:none;padding:0;margin:1rem 0;display:grid;gap:16px;grid-template-columns:repeat(auto-fill,minmax(260px,1fr))}
+.courses li{border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--pan);color:var(--ink)}
+.courses a{display:flex;flex-direction:column;height:100%;color:var(--ink);text-decoration:none;padding:0 0 14px}
+.courses .course-photo{display:block;width:100%;height:auto;max-height:none;object-fit:contain;background:var(--pan2);margin:0 0 12px}
+.courses li:not(.has-photo) a{padding-top:14px}
+.courses .cday,.courses h3,.courses p{margin-left:16px;margin-right:16px;color:var(--ink)}
+.courses .cday{display:block;font-size:13px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--mute)}
+.courses h3{margin-top:4px;margin-bottom:6px;font-size:19px;line-height:1.25}
+.courses p{margin-top:0;margin-bottom:6px;font-size:15px;line-height:1.45}
+.courses .cnut{font-size:14px;font-weight:600;color:var(--mute)}
+.courses a:hover h3{color:var(--acc)}
 @media print{.courses{display:none}}
+/* All recipes: square photo cards, name and numbers under the photo */
+.rcards{list-style:none;padding:0;margin:12px 0;display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(160px,1fr))}
+.rcard{margin:0;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--pan);box-shadow:var(--glow)}
+.rcard a{display:flex;flex-direction:column;height:100%;color:var(--ink);text-decoration:none}
+.rcard .rc-photo{display:block;width:100%;height:auto;aspect-ratio:1/1;object-fit:cover;background:var(--pan2)}
+.rcard .rc-none{display:flex;align-items:center;justify-content:center;color:var(--mute);font-size:13px}
+.rcard b{display:block;padding:10px 12px 4px;font-size:16px;line-height:1.25;color:var(--ink)}
+.rcard span:not(.rc-photo){display:block;padding:0 12px 12px;font-size:13px;line-height:1.35;color:var(--mute)}
+.rcard:hover{border-color:var(--acc)}
+.rcard:hover b{color:var(--acc)}
+@media (min-width:720px){.rcards{grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:16px}}
+@media print{.rc-photo{display:none}}

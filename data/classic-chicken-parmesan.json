@@ -4,7 +4,7 @@
  "servings": 5,
  "method": "Air fryer",
  "adapted": "https://www.homechef.com/meals/classic-chicken-parmesan-d92f5d2d-b361-44dc-9749-3466e3f61b75",
- "description": "Five breaded chicken cutlets, about 115 g (4 oz) each, air-fried until golden, topped with marinara and melted mozzarella, with garlicky broccoli on the side. The cutlets are pounded and breaded raw on prep day and frozen flat; at dinner they go in the air fryer instead of a pan of oil.",
+ "description": "Five breaded chicken cutlets, about 115 g (4 oz) each, air-fried until golden, topped with marinara and melted mozzarella, with a small side of angel hair in marinara and garlicky broccoli. The cutlets are pounded and breaded raw on prep day and frozen flat; at dinner they go in the air fryer instead of a pan of oil.",
  "ingredients": [
   {
    "line": "575 g (1 1/4 lb) Wellsley Farms boneless skinless chicken breasts, cut into 5 cutlets of about 115 g (4 oz)",
@@ -40,9 +40,14 @@
    "line": "Cooking spray"
   },
   {
-   "line": "215 g (3/4 cup plus 1 1/2 Tbsp) marinara sauce, a lower-sodium jar",
+   "line": "315 g (1 1/4 cups plus 1 Tbsp) marinara sauce, a lower-sodium jar, 100 g of it for the pasta",
    "food": "marinara",
-   "g": 215
+   "g": 315
+  },
+  {
+   "line": "140 g (5 oz) Rao's Homemade angel hair (capellini), dry, a small side",
+   "food": "pasta_dry",
+   "g": 140
   },
   {
    "line": "0.5 g (1/4 tsp) red pepper flakes"
@@ -67,10 +72,11 @@
  "ahead": [
   "Pound the cutlets 6 mm (1/4 in) thick between sheets of plastic wrap. Season with 2.5 g (1/2 tsp, scant) salt and the pepper; mix the breadcrumbs and Parmesan on a plate. Brush the cutlets with 7.5 g (1 1/2 tsp) oil and press both sides into the crumbs.",
   "Lay the 5 cutlets flat in a gallon bag (two if they overlap) with parchment between them, seal and freeze flat. Thaw in the fridge overnight before cooking.",
-  "Stir the red pepper flakes into the marinara and jar it. Bag the mozzarella. Bag the broccoli with the garlic powder, the rest of the salt and 7.5 g (1 1/2 tsp) oil; refrigerate."
+  "Stir the red pepper flakes into the marinara and jar it. Bag the mozzarella and weigh the angel hair into a bag. Bag the broccoli with the garlic powder, the rest of the salt and 7.5 g (1 1/2 tsp) oil; refrigerate."
  ],
  "equipment": [
   "Air fryer",
+  "Pot and colander for the pasta",
   "Tongs",
   "Large microwave-safe bowl with a lid or plate",
   "Instant-read thermometer",
@@ -78,8 +84,8 @@
  ],
  "dinner": [
   "Spray the cutlets lightly with cooking spray and lay them in the air fryer basket in one layer, in batches if needed. Air fry at 200 °C / 400 °F for 10 to 12 minutes, flipping halfway, until golden.",
-  "Meanwhile, microwave the broccoli covered with 35 g (2 Tbsp plus 1 tsp) water for 5 to 6 minutes.",
-  "Spoon the marinara over the cutlets and top with the mozzarella. Air fry 2 to 3 minutes more (in batches if needed), until the cheese melts and the chicken reaches 74 °C / 165 °F. Serve with the broccoli."
+  "Meanwhile, boil the angel hair in salted water 3 to 4 minutes, drain and toss with 100 g (1/3 cup plus 1 Tbsp) of the marinara. Microwave the broccoli covered with 35 g (2 Tbsp plus 1 tsp) water for 5 to 6 minutes.",
+  "Spoon the rest of the marinara over the cutlets and top with the mozzarella. Air fry 2 to 3 minutes more (in batches if needed), until the cheese melts and the chicken reaches 74 °C / 165 °F. Serve with the angel hair and broccoli."
  ],
  "boost": {
   "name": "Turkey boost pack",

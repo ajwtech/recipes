@@ -193,6 +193,206 @@
      "k": 720
     }
    }
+  },
+  "2026-12-14": {
+   "name": "Classic Chicken Parmesan",
+   "url": "https://ajwtech.github.io/recipes/classic-chicken-parmesan/",
+   "servings": 5,
+   "perServing": {
+    "kcal": 450,
+    "fat": 13,
+    "sat": 5.0,
+    "trans": 0.0,
+    "chol": 85,
+    "na": 1100,
+    "carb": 46,
+    "fib": 5,
+    "sug": 7,
+    "add": 0,
+    "pro": 40,
+    "vd": 0.2,
+    "ca": 320,
+    "fe": 3.5,
+    "k": 1110
+   },
+   "proteinFloor": 30,
+   "belowFloor": false,
+   "boost": {
+    "name": "Turkey boost pack",
+    "adds": {
+     "kcal": 150,
+     "pro": 22
+    },
+    "perServing": {
+     "kcal": 610,
+     "fat": 21,
+     "sat": 8,
+     "trans": 0.5,
+     "chol": 165,
+     "na": 1200,
+     "carb": 46,
+     "fib": 5,
+     "sug": 7,
+     "add": 0,
+     "pro": 63,
+     "vd": 0.6,
+     "ca": 350,
+     "fe": 4.6,
+     "k": 1380
+    }
+   },
+   "photo": "https://ajwtech.github.io/recipes/images/web/classic-chicken-parmesan.webp",
+   "thumb": "https://ajwtech.github.io/recipes/images/web/classic-chicken-parmesan-thumb.webp"
+  },
+  "2026-12-15": {
+   "name": "Herby Feta Beef Bowl",
+   "url": "https://ajwtech.github.io/recipes/herby-feta-beef-bowl/",
+   "servings": 5,
+   "perServing": {
+    "kcal": 400,
+    "fat": 15,
+    "sat": 4.5,
+    "trans": 0.0,
+    "chol": 60,
+    "na": 580,
+    "carb": 38,
+    "fib": 2,
+    "sug": 3,
+    "add": 0,
+    "pro": 27,
+    "vd": 0.1,
+    "ca": 140,
+    "fe": 3.8,
+    "k": 720
+   },
+   "proteinFloor": 30,
+   "belowFloor": true,
+   "boost": {
+    "name": "Turkey boost pack",
+    "adds": {
+     "kcal": 150,
+     "pro": 22
+    },
+    "perServing": {
+     "kcal": 550,
+     "fat": 23,
+     "sat": 8,
+     "trans": 0.0,
+     "chol": 140,
+     "na": 680,
+     "carb": 38,
+     "fib": 2,
+     "sug": 3,
+     "add": 0,
+     "pro": 49,
+     "vd": 0.5,
+     "ca": 160,
+     "fe": 4.9,
+     "k": 990
+    }
+   },
+   "photo": "https://ajwtech.github.io/recipes/images/web/herby-feta-beef-bowl.webp",
+   "thumb": "https://ajwtech.github.io/recipes/images/web/herby-feta-beef-bowl-thumb.webp"
+  },
+  "2026-12-17": {
+   "name": "Paprika Chicken & Potato Soup",
+   "url": "https://ajwtech.github.io/recipes/paprika-chicken-potato-soup/",
+   "servings": 5,
+   "perServing": {
+    "kcal": 350,
+    "fat": 15,
+    "sat": 7,
+    "trans": 0.5,
+    "chol": 95,
+    "na": 770,
+    "carb": 22,
+    "fib": 3,
+    "sug": 3,
+    "add": 0,
+    "pro": 33,
+    "vd": 0.4,
+    "ca": 70,
+    "fe": 1.8,
+    "k": 1200
+   },
+   "proteinFloor": 30,
+   "belowFloor": false,
+   "boost": {
+    "name": "Turkey boost pack",
+    "adds": {
+     "kcal": 150,
+     "pro": 22
+    },
+    "perServing": {
+     "kcal": 500,
+     "fat": 23,
+     "sat": 10,
+     "trans": 0.5,
+     "chol": 175,
+     "na": 870,
+     "carb": 22,
+     "fib": 3,
+     "sug": 3,
+     "add": 0,
+     "pro": 56,
+     "vd": 0.7,
+     "ca": 100,
+     "fe": 2.9,
+     "k": 1470
+    }
+   },
+   "photo": "https://ajwtech.github.io/recipes/images/web/paprika-chicken-potato-soup.webp",
+   "thumb": "https://ajwtech.github.io/recipes/images/web/paprika-chicken-potato-soup-thumb.webp"
+  },
+  "2026-12-18": {
+   "name": "Chicken Yum Yum Bowl",
+   "url": "https://ajwtech.github.io/recipes/chicken-yum-yum-bowl/",
+   "servings": 5,
+   "perServing": {
+    "kcal": 390,
+    "fat": 12,
+    "sat": 3.5,
+    "trans": 0.0,
+    "chol": 60,
+    "na": 790,
+    "carb": 49,
+    "fib": 3,
+    "sug": 13,
+    "add": 9,
+    "pro": 22,
+    "vd": 0.1,
+    "ca": 60,
+    "fe": 2.2,
+    "k": 650
+   },
+   "proteinFloor": 30,
+   "belowFloor": true,
+   "boost": {
+    "name": "Turkey boost pack",
+    "adds": {
+     "kcal": 150,
+     "pro": 22
+    },
+    "perServing": {
+     "kcal": 540,
+     "fat": 20,
+     "sat": 7,
+     "trans": 0.5,
+     "chol": 140,
+     "na": 880,
+     "carb": 49,
+     "fib": 3,
+     "sug": 13,
+     "add": 9,
+     "pro": 45,
+     "vd": 0.5,
+     "ca": 80,
+     "fe": 3.4,
+     "k": 920
+    }
+   },
+   "photo": "https://ajwtech.github.io/recipes/images/web/chicken-yum-yum-bowl.webp",
+   "thumb": "https://ajwtech.github.io/recipes/images/web/chicken-yum-yum-bowl-thumb.webp"
   }
  }
 }

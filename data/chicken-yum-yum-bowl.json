@@ -4,7 +4,7 @@
  "servings": 5,
  "method": "Skillet",
  "adapted": "https://www.homechef.com/meals/chicken-yum-yum-bowl",
- "description": "Crispy cornstarch-coated chicken with broccoli and carrots in a sweet orange-soy glaze, over buttered rice with shredded cabbage and a creamy-sweet yum yum sauce. Sized for five real plates; everything but the sear and the rice is made ahead.",
+ "description": "Crispy cornstarch-coated chicken with broccoli and cabbage slaw in a sweet orange-soy glaze, over buttered rice with crisp slaw and a creamy-sweet yum yum sauce. Sized for five real plates; everything but the sear and the rice is made ahead.",
  "ingredients": [
   {
    "line": "425 g (15 oz) Wellsley Farms boneless skinless chicken breasts, diced 2 cm (3/4 in)",
@@ -36,9 +36,9 @@
    "g": 140
   },
   {
-   "line": "65 g (1 small) carrot, thinly sliced",
-   "food": "carrot",
-   "g": 65
+   "line": "100 g (1 1/3 cups) coleslaw mix (shredded cabbage and carrot), for the pan",
+   "food": "coleslaw",
+   "g": 100
   },
   {
    "line": "35 g (2 1/2) green onions, sliced, white and green parts kept apart",
@@ -79,9 +79,9 @@
    "line": "7 g (1 1/4 tsp) sambal oelek, optional, to taste"
   },
   {
-   "line": "85 g (1 1/4 cups) green cabbage, finely shredded",
-   "food": "cabbage",
-   "g": 85
+   "line": "150 g (2 cups) coleslaw mix, for the topping",
+   "food": "coleslaw",
+   "g": 150
   },
   {
    "line": "480 g (17 oz, 2 pouches) microwave white rice, such as Ben's Original Ready Rice Jasmine (8.5 oz pouches), heated at dinner",
@@ -101,7 +101,7 @@
  ],
  "ahead": [
   "Pat the chicken dry. Shake it in a bag with the salt, pepper and cornstarch until coated. Seal in one layer and freeze; thaw in the fridge overnight before cooking.",
-  "Bag the broccoli and carrot together. Put the green onion whites in a small bag, and the green onion tops with the cabbage in another.",
+  "Bag the broccoli with 100 g of the coleslaw mix. Put the green onion whites in a small bag, and the green onion tops with the other 150 g of coleslaw mix in another.",
   "Pan sauce jar: orange juice, soy sauce, honey and sesame oil (the honey and soy stand in for Home Chef's sweet thick soy sauce). Yum yum sauce jar: garlic sesame sauce, ketchup and sambal to taste. Refrigerate both."
  ],
  "equipment": [
@@ -114,8 +114,8 @@
  ],
  "dinner": [
   "Heat the oil in the skillet over medium-high. Sear the chicken from the bag, in two batches if crowded, 5 to 7 minutes, stirring once golden, until cooked through (74 °C / 165 °F). Meanwhile, heat the 2 rice pouches and stir in the butter.",
-  "Microwave the broccoli and carrot covered with 35 g (2 Tbsp plus 1 tsp) water 4 to 5 minutes. Add them, the green onion whites and the pan sauce to the chicken. Simmer, stirring, 3 to 4 minutes until slightly thick, adding water 1 tsp at a time if needed.",
-  "Serve the chicken over the rice. Top with the cabbage, green onion tops and yum yum sauce."
+  "Microwave the broccoli and slaw covered with 35 g (2 Tbsp plus 1 tsp) water 4 to 5 minutes. Add them, the green onion whites and the pan sauce to the chicken. Simmer, stirring, 3 to 4 minutes until slightly thick, adding water 1 tsp at a time if needed.",
+  "Serve the chicken over the rice. Top with the slaw, green onion tops and yum yum sauce."
  ],
  "boost": {
   "name": "Turkey boost pack",
