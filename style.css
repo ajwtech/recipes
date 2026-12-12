@@ -89,3 +89,9 @@ section,.dish,.kit,.plans li,.stage,.list li{scroll-margin-top:16px}
  .noprint,.off{display:none!important}main{padding:0}.kit{break-inside:avoid;break-after:page;border:2px solid #000;border-radius:8px}.kit:last-of-type{break-after:auto}
  body[data-only]:not([data-only="all"]) .kit{display:none}body[data-only="kit1"] #kit1,body[data-only="kit2"] #kit2,body[data-only="kit3"] #kit3,body[data-only="kit4"] #kit4,body[data-only="kit5"] #kit5,body[data-only="kit6"] #kit6{display:block}
  body[data-batch] main>section:not(#kits){display:none}.kb{grid-template-columns:minmax(0,1fr) 3in}.cols>.nf{position:static}}
+
+.hero-photo{display:block;width:100%;height:auto;aspect-ratio:16/10;object-fit:cover;border-radius:20px;margin:6px 0 14px;background:var(--pan);border:1px solid var(--line)}
+.dish-photo{display:block;width:calc(100% + 36px);height:auto;aspect-ratio:16/10;object-fit:cover;margin:-18px -18px 12px;border-radius:20px 20px 0 0;background:var(--line)}
+.list li.has-photo{justify-content:flex-start}.list-photo{flex:0 0 auto;width:56px;height:56px;object-fit:cover;border-radius:12px;background:var(--line)}
+.list li.has-photo span{flex-basis:100%;margin-left:72px;margin-top:-10px}
+@media print{.hero-photo,.dish-photo,.list-photo{display:none}}

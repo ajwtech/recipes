@@ -99,6 +99,12 @@ Follow the "Meal-prep plans (batches)" section of `README.md`. In short: write t
 
 Kit storage rule: the first dinner's meat (and any steak or non-meat parts) goes in the fridge; the rest of the raw meat is frozen, labelled with the night to pull it, and thawed in the fridge overnight.
 
+## Meal photos
+
+- A photo for a recipe goes in `images/meals/<slug>.png`, named exactly like the recipe's data file. The owner's own tool adds these; don't edit or replace them.
+- `build.py` shows the photo at the top of the recipe page and as a thumbnail in the recipe list and the batch menu. With Pillow installed it writes small WebP copies to `images/web/` (commit them with the pages); without Pillow the pages use the PNG. A recipe with no photo simply has none.
+- `menu.json` gets `photo` and `thumb` URLs for dates whose recipe has a photo.
+
 ## Build and check
 
 ```sh
