@@ -29,7 +29,12 @@ async function press(page, loc, touch) {
   const x = b.x + b.width / 2, y = b.y + b.height / 2;
   if (x < 0 || y < 0 || x > vp.width || y > vp.height) throw new Error(`button is off screen at ${Math.round(x)},${Math.round(y)} (screen ${vp.width}x${vp.height}): ${await loc.innerText().catch(() => '')}`);
   // a button behind the header or the bottom bar can't be pressed by a person either
-  const cover = await page.evaluate(([x, y]) => { const e = document.elementFromPoint(x, y); const c = e && e.closest('.wrap,#jumps,dialog,#tour,.tour'); return c ? (c.id || c.className) : null; }, [x, y]);
+  const cover = await loc.evaluate((el, [x, y]) => {
+    const e = document.elementFromPoint(x, y);
+    if (!e || el.contains(e) || e.contains(el)) return null;
+    const c = e.closest('.wrap,#jumps,dialog,#tour,.tour');
+    return c && !c.contains(el) ? (c.id || c.className) : null;
+  }, [x, y]);
   if (cover) throw new Error(`button is hidden behind ${cover} at ${Math.round(x)},${Math.round(y)}: ${await loc.innerText().catch(() => '')}`);
   if (touch) await page.touchscreen.tap(x, y); else await page.mouse.click(x, y);
 }

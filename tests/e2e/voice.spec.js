@@ -44,8 +44,10 @@ test('Chef can mark another night cooked with the kitchen commands', async ({ pa
   const days = await page.evaluate(() => window.KL_VOICE.days());
   const day = days[days.length - 1];
   await page.evaluate(d => window.KL_VOICE.act(['cook ' + d, 'mark it done']), day);
-  await expect(page.locator('#sub')).toContainText(/cooked/);
+  // the page may move on to the week's summary once it's ticked; open that night again to check
+  await page.evaluate(d => window.KL_VOICE.act(['cook ' + d]), day);
   await expect(page.locator('#title')).toContainText(day);
+  await expect(page.locator('#sub')).toContainText(/cooked/);
   expect(errors).toEqual([]);
 });
 
