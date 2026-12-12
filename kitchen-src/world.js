@@ -15,7 +15,16 @@ const why = matchMedia('(prefers-reduced-motion: reduce)').matches ? 'reduced mo
   innerWidth < 300 || innerHeight < 420 ? 'small window' : !(() => { const c = document.createElement('canvas'); return c.getContext('webgl2') || c.getContext('webgl'); })() ? 'no WebGL' : '';
 const note = t => { document.documentElement.dataset.world = t; if (/[?&]wdebug=1/.test(location.search)) { const d = document.createElement('div'); d.style.cssText = 'position:fixed;left:8px;top:50%;z-index:9;background:#000;color:#fff;padding:4px 8px;font:12px monospace'; d.textContent = 'world: ' + t; document.body.append(d); } };
 if (why) note('off: ' + why);
-else try { start(); note('on'); } catch (e) { console.warn('world off', e); note('error: ' + (e && e.message)); document.documentElement.classList.remove('world', 'phone'); }
+else {
+  // where the page's parts live before the 3D view borrows them, so a failed start can put them back
+  const parts = ['.head', '#stage', '#foot', '#jumps'].map(s => document.querySelector(s)).filter(Boolean).map(e => [e, e.parentNode, e.nextSibling]);
+  try { start(); note('on'); } catch (e) {
+    console.error('Kitchen Live 3D view failed, showing the flat page', e); note('error: ' + (e && e.message));
+    document.documentElement.classList.remove('world', 'phone');
+    document.querySelectorAll('.wgl,.css3,.wlabels,.wbtns').forEach(x => x.remove());
+    for (const [el, par, next] of parts.slice().reverse()) par.insertBefore(el, next && next.parentNode === par ? next : null);
+  }
+}
 
 function start() {
   const doc = document.documentElement, body = document.body;

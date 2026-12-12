@@ -13,8 +13,10 @@ test.beforeEach(async ({ page }) => {
 async function open(page) {
   const errors = watchErrors(page);
   await page.goto('kitchen/');
-  await expect(page.locator('#title')).not.toBeEmpty();
   await expect(page.locator('html')).toHaveAttribute('data-world', /./);
+  const w = await world(page);
+  if (/^error/.test(w)) throw new Error('3D view failed to start: ' + w + ' | ' + errors.join(' | '));
+  await expect(page.locator('#title')).not.toBeEmpty();
   await page.waitForTimeout(800); // let the 3D view settle
   return errors;
 }
