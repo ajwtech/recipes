@@ -38,10 +38,10 @@
    "g": 100
   },
   {
-   "line": "300 g (1 1/4 cups) Kettle & Fire Chicken Bone Broth",
-   "track": "300 g (1 1/4 cups) chicken bone broth",
+   "line": "360 g (1 1/2 cups) Kettle & Fire Chicken Bone Broth",
+   "track": "360 g (1 1/2 cups) chicken bone broth",
    "food": "bonebroth",
-   "g": 300
+   "g": 360
   },
   {
    "line": "30 g (2 Tbsp) Wellsley Farms Heavy Whipping Cream",
@@ -90,8 +90,8 @@
  ],
  "dinner": [
   "Heat 5 g (1 tsp) oil in a skillet over medium-high. Tip in the chicken and sear 5 to 7 minutes, stirring once golden, until cooked through (74 °C / 165 °F).",
-  "Add the orzo and the broth mixture and bring to a simmer.",
-  "Turn to medium-low and cook 10 to 12 minutes, stirring often, until the orzo is tender, adding the peas for the last 3 minutes (a splash of water if it gets dry). Top with the Parmesan and the bacon crunch."
+  "Add the orzo and the broth mixture, bring to a simmer, then cover and turn to medium-low.",
+  "Cook covered 10 to 12 minutes, stirring every few minutes, until the orzo is tender; add the peas for the last 3 minutes. If it looks dry before the orzo is tender, stir in up to 60 g (1/4 cup) more broth or water. Top with the Parmesan and the bacon crunch."
  ],
  "boost": {
   "name": "Turkey boost pack",
