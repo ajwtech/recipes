@@ -297,13 +297,9 @@ def batch_page(b):
       f'<header class="hero noprint"><p class="eyebrow">{"Proposed menu, not yet approved" if proposed else "Meal-prep plan"}</p><h1>{E(b["name"])}</h1><p class="lede big">{E(b["tagline"])}</p></header>'
       f'<section class="noprint"><h2>{"On the menu" if not proposed else "Proposed dinners"}</h2><ol class="courses">{menu}</ol>'
       f'<ul class="stats"><li><b>{n}</b>dinners</li><li><b>{b["servings"]}</b>plates each</li><li><b>{avgp} g</b>protein per plate, on average</li><li><b>{avgk:,}</b>calories per plate, on average</li>'
-      +("" if proposed else f'<li><b>{nsteps}</b>prep steps</li>')+'</ul></section>')
-    if proposed:
-        body=head+(f'<section class="noprint"><p>{E(b["description"])}</p><p class="mute">This menu is a proposal. The shopping list, prep steps and kit cards appear here once it is approved.</p></section>')
-        out=page(b["name"]+" (proposed menu)",body,None,b["tagline"],"prep","../../")
-        os.makedirs(os.path.join(ROOT,"batches",b["slug"]),exist_ok=True)
-        open(os.path.join(ROOT,"batches",b["slug"],"index.html"),"w").write(out); return
-    body=(head+f'<section class="noprint"><p>{E(b["description"])}</p><ul class="ticks">{hl}</ul></section>'
+      +f'<li><b>{nsteps}</b>prep steps</li>'+'</ul></section>')
+    pnote='<p class="mute">This menu is a proposal. Nothing is bought, prepped or on the calendar until it is approved.</p>' if proposed else ""
+    body=(head+f'<section class="noprint"><p>{E(b["description"])}</p>{pnote}<ul class="ticks">{hl}</ul></section>'
       f'<section class="noprint"><h2>What you need</h2><div class="two"><div><h3>Equipment</h3><ul>{"".join(f"<li>{E(x)}</li>" for x in b["equipment"])}</ul></div>'
       f'<div><h3>Bags and containers</h3><ul>{"".join(f"<li>{E(x)}</li>" for x in b["packaging"])}</ul></div></div></section>'
       f'<section class="noprint"><h2>Shopping list</h2><p class="mute">Totals for the whole plan. Weights first, cups and spoons in brackets.</p><div class="shop">{shop}</div></section>'
@@ -314,7 +310,7 @@ def batch_page(b):
       f'{boost}<section class="noprint"><h2>Storage</h2><ul>{"".join(f"<li>{E(x)}</li>" for x in b["storage"])}</ul></section>')
     ld={"@context":"https://schema.org","@type":"ItemList","name":b["name"],"description":b["tagline"],"url":b["url"],
         "itemListElement":[{"@type":"ListItem","position":i,"url":r["url"],"name":r["name"]} for i,r in enumerate(rs,1)]}
-    out=page(b["name"]+" meal-prep plan",body,ld,b["tagline"],"prep","../../").replace("<body ",f'<body data-batch="{E(b["slug"])}" ',1).replace("</main>","</main>"+JS)
+    out=page(b["name"]+(" (proposed menu)" if proposed else " meal-prep plan"),body,ld,b["tagline"],"prep","../../").replace("<body ",f'<body data-batch="{E(b["slug"])}" ',1).replace("</main>","</main>"+JS)
     os.makedirs(os.path.join(ROOT,"batches",b["slug"]),exist_ok=True)
     open(os.path.join(ROOT,"batches",b["slug"],"index.html"),"w").write(out)
 # Readability check on the steps as they render on the page (the kitchen page renders the same text the same way).
@@ -375,8 +371,7 @@ ol{margin:0;padding-left:1.2em;font-size:15px}.parts{list-style:none;padding:0}.
            f'<div class="bar"><a href="../">Back to {E(b["name"])}</a><button onclick="window.print()">Print</button> Letter paper, 100% scale. Cut on the dashed lines.</div>{body}</body></html>')
     os.makedirs(os.path.join(ROOT,"batches",b["slug"],"labels"),exist_ok=True)
     open(os.path.join(ROOT,"batches",b["slug"],"labels","index.html"),"w").write(html_)
-for b in batches:
-    if not b.get("proposed"): labels_page(b)
+for b in batches: labels_page(b)
 lis=""
 if batches:
     lis+='<h2 id="plans">Meal-prep plans</h2><ul class="plans">'+"".join(
