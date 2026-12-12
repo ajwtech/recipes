@@ -103,12 +103,12 @@ const VOICE=(()=>{
   let g=s.match(/^(?:go to|jump to)? ?step (\d+)$/);if(g&&m==='prep'){const n=+g[1];return C('step:'+n,()=>{S.prepIdx=Math.max(0,Math.min(S._steps.length-1,n-1));render();say(stepText())})}
   if(/^(done|i'?m done|mark (it|that|this)( as)? done|check (it|that|this) off|finished( that)?|that'?s done|got it|cooked|we'?re done)$/.test(s)){
    if(m==='prep'){const s0=S._steps[S.prepIdx];return C('done:prep:'+(s0?s0.r:''),()=>{if(s0&&isT(s0.g('Done')))return reply('That one is already done.');$('[data-pdone]')?.click();setTimeout(()=>{const n=S._steps&&S._steps[S.prepIdx];say(n&&n!==s0?'Done. Next, '+stepText():'Done.')},700)},{once:true})}
-   if(m==='cook')return C('done:cook:'+(cur().day??0),()=>{$('#cooked')?.click();reply('Marked as cooked.')},{once:true});
+   if(m==='cook'){const i=cur().day??0;return C('done:cook:'+i,()=>{const r=dinRow(i);if(!r)return reply('I can’t find that dinner in the sheet.');if(cooked(i))return reply('That one is already marked cooked.');tick('Dinners',r,'Cooked','Cooked by','Cooked '+D.dinners[i].name);reply('Marked as cooked.')},{once:true})}
    if(m==='pull')return C('done:pull:'+(cur().day??0),()=>{$('#moved')?.click();reply('Noted: the meat is in the fridge.')},{once:true})}
   if(/^undo/.test(s)&&m==='prep'){const p=S._steps[Math.max(0,S.prepIdx-1)];return C('undo:'+(p?p.r:''),()=>{if(p&&isT(p.g('Done'))){S.prepIdx=Math.max(0,S.prepIdx-1);render();$('[data-pdone]')?.click();return reply('Undone: '+p.g('Step'))}reply('Nothing to undo there.')},{once:true})}
   g=s.match(/timer.*?(\d+)|(\d+)\s*min/);if(g){const n=+(g[1]||g[2]);return C('timer:'+n,()=>{startTimer(n);reply(`Timer set for ${n} minutes.`)},{once:true})}
   if(/(stop|cancel|clear) (the )?timer/.test(s))return C('timer:off',()=>{S.timer=null;render();reply('Timer stopped.')});
-  if(/how (long|much time)( is)? left|time left/.test(s)&&S.timer)return C('timeleft',()=>{const l=Math.max(0,S.timer.end-Date.now()),mn=Math.floor(l/60000),sc=Math.round(l%60000/1000);reply(`${mn?mn+' minute'+(mn===1?'':'s')+' ':''}${sc} seconds left.`)});
+  if(/how (long|much time)( is)? left|time left/.test(s))return C('timeleft',()=>{if(!S.timer)return reply('No timer is running.');const l=Math.max(0,S.timer.end-Date.now()),mn=Math.floor(l/60000),sc=Math.round(l%60000/1000);reply(`${mn?mn+' minute'+(mn===1?'':'s')+' ':''}${sc} seconds left.`)});
   g=s.match(/^(?:go to|take me to|show me|show|open|walk to|let'?s go to|over to|the) ?(?:the )?(.*)$/);
   if(g){for(const [re,k] of STN)if(re.test(g[1])&&!/what|dinner|for /.test(g[1]))return C('go:'+k,()=>{KL.go(k);after(()=>say(title()))},{loose:true})}
   if(/what('s| is) left|how many (things )?left|still to (unpack|get|buy)/.test(s))return C('left',()=>{const t=tbl('Groceries'),left=t.rows.filter(r=>!isT(r.g('Got it')));apply({mode:'shop'});after(()=>reply(left.length?`${left.length} thing${left.length===1?' is':'s are'} still to unpack: ${left.slice(0,6).map(r=>r.g('Item')).join(', ')}${left.length>6?', and more':''}.`:'Everything is unpacked.'))},{loose:true});
@@ -160,20 +160,29 @@ const VOICE=(()=>{
   catch(e){st.thinking=false;draw();const m={ai_off:'Chef isn’t set up yet: the sheet script needs an AI key.',ai_cap:'Chef has reached today’s limit. Hey Kitchen still works.',busy:'Chef is busy. Try again in a moment.'}[e&&e.code];return reply(m||('Chef didn’t answer'+(e&&e.message?': '+e.message:'.')))}
   st.thinking=false;draw();
   if(j.dup)return;
-  const acts=(j.actions||[]).map(a=>cmd(a)).filter(Boolean);
+  const said=(j.actions||[]).map(String);
   if(j.reply){S.say=esc(j.reply);render();remember('assistant',j.reply);await say(j.reply,who)}
-  for(const a of acts){if(a.k==='sleep')continue;a.go();await quiet()}
+  const slept=await act(said);
   // a few seconds to carry on without the wake word; the gate decides whether each line was meant for Chef
-  if(st.on&&!acts.some(a=>a.k==='sleep')){st.awake=Date.now()+8000;st.awakeFor=who;st.follow=true;st.asked=false;st.held=null;draw()}}
+  if(st.on&&!slept){st.awake=Date.now()+8000;st.awakeFor=who;st.follow=true;st.asked=false;st.held=null;draw()}}
+ // Chef's kitchen commands, run through the same code as "Hey Kitchen". Each command is read just before it runs,
+ // so "cook Saturday" then "mark it done" ticks Saturday's dinner. Returns true if one of them was "stop listening".
+ async function act(said){let slept=false;
+  for(const a0 of said||[]){const a=cmd(a0);if(!a)continue;if(a.k==='sleep'){slept=true;continue}await exec(a,a0,true);await nap(150);await quiet()}
+  return slept}
  // what the page shows right now, for Chef
  function context(){const m=cur().mode,lines=[`Page: ${({shop:'groceries and orders',prep:'prep day',cook:'cooking dinner',pull:'moving tomorrow’s meat to the fridge',glance:'the week',changes:'what changed',done:'the week is done'})[m]||m}.`,`Screen: ${title()}.`];
   if(D.batch)lines.push(`Batch: ${D.batch}, week of ${D.week}.`);
   if(D.dinners.length)lines.push('Dinners: '+D.dinners.map((d,i)=>`${dname(i)} ${d.name}${typeof cooked==='function'&&cooked(i)?' (cooked)':''}`).join('; ')+'.');
+  if(MODE==='sheet'&&typeof MENU!=='undefined'&&MENU&&MENU.days){const t0=Date.now()-8*DAY,t1=Date.now()+15*DAY;
+   const md=Object.keys(MENU.days).sort().filter(k=>{const t=new Date(k+'T12:00:00').getTime();return t>=t0&&t<=t1}).map(k=>{const d=new Date(k+'T12:00:00');return `${DOWL[d.getDay()].slice(0,3)} ${MON3[d.getMonth()]} ${d.getDate()} ${MENU.days[k].name}`});
+   if(md.length)lines.push('Dinner dates on the household menu (calendar and mirror use these; trust them over any older dates): '+md.join('; ')+'.')}
+  for(const b of (PACK.proposed||[]))lines.push(`Proposed batch, not approved yet (nothing bought or prepped for it): ${b.name}: ${b.dinners.join('; ')}.`);
   if(m==='prep'||m==='cook')lines.push('Current step: '+stepText().replace(/\n/g,' '));
   if(m==='prep'&&S._steps)lines.push(`Prep progress: ${S._steps.filter(r=>isT(r.g('Done'))).length} of ${S._steps.length} steps done.`);
   if(S.timer)lines.push(`Timer: ${Math.ceil(Math.max(0,S.timer.end-Date.now())/60000)} minutes left.`);
   lines.push('Time: '+new Date().toLocaleString([], {weekday:'long',hour:'numeric',minute:'2-digit'})+'.');
-  return lines.join('\n').slice(0,2400)}
+  return lines.join('\n').slice(0,3200)}
  function go(who,text){if(who==='kitchen')return run(text,true);if(who===S.who)return chef(text)}
  // ---- UI ----
  function ui(){const top=$('.top');if(!top||$('#hf'))return;
@@ -207,4 +216,5 @@ const VOICE=(()=>{
   const e=d.querySelector('#v11');e.onchange=()=>{pref.provider=e.checked?'eleven':'browser';save();st.warned=false};
   d.showModal()}
  if(canTalk)speechSynthesis.onvoiceschanged=()=>{};
- return{ui,run,say,set,chef,cmd,words,get on(){return st.on},wake(){st.awake=Date.now()+8000;chime();draw()},resume(){if(ls.get('hf',false)&&SR){st.on=true;listen();VID.follow(true);draw()}}}})();
+ return{ui,run,say,set,chef,cmd,act,words,context,days:()=>D.dinners.map((_,i)=>dname(i)),get on(){return st.on},wake(){st.awake=Date.now()+8000;chime();draw()},resume(){if(ls.get('hf',false)&&SR){st.on=true;listen();VID.follow(true);draw()}}}})();
+window.KL_VOICE=VOICE;

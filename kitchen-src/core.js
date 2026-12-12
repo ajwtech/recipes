@@ -10,6 +10,14 @@ const ls={get(k,d){try{const v=localStorage.getItem(PFX+k);return v==null?d:JSON
 const NAMES=MODE==='sheet'&&CFG.names&&CFG.names.length?CFG.names:['Jules','Theo'];
 const PACK=JSON.parse(document.getElementById('data').textContent);const RECIPES=PACK.recipes||{},DEMO=PACK.demo;
 const DAY=86400000,STEP=15*60000;
+/* The household's menu (../menu.json, built from menu-dates.json) is the current word on which night each dinner is.
+   With a connected sheet, a dinner whose recipe is on that menu within two weeks of the sheet's date takes the menu's date,
+   so a dinner moved on the calendar and the mirror moves here too. The demo household keeps its own dates. */
+let MENU=null;
+const menuDate=(slug,dd)=>{if(!MENU||!slug||MODE!=='sheet')return null;let best=null;
+ for(const k in MENU.days){if(!String(MENU.days[k].url||'').replace(/\/$/,'').endsWith('/'+slug))continue;const t=new Date(k+'T12:00:00');
+  if(dd&&Math.abs(t-dd)>15*DAY)continue;if(!best||(dd&&Math.abs(t-dd)<Math.abs(best-dd)))best=t}
+ return best};
 const DOW=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'],DOWL=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'],MON3=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
 const ymd=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
 const label=d=>`${MON3[d.getMonth()]} ${d.getDate()}, ${d.getFullYear()}`,short=d=>`${DOW[d.getDay()]} ${MON3[d.getMonth()]} ${d.getDate()}`;
@@ -84,7 +92,8 @@ function buildFromSheet(){const din=S.tabs.Dinners||[];const h=din[0]||[];const 
  const dinners=rows.map(r=>{const url=String(r[ui]||'');const slug=(url.match(/([^\/?#]+)\/?(?:[?#].*)?$/)||[])[1]||'';const R=RECIPES[slug]||{};
   const dm=String(r[ci]||'').match(/([A-Za-z]{3})[a-z]*\.?\s+(\d{1,2})\s*$/);let dd=null;
   if(dm){dd=new Date(mon.getFullYear(),MON3.indexOf(cap3(dm[1])),+dm[2]);if(dd<new Date(mon.getFullYear(),mon.getMonth(),mon.getDate()-14))dd.setFullYear(dd.getFullYear()+1)}
-  return{date:dd?ymd(dd):'',slug,name:String(r[ni]||R.name||''),url:/^https:\/\//.test(url)?url:(R.url||''),desc:R.desc||'',parts:R.parts||[],steps:R.steps||[],kcal:R.kcal,pro:R.pro,bkcal:R.bkcal,bpro:R.bpro,boost:R.boost||''}}).filter(x=>x.date);
+  {const md=menuDate(slug,dd);if(md)dd=new Date(md.getFullYear(),md.getMonth(),md.getDate())}
+  return{date:dd?ymd(dd):'',slug,name:String(r[ni]||R.name||''),url:/^https:\/\//.test(url)?url:(R.url||''),desc:R.desc||'',parts:R.parts||[],steps:R.steps||[],kcal:R.kcal,pro:R.pro,bkcal:R.bkcal,bpro:R.bpro,boost:R.boost||'',photo:R.photo||'',thumb:R.thumb||''}}).filter(x=>x.date);
  const changed=wk!==D.week;D.week=wk;D.batch=String((rows[0]||[])[bi]||'').replace(/^Batch\s*\d+\s*[:·-]\s*/,'')||'This week';D.dinners=dinners;
  const bk='base_'+wk;let base=ls.get(bk,null);
  if(!base){base={};for(const t of ['Dinners','Prep day','Groceries','Orders']){const v=S.tabs[t]||[[]];const hh=v[0]||[];const clr=hh.map((x,i)=>/^(Got it|Done|Cooked|Checked out)$/.test(x)?i:-1).filter(i=>i>=0),clb=hh.map((x,i)=>/ by$/.test(x)?i:-1).filter(i=>i>=0);
@@ -167,4 +176,4 @@ function cfgLink(){if(!CFG)return '';const s=btoa(unescape(encodeURIComponent(JS
 function saveCfg(url,key,names){url=url.trim();key=key.trim();if(!/^https:\/\/script\.google\.com\/macros\/s\/[\w-]+\/exec$/.test(url))return 'The address should look like https://script.google.com/macros/s/…/exec';if(!key)return 'Paste the key from setKey';
  const n=names.split(',').map(x=>x.trim()).filter(Boolean).slice(0,6);localStorage.setItem('wk_cfg',JSON.stringify({url,key,names:n.length?n:['Me']}));location.reload();return ''}
 function useDemo(){localStorage.removeItem('wk_cfg');location.reload()}
-async function bootData(){if(MODE==='demo'){demoBoot();await load()}else{await load();if(MODE==='sheet')setInterval(()=>{if(!document.hidden&&!S.pending.size)load()},60000)}}
+async function bootData(){if(MODE==='demo'){demoBoot();await load()}else{fetch('../menu.json',{cache:'no-cache'}).then(r=>r.ok?r.json():null).then(j=>{if(j&&j.days){MENU=j;load()}}).catch(()=>{});await load();if(MODE==='sheet')setInterval(()=>{if(!document.hidden&&!S.pending.size)load()},60000)}}

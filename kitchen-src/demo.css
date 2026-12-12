@@ -1,5 +1,5 @@
 .demo-tag{font-style:normal;font-size:11px;letter-spacing:.12em;text-transform:uppercase;border:1px solid currentColor;border-radius:6px;padding:1px 6px;margin-left:6px;vertical-align:middle;opacity:.7}
-body.demo .wrap{padding-bottom:150px}
+html:not(.world) body.demo .wrap{padding-bottom:150px}
 .tour{position:fixed;left:50%;bottom:14px;transform:translateX(-50%);width:min(760px,calc(100vw - 20px));z-index:4;background:color-mix(in srgb,var(--pan,var(--bg)) 86%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid color-mix(in srgb,var(--ink) 16%,transparent);border-radius:20px;padding:12px 14px 10px;box-shadow:0 18px 50px rgba(0,0,0,.35)}
 .tcap{font-size:16px;line-height:1.4;margin-bottom:8px}
 .tbar{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.tbar button{min-height:38px}

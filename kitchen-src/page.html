@@ -103,6 +103,8 @@ a{color:var(--acc)}
 /* glance + done */
 .tile{border-radius:18px;padding:16px;border:1px solid var(--edge);background:var(--pan);display:flex;flex-direction:column;gap:6px}
 .tile.today{border-color:var(--acc);box-shadow:0 0 0 3px color-mix(in srgb,var(--acc) 22%,transparent)}
+.tile .ph{display:block;width:calc(100% + 32px);margin:-16px -16px 6px;aspect-ratio:3/2;object-fit:cover;border-radius:18px 18px 0 0;background:var(--pan2)}
+#headx{display:flex;align-items:center;gap:12px}.cthumb{width:64px;height:64px;border-radius:16px;object-fit:cover;flex:none;background:var(--pan2)}
 .tile h3{font-size:17px;line-height:1.2}.tile .d{font-size:13px;font-weight:800;color:var(--acc)}
 .tiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:16px}
 @media(max-width:760px){.tiles{grid-template-columns:repeat(2,minmax(0,1fr))}}

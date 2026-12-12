@@ -555,10 +555,13 @@ function start() {
   // the cook and prep screens fit the view with no dragging: long steps get smaller type
   const stage = screen.querySelector('#stage'); let fitF = 1; // the screen isn't in the page until the first render
   const setFit = f => { fitF = f; screen.style.setProperty('--fit', f); };
+  // A step screen that fits keeps one fixed height, so moving between steps never moves the view.
   const fit = reset => {
-    if (!/^(cook|prep)$/.test(body.dataset.mode || '')) { if (fitF !== 1) setFit(1); return; }
+    if (!/^(cook|prep)$/.test(body.dataset.mode || '')) { if (fitF !== 1) setFit(1); if (screen.style.height) screen.style.height = ''; return; }
     if (reset && fitF !== 1) setFit(1);
+    screen.style.height = '';
     while (screen.offsetHeight > AV && fitF > .6) setFit(+(fitF - .05).toFixed(2));
+    if (screen.offsetHeight <= AV) screen.style.height = AV + 'px';
   };
   new MutationObserver(recs => fit(recs.some(r => r.target === stage))).observe(stage, { childList: true, subtree: true });
 

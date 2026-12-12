@@ -84,6 +84,7 @@ html.world,html.world body{overflow:hidden;height:100%;overscroll-behavior:none;
 .phone body[data-mode=cook] .screen .head,.phone body[data-mode=prep] .screen .head{margin-bottom:8px;gap:6px}
 .phone body[data-mode=cook] .screen .head h1,.phone body[data-mode=prep] .screen .head h1{font-size:calc(24px * var(--fit,1));flex-basis:auto}
 .phone body[data-mode=cook] .screen .head p,.phone body[data-mode=prep] .screen .head p{font-size:13px;margin-top:2px}
+.phone body[data-mode=cook] .cthumb{width:38px;height:38px;border-radius:10px}
 .phone .screen .panel{padding:14px}
 .phone .screen .note{font-size:14px;padding:8px 12px;margin-bottom:8px}
 .phone .screen .kit{gap:6px;margin-bottom:10px}
@@ -191,7 +192,25 @@ for bf in sorted(glob.glob(os.path.join(R, 'data/batches/*.json'))):
         RECIPES[slug] = dict(name=r['name'], url='https://ajwtech.github.io/recipes/' + slug + '/', desc=r['description'], parts=k['parts'], steps=k['steps'],
             boost=(r.get('boost') or {}).get('how', ''), kcal=m.get('perServing', {}).get('kcal'), pro=m.get('perServing', {}).get('pro'),
             bkcal=m.get('boost', {}).get('perServing', {}).get('kcal'), bpro=m.get('boost', {}).get('perServing', {}).get('pro'))
-pack = {'recipes': RECIPES, 'demo': json.load(open(os.path.join(K, 'demo.json')))}
+        # the meal photo, as the small WebP copies the recipe build writes (none for a recipe with no photo)
+        if os.path.exists(os.path.join(R, 'images/web', slug + '.webp')):
+            RECIPES[slug]['photo'] = '../images/web/' + slug + '.webp'
+            if os.path.exists(os.path.join(R, 'images/web', slug + '-thumb.webp')):
+                RECIPES[slug]['thumb'] = '../images/web/' + slug + '-thumb.webp'
+# proposed batches (not approved yet): only their menu, so Chef can say what is proposed
+PROPOSED = []
+for bf in sorted(glob.glob(os.path.join(R, 'data/batches/*.json'))):
+    b = json.load(open(bf))
+    if not b.get('proposed'):
+        continue
+    names = [json.load(open(os.path.join(R, 'data', sl + '.json')))['name'] for sl in b['recipes']]
+    when = b.get('dates') or b.get('days') or [''] * len(names)
+    PROPOSED.append({'name': b['name'], 'dinners': [(w + ': ' if w else '') + n for w, n in zip(when, names)]})
+for slug, r in RECIPES.items():
+    for k in ('photo', 'thumb'):
+        if r.get(k):
+            assert os.path.exists(os.path.join(K, '..', 'kitchen', r[k])) or os.path.exists(os.path.normpath(os.path.join(R, 'kitchen', r[k]))), r[k]
+pack = {'recipes': RECIPES, 'proposed': PROPOSED, 'demo': json.load(open(os.path.join(K, 'demo.json')))}
 data = json.dumps(pack, separators=(',', ':'), ensure_ascii=False).replace('<', '\\u003c')
 s0 = p.index('<script id="data"'); s1 = p.index('</script>', p.index('<script>', s0)) + len('</script>')
 core = core.replace('HOOK.onTick({tab,row,label,who:S.who});', "HOOK.onTick({tab,row,label,who:S.who});dispatchEvent(new CustomEvent('kl:tick'));")

@@ -241,12 +241,18 @@ var CHEF_SYSTEM = [
   '- Food safety matters: give safe internal temperatures and holding times when raw meat, poultry or leftovers come up.',
   '- If you are not sure, say so briefly rather than guessing.',
   '- You cannot buy, order, message anyone or change the plan beyond what the kitchen tool does. Say so if asked.',
+  '- Offer only what you can actually do: answer from what you are given, or run a kitchen command from the list below.',
+  '  Never offer to open an app, their phone\'s calendar, a website, or to send or look anything up elsewhere.',
+  '  "Go to the calendar" means this page\'s own week view, nothing more.',
   '',
   'What you know:',
   '- The household shares one conversation with you across their phones. The log you are given has every recent line,',
   '  marked with who said it, from which phone, and whether it went to Chef or to Kitchen (the free voice commands).',
   '  Use it: if one person asked something a minute ago, the other may be following up. Do not repeat answers already given.',
   '- After the log comes what the page shows right now: the mode, the screen, this week\'s dinners and the current step.',
+  '  It can also list the dinner dates on the household menu (the calendar and the mirror use these; where they differ',
+  '  from older dates, go by the menu) and a proposed batch that is not approved yet. Say plainly that a proposed batch',
+  '  is only proposed: nothing is bought or prepped for it until someone approves it.',
   '',
   'The kitchen tool:',
   '- It runs the page\'s own voice commands on the phone that asked, exactly as if they had said "Hey Kitchen" and the command.',
@@ -256,6 +262,8 @@ var CHEF_SYSTEM = [
   '  set a timer for 10 minutes; stop the timer; how long is left; go to the pantry; go to the prep counter; go to the stove;',
   '  go to the fridge; go to the calendar; go to the board; go to the table; what\'s left to unpack; what\'s for Wednesday;',
   '  prep day; cook Tuesday.',
+  '- "mark it done" ticks off what is on screen: the prep step, the dinner in the cook view (marks it cooked), or the meat',
+  '  moved to the fridge. To mark another night\'s dinner cooked, run "cook Friday" and then "mark it done".',
   '- Only call it when they asked for that action. Never mark something done unless they said it is done.',
   '- If a command you need is not in the list, tell them it is not something the page can do yet.'
 ].join('\n');
@@ -352,7 +360,7 @@ function chat_(p) {
     var n = last - 1, start = Math.floor(Math.max(0, n - maxT) / 20) * 20;
     rows = sh.getRange(2 + start, 1, n - start, 7).getDisplayValues();
   }
-  var ctx = String(p.ctx || '').slice(0, 2400);
+  var ctx = String(p.ctx || '').slice(0, 3200);
   var now = 'Now on ' + who + '\'s page:\n' + ctx + '\n\n' + who + (device ? ' on ' + device : '') + ' says to Chef: ' + text;
   var ttl = String(props.getProperty('AI_CACHE_TTL') || '').trim() === '1h' ? '1h' : '5m';
   var res;
