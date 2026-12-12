@@ -149,6 +149,9 @@ test('3D view: after zooming out, tapping the current station takes you back in'
   await page.waitForTimeout(1800); // the fly out
   const here = page.locator('.wlab.here');
   await expect(here).toBeVisible();
+  // wait for the labels to stop moving (they spread out after the fly) before pressing one
+  let last = null;
+  for (let i = 0; i < 20; i++) { const b = await here.boundingBox(); if (last && b && Math.abs(b.x - last.x) < 1 && Math.abs(b.y - last.y) < 1) break; last = b; await page.waitForTimeout(200); }
   await press(page, here, touch);
   await expect.poll(view, { timeout: 5000 }).toBe('station');
   await page.waitForTimeout(1500);

@@ -43,11 +43,11 @@ test('Chef can mark another night cooked with the kitchen commands', async ({ pa
   const errors = await open(page);
   const days = await page.evaluate(() => window.KL_VOICE.days());
   const day = days[1]; // a night that isn't tonight, and isn't the last one (ticking the last night opens the week's recap)
-  const name = await page.evaluate(i => JSON.parse(document.getElementById('data').textContent).demo.dinners[i].name, 1);
-  await page.evaluate(d => window.KL_VOICE.act(['cook ' + d, 'mark it done']), day);
-  // open that night again: it now reads as cooked
   await page.evaluate(d => window.KL_VOICE.act(['cook ' + d]), day);
-  await expect(page.locator('.head')).toContainText(name);
+  await expect(page.locator('.head')).not.toContainText(/cooked/i);
+  await page.evaluate(d => window.KL_VOICE.act(['cook ' + d, 'mark it done']), day);
+  // open that night again: the page now says it's cooked (it may move on to the next thing, like moving meat to the fridge)
+  await page.evaluate(d => window.KL_VOICE.act(['cook ' + d]), day);
   await expect(page.locator('.head')).toContainText(/cooked/i);
   expect(errors).toEqual([]);
 });

@@ -46,6 +46,7 @@ html.world,html.world body{overflow:hidden;height:100%;overscroll-behavior:none;
 .world .ask{margin:8px auto 6px;padding:4px}.world .ask input{min-height:38px}.world .ask button{min-height:38px}
 .world .rib{margin-top:20px}.world .jumps{margin:4px auto 0}
 .world .say{margin:0 auto 6px}
+.screen>*{zoom:var(--z,1)}
 .screen{pointer-events:auto;overflow:hidden;touch-action:none;padding:24px 28px 30px;border-radius:24px;background:color-mix(in srgb,var(--bg) 93%,transparent);border:1px solid var(--edge);box-shadow:0 40px 100px -20px rgba(0,0,0,.35)}
 .screen .head{margin-bottom:16px}.screen .head h1{font-size:clamp(30px,3.2vw,48px)}
 .screen .foot{margin-top:22px}

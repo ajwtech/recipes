@@ -323,7 +323,7 @@ function start() {
     const tb = $('#tour'), jh = Math.round(jumps.getBoundingClientRect().height);
     return jh + (tb && !tb.hidden && tb.classList.contains('mini') ? Math.round(tb.getBoundingClientRect().height) + 10 : 0);
   };
-  let SW = 1100, AV = 700, Hs = 700, SC = 1, hud = 220, bot = 0, MG = 18, VH = 700;
+  let SW = 1100, AV = 700, Hs = 700, hud = 220, bot = 0, MG = 18, VH = 700;
   const size = () => {
     const W = innerWidth, Hh = innerHeight, ph = phone();
     doc.classList.toggle('phone', ph);
@@ -351,7 +351,7 @@ function start() {
       s.right = new THREE.Vector3(Math.cos(s.ry), 0, -Math.sin(s.ry));
       s.anchor = new THREE.Vector3(x - nx * 120, TOP + 1100, z - nz * 120);
     }
-    if (ST[mode]) scrObj.position.set(ST[mode].x, ST[mode].top - Hs * SC / 2, ST[mode].z);
+    if (ST[mode]) scrObj.position.set(ST[mode].x, ST[mode].top - Hs / 2, ST[mode].z);
   };
   // the camera at a station: d = distance from the screen, lx = sideways, cy = height
   const look = { d: 1, lx: 0, cy: 0 };
@@ -363,7 +363,7 @@ function start() {
   };
   const clampLook = () => {
     const s = ST[mode]; if (!s) return; const W = innerWidth, r = look.d / P();
-    const topCam = s.top - (VH / 2 - MG) * r, botCam = s.top - Hs * SC + (VH / 2 - MG) * r;
+    const topCam = s.top - (VH / 2 - MG) * r, botCam = s.top - Hs + (VH / 2 - MG) * r;
     look.cy = Math.min(Math.max(topCam, botCam), Math.max(Math.min(topCam, botCam), look.cy));
     const half = Math.abs(SW / 2 - (W / 2 - MG) * r) + (r > 1 ? 400 * (r - 1) : 0);
     look.lx = Math.max(-half, Math.min(half, look.lx));
@@ -395,7 +395,7 @@ function start() {
   const showMode = snap => {
     const m = body.dataset.mode || 'shop'; if (!ST[m]) return;
     const changed = m !== mode; mode = m;
-    scrObj.position.set(ST[m].x, ST[m].top - Hs * SC / 2, ST[m].z); scrObj.rotation.set(0, ST[m].ry, 0);
+    scrObj.position.set(ST[m].x, ST[m].top - Hs / 2, ST[m].z); scrObj.rotation.set(0, ST[m].ry, 0);
     for (const k in labels) labels[k].classList.toggle('here', k === m);
     glow.color.copy(css('--acc')); glow.position.set(ST[m].x + ST[m].n[0] * 500, TOP + 600, ST[m].z + ST[m].n[1] * 500); glow.intensity = M.isDark ? .9 : .5;
     if (view !== 'station') { if (changed && !snap) { setView('station'); return; } dirty = true; return; }
@@ -563,20 +563,16 @@ function start() {
   const stage = screen.querySelector('#stage'); let fitF = 1; // the screen isn't in the page until the first render
   const setFit = f => { fitF = f; screen.style.setProperty('--fit', f); };
   // A step screen that fits keeps one fixed height, so moving between steps never moves the view.
+  // Text shrinks first (--fit, down to 60%); a step still too tall is zoomed smaller as a whole (--z) inside the
+  // same box, so the box itself never changes size or moves.
+  const setZ = z => { if (+(screen.style.getPropertyValue('--z') || 1) !== z) screen.style.setProperty('--z', z); };
   const fit = reset => {
-    if (!/^(cook|prep)$/.test(body.dataset.mode || '')) { if (fitF !== 1) setFit(1); if (screen.style.height) screen.style.height = ''; scale(); return; }
+    if (!/^(cook|prep)$/.test(body.dataset.mode || '')) { if (fitF !== 1) setFit(1); setZ(1); if (screen.style.height) screen.style.height = ''; return; }
     if (reset && fitF !== 1) setFit(1);
-    screen.style.height = '';
+    screen.style.height = ''; setZ(1);
     while (screen.offsetHeight > AV && fitF > .6) setFit(+(fitF - .05).toFixed(2));
+    for (let z = 1; screen.offsetHeight > AV && z > .5;) { z = +(z - .05).toFixed(2); setZ(z); }
     if (screen.offsetHeight <= AV) screen.style.height = AV + 'px';
-    scale();
-  };
-  // still too tall at the smallest text: shrink the whole screen so the step never needs scrolling
-  const scale = () => {
-    const h = screen.offsetHeight, on = /^(cook|prep)$/.test(body.dataset.mode || '');
-    const k = on && h > AV ? +(AV / h).toFixed(3) : 1;
-    if (k === SC) return;
-    SC = k; scrObj.scale.set(k, k, 1); Hs = h; place(); applyLook(); dirty = true;
   };
   new MutationObserver(recs => fit(recs.some(r => r.target === stage))).observe(stage, { childList: true, subtree: true });
 
