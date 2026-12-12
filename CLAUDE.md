@@ -117,6 +117,13 @@ python3 build.py
 - Commit the generated files with the data. The site is served straight from the repo, so a data change without its built pages won't show up.
 - `menu.json` will show a new `updated` date after any build. That's expected.
 
+### End-to-end tests (required before every push)
+
+- Run the Playwright tests before you push anything, to any branch: `npm install && npx playwright install --with-deps chromium webkit && npm test`. They open the site and Kitchen Live in desktop, Android and iPhone browsers and press the buttons the way a person does.
+- **If a test fails, don't push.** Fix it first. Never skip, delete or loosen a test to get it passing.
+- If your environment can't download the browsers, push to your own branch (never `main`) and wait for the "End-to-end tests" GitHub Action to pass there before anything reaches `main`.
+- A change to Kitchen Live's behaviour gets a test in `tests/e2e/` that shows it working.
+
 ## House rules
 
 These come from the owner. Follow them unless an issue or the owner says otherwise for a specific recipe.
