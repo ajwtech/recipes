@@ -108,3 +108,15 @@ section,.dish,.kit,.plans li,.stage,.list li{scroll-margin-top:16px}
 .courses .cnut{font-size:14px;font-weight:600;color:var(--mute)}
 .courses a:hover h3{color:var(--acc)}
 @media print{.courses{display:none}}
+/* All recipes: square photo cards, name and numbers under the photo */
+.rcards{list-style:none;padding:0;margin:12px 0;display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(160px,1fr))}
+.rcard{margin:0;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--pan);box-shadow:var(--glow)}
+.rcard a{display:flex;flex-direction:column;height:100%;color:var(--ink);text-decoration:none}
+.rcard .rc-photo{display:block;width:100%;height:auto;aspect-ratio:1/1;object-fit:cover;background:var(--pan2)}
+.rcard .rc-none{display:flex;align-items:center;justify-content:center;color:var(--mute);font-size:13px}
+.rcard b{display:block;padding:10px 12px 4px;font-size:16px;line-height:1.25;color:var(--ink)}
+.rcard span:not(.rc-photo){display:block;padding:0 12px 12px;font-size:13px;line-height:1.35;color:var(--mute)}
+.rcard:hover{border-color:var(--acc)}
+.rcard:hover b{color:var(--acc)}
+@media (min-width:720px){.rcards{grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:16px}}
+@media print{.rc-photo{display:none}}

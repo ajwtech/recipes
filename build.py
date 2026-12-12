@@ -383,8 +383,12 @@ if batches:
         f'<li><a class="pl" href="batches/{b["slug"]}/">{E(b["name"])}</a>{" <span class=tag>proposed</span>" if b.get("proposed") else ""}<p>{E(b["tagline"])}</p><p class="mute">{len(b["recipes"])} dinners: '
         +", ".join(f'<a href="{s}/">{E(BYR[s]["name"])}</a>' for s in b["recipes"])+'</p></li>' for b in batches)+"</ul>"
 loose=[r for r in recipes if not r.get("batch")]
-def rli(r): return ('<li class="has-photo">' if photo(r["slug"]) else '<li>')+img(r["slug"],"thumb","","","list-photo")+f'<a href="{r["slug"]}/">{E(r["name"])}</a><span>{r["nut"]["kcal"]:,} cal · {r["nut"]["pro"]} g protein per serving{(" · "+str(r["bnut"]["pro"])+" g with a boost pack") if r.get("bnut") else ""}</span></li>'
-lis+='<h2>All recipes</h2><ul class="list">'+"".join(rli(r) for r in recipes)+"</ul>"
+def rli(r):
+    ph=img(r["slug"],"hero","",r["name"],"rc-photo") or '<span class="rc-photo rc-none">Photo coming</span>'
+    bp=f' · {r["bnut"]["pro"]} g with a boost pack' if r.get("bnut") else ""
+    return (f'<li class="rcard"><a href="{r["slug"]}/">'+ph+f'<b>{E(r["name"])}</b>'
+            f'<span>{r["nut"]["kcal"]:,} cal · {r["nut"]["pro"]} g protein per plate{bp}</span></a></li>')
+lis+='<h2>All recipes</h2><ul class="rcards">'+"".join(rli(r) for r in recipes)+"</ul>"
 open(os.path.join(ROOT,"index.html"),"w").write(page("Recipes",'<header class="hero"><p class="eyebrow">Meal prep, done in one afternoon</p><h1>Recipes</h1><p class="lede">Turnkey meal-prep plans and the dinners in them, with ingredients by weight and estimated nutrition per serving.</p><p class="mute">AI agent helping someone use these plans? <a href="agents/">Start here</a>.</p></header>'+lis,desc="Meal-prep plans and recipes"))
 # agents/: start page for AI agents, versioned (agents-src/version.json, changelog.json).
 # Writes agents/ and agents/v<major>/ (stable copy of the latest of that major; older majors stay as committed).
